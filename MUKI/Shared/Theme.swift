@@ -1,0 +1,64 @@
+import SwiftUI
+
+/// Design-System-Grundlagen.
+///
+/// Akzentfarbe Grün (Assets: „AccentColor“, hell #0B7F45 / dunkel #3DD68C).
+/// Begründung und Quellen: docs/RESEARCH.md. Grün hat in Studien die konsistentesten
+/// Befunde für Stimmung und wahrgenommene Anstrengung; Kontrast ≥ 4,5 : 1 im hellen Modus.
+/// Zustände werden nie nur über Farbe vermittelt (Rot-Grün-Sehschwäche), immer zusätzlich Text/Symbol.
+enum Theme {
+    static let accent = Color.accentColor
+    /// Über dem Ziel: Orange statt Rot (weniger wertend, unterscheidbar von Grün bei Deuteranopie).
+    static let over = Color.orange
+    static let protein = Color.accentColor
+    static let carbs = Color.blue
+    static let fat = Color.yellow
+    static let secondaryText = Color.secondary
+    static let neutralEstimate = Color.gray
+
+    static let cardCornerRadius: CGFloat = 20
+    static let spacing: CGFloat = 16
+}
+
+/// Einheitliche deutsche Zahlenformate.
+enum Fmt {
+    static let locale = Locale(identifier: "de_DE")
+
+    static func kcal(_ value: Double) -> String {
+        "\(value.formatted(.number.precision(.fractionLength(0)).locale(locale))) kcal"
+    }
+
+    static func number(_ value: Double, decimals: Int = 0) -> String {
+        value.formatted(.number.precision(.fractionLength(decimals)).locale(locale))
+    }
+
+    static func kg(_ value: Double, decimals: Int = 1) -> String {
+        "\(number(value, decimals: decimals)) kg"
+    }
+
+    static func signedKg(_ value: Double, decimals: Int = 1) -> String {
+        let sign = value > 0 ? "+" : (value < 0 ? "−" : "±")
+        return "\(sign)\(number(abs(value), decimals: decimals)) kg"
+    }
+
+    static func signedKcal(_ value: Double) -> String {
+        let sign = value > 0 ? "+" : (value < 0 ? "−" : "±")
+        return "\(sign)\(number(abs(value))) kcal"
+    }
+
+    static func grams(_ value: Double) -> String {
+        "\(number(value)) g"
+    }
+
+    static func percent(fraction: Double, decimals: Int = 1) -> String {
+        "\(number(fraction * 100, decimals: decimals)) %"
+    }
+
+    static func date(_ date: Date) -> String {
+        date.formatted(.dateTime.day().month(.abbreviated).locale(locale))
+    }
+
+    static func time(_ date: Date) -> String {
+        date.formatted(.dateTime.hour().minute().locale(locale))
+    }
+}

@@ -1,0 +1,264 @@
+# Projekt: MUKI – persönliche Gesundheits- & Trainings-App (iPhone)
+
+> Diese Datei ist das Projektprotokoll für den KI-Coding-Assistenten (Claude Code liest `CLAUDE.md`, OpenAI Codex liest `AGENTS.md` – Datei ggf. umbenennen/kopieren).
+> Arbeite die Phasen der Reihe nach ab. Beginne jede Phase mit einem kurzen Plan, warte auf mein OK, dann umsetzen, testen, committen.
+
+---
+
+## 1. Ziel der App
+
+Eine native iPhone-App **nur für mich (Einzelnutzer, kein App Store, kein Login, kein eigener Server in v1)**, die:
+
+1. meinen **Kalorienverbrauch** (Polar Loop 2) und meine **Körperwerte** (Withings-Waage) aus Apple Health liest,
+2. mein **Essen** per Barcode, Foto (KI) und Schnelleingabe erfasst,
+3. mein **Krafttraining im Fitnessstudio** (EasyFitness) mit Sätzen/Wiederholungen/Gewicht protokolliert,
+4. alles zu einer **genauen, sich selbst kalibrierenden Energiebilanz** zusammenführt,
+5. sich an ein **frei wählbares Ziel** anpasst (bei mir: Abnehmen + Muskelaufbau).
+
+Leitlinien: **intuitiv, logisch, genau.** Jede Zahl muss nachvollziehbar sein (Tippen auf einen Wert zeigt, woher er kommt).
+
+---
+
+## 2. Datenquellen & Datenfluss
+
+```
+Polar Loop 2 ──► Polar Flow App ──┐
+                                  ├──► Apple Health (HealthKit) ◄──► MUKI     
+Withings-Waage ─► Withings App ───┘                                    │
+                                                                       ├──► Open Food Facts (Barcode)
+                                                                       └──► KI-Vision-API (Foto)
+```
+
+**Apple Health ist die einzige Quelle für Geräte-Daten.** Keine direkte Polar-/Withings-API in v1.
+
+### HealthKit – lesen
+| Typ | Quelle | Verwendung |
+|---|---|---|
+| `activeEnergyBurned` | Polar | Aktiver Verbrauch |
+| `basalEnergyBurned` | Polar | Grundumsatz |
+| `stepCount` | Polar | Schritte |
+| `heartRate` | Polar (nur während Training) | Trainingspuls |
+| `HKWorkout` | Polar | Trainingseinheiten (Typ, Dauer, kcal) |
+| `sleepAnalysis` | Polar | Schlafdauer (Kontext/Erholung) |
+| `bodyMass` | Withings | Gewicht |
+| `bodyFatPercentage` | Withings | Körperfett |
+| `leanBodyMass` | Withings (falls vorhanden) | Magermasse |
+
+### HealthKit – schreiben
+- `dietaryEnergyConsumed`, `dietaryProtein`, `dietaryCarbohydrates`, `dietaryFatTotal` (pro Mahlzeit als Sample, mit Metadaten `mealType`)
+- Optional: `HKWorkout` Typ `traditionalStrengthTraining` **nur** wenn kein Polar-Workout im selben Zeitraum existiert (Duplikate vermeiden!)
+
+### Bekannte Einschränkungen (im UI berücksichtigen)
+- Withings synchronisiert nach Apple Health oft erst, wenn die Withings-App geöffnet wird → Hinweis-Karte „Heute noch keine Waagen-Messung – Withings-App kurz öffnen“ mit Deep-Link, falls bis 11 Uhr kein Gewicht da ist.
+- Polar überträgt keine durchgehende Herzfrequenz → keine Ruhepuls-Analysen in v1.
+- HealthKit-Daten können verspätet kommen → `HKObserverQuery` + Background Delivery nutzen, Tageswerte bei Änderungen neu berechnen.
+
+---
+
+## 3. Tech-Stack & Regeln
+
+- **Swift 6**, **SwiftUI**, Ziel: aktuelle iOS-Version (Minimum iOS 26), nur iPhone, Hochformat
+- **SwiftData** für lokale Daten (Essen, Training, Ziele, Einstellungen)
+- **HealthKit**, **Swift Charts**, **AVFoundation/VisionKit** (`DataScannerViewController`) für Barcode
+- **WidgetKit** + **ActivityKit** (Phase 4)
+- Architektur: **MVVM mit `@Observable`**, Services als Protokolle (`HealthService`, `FoodLookupService`, `FoodVisionService`) → mockbar für Tests und Previews
+- Keine Drittanbieter-Abhängigkeiten ohne Rückfrage
+- API-Keys **nur im Keychain**, Eingabe über Einstellungen – niemals im Code oder Repo
+- Sprache der App: **Deutsch**, Einheiten metrisch (kg, g, kcal), Code/Bezeichner auf Englisch
+- Dark Mode + Dynamic Type + VoiceOver-Labels von Anfang an
+- Jede Berechnung als reine Funktion in `Packages/MUKICore` mit **Unit-Tests** (Swift Testing)
+- SwiftUI-Previews mit Mock-Daten für jeden Screen
+- Kleine Commits, aussagekräftige Messages, nach jeder Phase lauffähig auf echtem iPhone
+
+### Projektstruktur
+```
+MUKI/
+  App/            (App-Einstieg, Navigation, Preview-Daten)
+  Services/       (HealthKit, OpenFoodFacts, Vision-API, Keychain)
+  Persistence/    (SwiftData-Modelle)
+  Features/
+    Today/  Food/  Training/  Body/  Onboarding/  Settings/
+  Shared/         (Design-System: Farben, Typo, Komponenten)
+Packages/MUKICore/  (= „Domain“: Modelle, Berechnungen – kein UI, kein HealthKit;
+                     lokales Swift Package inkl. Tests, läuft auch per `swift test`)
+docs/RESEARCH.md    (Recherche, Quellen, begründete Abweichungen)
+```
+
+---
+
+## 4. Ziele (frei wählbar)
+
+Beim Onboarding und jederzeit in den Einstellungen änderbar. Kombination erlaubt.
+
+| Ziel | Kalorienziel | Hauptkennzahl | Warnungen |
+|---|---|---|---|
+| Abnehmen | TDEE − 300 … − 700 kcal (Tempo wählbar) | Kalorien | Verlust > 1 %/Woche |
+| Muskelaufbau | TDEE + 200 … + 300 kcal | Eiweiß, Trainingsfortschritt | Zunahme > 0,5 %/Woche |
+| **Abnehmen + Muskelaufbau (Rekomposition)** | TDEE − 300 … − 500 kcal | **Eiweiß + Kalorien gleichrangig** | Verlust > 0,75 %/Woche, Eiweiß < Ziel an 3 Tagen in Folge |
+| Gewicht halten | TDEE ± 0 | Kalorien | Trend ± 1 kg |
+| Ausdauer | TDEE ± 0, mehr Kohlenhydrate | Trainingsumfang | – |
+| Nur Überblick | keins | – | – |
+
+**Eiweißziel:** Standard 1,8 g/kg Körpergewicht (einstellbar 1,6–2,2). Bei Körperfett-Wert vorhanden: optional auf Magermasse beziehen (2,2–2,5 g/kg Magermasse).
+
+**Trainingstag-Logik (optional, Schalter):** Trainingstage +150 kcal (aus Kohlenhydraten), Ruhetage entsprechend weniger, sodass der Wochenschnitt gleich bleibt.
+
+Onboarding fragt ab: Ziel(e), Größe, Geburtsjahr, Geschlecht (für Start-Schätzung), Zielgewicht oder Ziel-Körperfett, Tempo, Trainingstage/Woche, Eiweißfaktor. Gewicht kommt aus HealthKit.
+
+---
+
+## 5. Kernlogik (Domain)
+
+### 5.1 Gewichtstrend
+- Exponentiell geglätteter Mittelwert (EMA, α = 0,1) über tägliche Gewichtswerte (bei mehreren Messungen/Tag: früheste Messung am Morgen).
+- Fehlende Tage: Trend fortschreiben, nicht interpolieren.
+- Genauso für Körperfett % und Fettmasse (Gewicht × KF %).
+
+### 5.2 Adaptiver Tagesbedarf (TDEE) – das Herzstück für Genauigkeit
+1. **Start (Tag 0–13):** TDEE = Polar (`basal` + `active`) als 7-Tage-Mittel. Fallback ohne Polar-Daten: Mifflin-St-Jeor × Aktivitätsfaktor.
+2. **Ab 14 Tagen mit ≥ 10 Tagen Essens- und ≥ 8 Tagen Gewichtsdaten im Fenster:**
+   `TDEE_beobachtet = Ø Zufuhr (kcal/Tag) − (ΔTrendgewicht_kg × 7700) / Tage` über die letzten 21 Tage
+3. **Korrekturfaktor Polar:** `k = TDEE_beobachtet / Ø Polar-Verbrauch`, begrenzt auf 0,75–1,25, langsam angepasst (max. ± 0,02 pro Tag).
+4. **Angezeigter Verbrauch heute** = Polar-Werte heute × k.
+5. Unvollständig erfasste Tage (Nutzer markiert „Tag nicht vollständig“ oder < 800 kcal erfasst) werden aus der Berechnung ausgeschlossen.
+6. UI zeigt Konfidenz: „Schätzung“ (grau) → „Kalibriert seit X Tagen“ (grün).
+
+Unit-Tests mit synthetischen Datenreihen (konstantes Defizit muss korrekten TDEE ± 3 % ergeben, Ausreißer-Tage dürfen nicht kippen).
+
+### 5.3 Tagesbilanz
+`Restbudget = Kalorienziel_heute − gegessen`
+`Kalorienziel_heute = TDEE (+ Trainingstag-Anpassung) + Zielanpassung`
+Hinweis: Kalorienziel basiert auf **TDEE (geglättet)**, nicht auf dem Live-Verbrauch des Tages, damit es tagsüber nicht springt. Live-Verbrauch wird separat als Info gezeigt.
+
+### 5.4 Prognose
+Zieldatum aus Trend-Steigung der letzten 28 Tage; nur anzeigen, wenn Trend in Zielrichtung zeigt.
+
+---
+
+## 6. Essen erfassen
+
+### 6.1 Barcode
+- `DataScannerViewController` (EAN-13/EAN-8)
+- Lookup: `GET https://world.openfoodfacts.org/api/v2/product/{barcode}.json` (eigener User-Agent `MUKI/1.0 (privat)`)
+- Werte pro 100 g übernehmen, Portionsauswahl: Gramm-Regler, „1 Portion“ (falls angegeben), zuletzt genutzte Menge
+- Produkt lokal cachen; nicht gefunden → manuell anlegen (Nährwerttabelle optional per Foto/Texterkennung, Phase 3)
+
+### 6.2 Foto (KI)
+- Foto aufnehmen → verkleinern (max. 1024 px, JPEG) → an Vision-API (Anbieter in Einstellungen wählbar, Key im Keychain)
+- Prompt verlangt **strukturiertes JSON**: Liste von `{name, estimated_grams, kcal, protein_g, carbs_g, fat_g, confidence}`
+- Ergebnis **immer als Vorschlag**: Nutzer sieht jede Komponente, kann Gramm per Regler anpassen, Einträge löschen/hinzufügen, dann „Übernehmen“
+- Konfidenz < 0,6 → gelb markieren
+- Foto optional lokal speichern (Einstellung), nie in der Cloud ablegen
+
+### 6.3 Schnelleingabe
+- Freitext / Diktat („200 g Magerquark, eine Banane“) → per KI-API in Einträge zerlegen → gleiche Bestätigungsansicht
+- **Favoriten**, **Zuletzt gegessen**, **„Gestern wiederholen“**, **eigene Mahlzeiten** (Kombination mehrerer Lebensmittel)
+
+### 6.4 Datenmodell (SwiftData)
+`FoodItem` (Name, Marke, Barcode?, kcal/P/K/F pro 100 g, Quelle) · `FoodEntry` (Item, Gramm, Mahlzeit, Zeitpunkt, Quelle: barcode/photo/text/manual, healthKitUUIDs) · `MealTemplate`
+
+---
+
+## 7. Krafttraining (EasyFitness)
+
+Polar misst Puls/kcal, aber **keine Sätze/Wdh./Gewichte** → eigener Logger.
+
+- **Übungsbibliothek** (vorbefüllt mit gängigen Geräte- und Freihantelübungen, eigene ergänzbar; Feld „Gerät/Studio-Notiz“)
+- **Trainingspläne** (z. B. Ganzkörper A/B, Ober/Unter) mit Übungsreihenfolge, Ziel-Sätze, Wdh.-Bereich (z. B. 3 × 8–12)
+- **Live-Training:**
+  - Letzte Werte vorausgefüllt, große Buttons `+2,5 kg` / `−2,5 kg` / `+1 Wdh.`, Satz abhaken mit einem Tipp
+  - Pausen-Timer startet automatisch nach Satz (Standard 90 s), sichtbar als Live Activity / Sperrbildschirm (Phase 4)
+  - Optional RIR/RPE pro Satz
+- **Progression (Double Progression):** Wenn alle Sätze das obere Ende des Wdh.-Bereichs erreichen → nächstes Mal Gewicht +2,5 kg (Oberkörper) / +5 kg (Unterkörper) vorschlagen. 3 Einheiten ohne Steigerung → Hinweis „Stillstand“.
+- **Kennzahlen:** geschätztes 1RM (Epley), Volumen pro Muskelgruppe/Woche, Bestleistungen
+- **Verknüpfung mit Polar:** Polar-`HKWorkout`, das zeitlich ≥ 50 % mit dem Log überlappt, wird verknüpft (kcal, Ø-Puls anzeigen)
+- Optional Phase 4: Geofence ums Studio → Benachrichtigung „Heute: Ganzkörper B starten?“
+
+Datenmodell: `Exercise` · `WorkoutPlan` · `PlannedExercise` · `WorkoutSession` (Start/Ende, linkedHKWorkoutUUID?) · `SetEntry` (Übung, Gewicht, Wdh., RIR?, erledigt)
+
+---
+
+## 8. Screens (Tab-Bar mit 4 Tabs + Einstellungen)
+
+### Heute
+- Großer Ring: **gegessen vs. Kalorienziel**, Mitte „Noch 640 kcal“
+- Direkt daneben/darunter gleich groß (im Rekompositions-Modus): **Eiweiß-Balken** „112 / 160 g“
+- Kohlenhydrate/Fett kleiner
+- Karten: Verbrauch heute (Polar, kalibriert), Schritte, heutiges Training (geplant/erledigt), Gewichtstrend-Mini-Chart, Schlaf letzte Nacht
+- Schwebender **Kamera-Button** → Sheet mit „Foto / Barcode / Text / Favoriten“
+- Reihenfolge der Karten richtet sich nach dem Ziel
+
+### Essen
+- Tagebuch nach Frühstück / Mittag / Abend / Snacks, Datumswechsel per Wischgeste
+- Tagessummen, „Tag nicht vollständig“-Schalter
+
+### Training
+- Nächstes geplantes Training groß mit „Starten“
+- Verlauf, Übungsdetails mit Fortschritts-Chart, Wochenvolumen
+
+### Körper
+- Gewicht: Tageswerte als Punkte, Trend als Linie (7/30/90 Tage/1 Jahr)
+- Fettmasse & Magermasse als getrennte Trends
+- TDEE-Verlauf + Kalibrierungsstatus, Prognose zum Ziel
+- Wochenrückblick: Ø Zufuhr, Ø Eiweiß, Trainings, Trendänderung
+
+### Einstellungen
+Ziele, Eiweißfaktor, Trainingstag-Logik, API-Keys, HealthKit-Status, Datenexport (CSV/JSON), Mahlzeiten-Zeitfenster
+
+**Design:** native iOS-Optik, SF Symbols, eine Akzentfarbe, viel Weißraum, Zahlen in `.monospacedDigit()`, Haptik bei Satz abhaken/Eintrag speichern. Jede Kennzahl antippbar → Erklärung „So berechnet“.
+
+---
+
+## 9. Phasen & Abnahmekriterien
+
+### Phase 1 – Fundament & Tagesbilanz
+- Xcode-Projekt, Struktur, Design-System-Grundlagen
+- HealthKit-Berechtigungen (inkl. `NSHealthShareUsageDescription` / `NSHealthUpdateUsageDescription` auf Deutsch)
+- Onboarding mit Zielauswahl
+- Heute-Screen mit Polar-Verbrauch, Withings-Gewicht, Gewichtstrend (EMA), Start-TDEE
+- ✅ Auf meinem iPhone sehe ich echte Polar- und Withings-Werte von heute; Unit-Tests für EMA & TDEE-Start grün
+
+### Phase 2 – Essen (Barcode + Schnelleingabe) & Trainings-Logger
+- Barcode-Scan mit Open Food Facts, manuelle Eingabe, Favoriten, „Gestern wiederholen“
+- Schreiben nach HealthKit
+- Trainings-Logger komplett (Pläne, Live-Training, Progressionsvorschlag, Polar-Verknüpfung)
+- ✅ Ich kann ein Studiotraining komplett am Handy loggen und einen Tag Essen in < 2 Min/Mahlzeit erfassen
+
+### Phase 3 – KI & Kalibrierung
+- Foto-Erkennung und Freitext über Vision-/Text-API mit Bestätigungsansicht
+- Adaptiver TDEE + Polar-Korrekturfaktor + Konfidenzanzeige
+- Körper-Tab mit Fett-/Magermasse-Trends und Prognose
+- ✅ Unit-Tests mit synthetischen Daten für adaptiven TDEE grün; Foto einer Mahlzeit ergibt editierbare Einträge
+
+### Phase 4 – Komfort
+- Widgets (Sperrbildschirm: Restbudget + Eiweiß), Live Activity für Pausen-Timer
+- Withings-Erinnerung, Studio-Geofence, Datenexport
+- Optional später: direkte Polar AccessLink / Withings API über kleinen Server
+
+---
+
+## 10. Arbeitsweise für den Assistenten
+
+1. Vor jeder Phase: kurzen Umsetzungsplan + offene Fragen nennen, auf mein OK warten.
+2. Keine Features außerhalb der aktuellen Phase bauen.
+3. Unklare Annahmen nicht raten, sondern nachfragen.
+4. Nach jeder Phase: was gebaut wurde, wie ich es teste, bekannte Lücken.
+5. Gesundheitsbezogene Texte sachlich halten, keine medizinischen Versprechen.
+
+---
+
+## 11. Entscheidungen (Stand Phase 1)
+
+Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vor älteren Angaben oben.
+
+- **Name:** MUKI. Bundle-ID vorläufig `de.muki.app` (änderbar in Xcode).
+- **Geschlecht** ist Pflichtfeld im Onboarding (männlich/weiblich), kein Standardwert.
+- **Rekomposition:** Standard-Tempo „Moderat“ = TDEE − 400 kcal (Sanft −300, Zügig −500).
+- **Start-TDEE:** Fenster = 7 Tage **vor** heute (heute ist unvollständig). Tag gilt als vollständig, wenn Grundumsatz > 0 und Gesamt ≥ 80 % des Formel-Grundumsatzes. Mindestens 3 vollständige Tage, sonst Mifflin-St-Jeor × Aktivitätsfaktor.
+- **Aktivitätsfaktor** aus Trainingstagen/Woche: 0–1 → 1,4 · 2–3 → 1,55 · 4–5 → 1,7 · 6–7 → 1,85.
+- **Formel-Gewicht** = aktueller Trendwert (nicht Einzelmessung).
+- **Mindestzufuhr:** Kalorienziel nie unter 1500 kcal (♂) / 1200 kcal (♀); im UI erklärt.
+- **Eiweiß (forschungsbasiert angepasst):** Standard 2,0 g/kg im Defizit (Abnehmen, Rekomposition), sonst 1,8 g/kg. Bereich 1,6–2,4 g/kg Körpergewicht bzw. 2,2–3,1 g/kg Magermasse (Standard 2,6).
+- **Zielkombination:** Mehrfachauswahl; „Nur Überblick“ und „Gewicht halten“ schließen Abnehmen/Muskelaufbau aus; Abnehmen + Muskelaufbau = Rekomposition.
+- **Akzentfarbe:** Grün (#0B7F45 hell, #3DD68C dunkel; Kontrast 5,1 : 1 bzw. 9 : 1). Über dem Ziel: Orange statt Rot. Zustände nie nur über Farbe.
+- **Einheit Energiedichte (Phase 3):** 7700 kcal/kg nicht starr verwenden, siehe RESEARCH.md §3.

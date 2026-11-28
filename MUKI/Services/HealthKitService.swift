@@ -1,0 +1,133 @@
+import Foundation
+import HealthKit
+import MUKICore
+
+/// Echte HealthKit-Anbindung. Apple Health ist die einzige Quelle für Geräte-Daten
+/// (Polar Loop 2 über Polar Flow, Withings-Waage über die Withings-App).
+final class HealthKitService: HealthService, @unchecked Sendable {
+    // @unchecked: HKHealthStore ist thread-sicher; weitere Zustände gibt es nicht.
+    private let store = HKHealthStore()
+
+    private static var readTypes: Set<HKObjectType> {[
+        HKQuantityType(.activeEnergyBurned),
+        HKQuantityType(.basalEnergyBurned),
+        HKQuantityType(.stepCount),
+        HKQuantityType(.bodyMass),
+        HKQuantityType(.bodyFatPercentage),
+        HKQuantityType(.leanBodyMass),
+    ]}
+    private static var observedTypes: [HKSampleType] {[
+        HKQuantityType(.activeEnergyBurned),
+        HKQuantityType(.basalEnergyBurned),
+        HKQuantityType(.stepCount),
+        HKQuantityType(.bodyMass),
+        HKQuantityType(.bodyFatPercentage),
+        HKQuantityType(.leanBodyMass),
+    ]}
+
+    var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
+
+    func requestAuthorization() async throws {
+        guard isAvailable else { throw HealthServiceError.notAvailable }
+        try await store.requestAuthorization(toShare: [], read: Self.readTypes)
+        await enableBackgroundDelivery()
+    }
+
+    func dailyEnergy(from: DayKey, to: DayKey, calendar: Calendar) async throws -> [DailyEnergy] {
+        async let basal = dailySums(.basalEnergyBurned, unit: .kilocalorie(), from: from, to: to, calendar: calendar)
+        async let active = dailySums(.activeEnergyBurned, unit: .kilocalorie(), from: from, to: to, calendar: calendar)
+        let (basalByDay, activeByDay) = try await (basal, active)
+
+        let days = Set(basalByDay.keys).union(activeByDay.keys).sorted()
+        return days.map { day in
+            DailyEnergy(day: day, basalKcal: basalByDay[day] ?? 0, activeKcal: activeByDay[day] ?? 0)
+        }
+    }
+
+    func dailySteps(from: DayKey, to: DayKey, calendar: Calendar) async throws -> [DayKey: Double] {
+        try await dailySums(.stepCount, unit: .count(), from: from, to: to, calendar: calendar)
+    }
+
+    func bodyMeasurements(_ metric: BodyMetric, from: Date, to: Date) async throws -> [MeasuredValue] {
+        let (identifier, unit): (HKQuantityTypeIdentifier, HKUnit) = switch metric {
+        case .bodyMass: (.bodyMass, .gramUnit(with: .kilo))
+        case .bodyFatFraction: (.bodyFatPercentage, .percent())   // HealthKit liefert 0…1
+        case .leanBodyMass: (.leanBodyMass, .gramUnit(with: .kilo))
+        }
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(identifier), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let samples = try await descriptor.result(for: store)
+        return samples.map { MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: unit)) }
+    }
+
+    func changes() -> AsyncStream<Void> {
+        AsyncStream { continuation in
+            let queries = Self.observedTypes.map { type in
+                HKObserverQuery(sampleType: type, predicate: nil) { _, completionHandler, _ in
+                    continuation.yield(())
+                    completionHandler()
+                }
+            }
+            let box = QueryBox(store: store, queries: queries)
+            for query in queries {
+                store.execute(query)
+            }
+            continuation.onTermination = { _ in box.stopAll() }
+        }
+    }
+
+    // MARK: - Private
+
+    /// Tagessummen; HealthKit entfernt dabei Duplikate mehrerer Quellen nach Quellen-Priorität.
+    private func dailySums(
+        _ identifier: HKQuantityTypeIdentifier,
+        unit: HKUnit,
+        from: DayKey,
+        to: DayKey,
+        calendar: Calendar
+    ) async throws -> [DayKey: Double] {
+        let start = from.startDate(in: calendar)
+        let end = to.endDate(in: calendar)
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        let descriptor = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(identifier), predicate: predicate),
+            options: .cumulativeSum,
+            anchorDate: start,
+            intervalComponents: DateComponents(day: 1)
+        )
+        let collection = try await descriptor.result(for: store)
+        var result: [DayKey: Double] = [:]
+        for statistics in collection.statistics() {
+            guard let sum = statistics.sumQuantity() else { continue }
+            result[DayKey(statistics.startDate, calendar: calendar)] = sum.doubleValue(for: unit)
+        }
+        return result
+    }
+
+    private func enableBackgroundDelivery() async {
+        for type in Self.observedTypes {
+            // Fehler sind hier nicht kritisch: ohne Hintergrund-Zustellung wird beim Öffnen neu geladen.
+            try? await store.enableBackgroundDelivery(for: type, frequency: .immediate)
+        }
+    }
+}
+
+/// Hält laufende Observer-Queries, damit sie beim Beenden des Streams gestoppt werden.
+private final class QueryBox: @unchecked Sendable {
+    private let store: HKHealthStore
+    private let queries: [HKObserverQuery]
+
+    init(store: HKHealthStore, queries: [HKObserverQuery]) {
+        self.store = store
+        self.queries = queries
+    }
+
+    func stopAll() {
+        for query in queries {
+            store.stop(query)
+        }
+    }
+}
