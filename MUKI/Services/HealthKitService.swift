@@ -126,6 +126,17 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         }
     }
 
+    func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(.heartRate), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        return try await descriptor.result(for: store).map {
+            MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: Self.beatsPerMinute))
+        }
+    }
+
     private func quantitySamples(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from: Date, to: Date) async throws -> [Double] {
         let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
         let descriptor = HKSampleQueryDescriptor(

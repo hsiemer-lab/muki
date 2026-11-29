@@ -88,6 +88,23 @@ struct MockHealthService: HealthService {
         )
     }
 
+    /// Puls alle 5 Minuten, mit einem Training um 18 Uhr (an Trainingstagen).
+    func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue] {
+        guard scenario == .typical else { return [] }
+        var result: [MeasuredValue] = []
+        var time = from
+        let calendar = Calendar.current
+        while time <= min(to, now) {
+            let hour = calendar.component(.hour, from: time)
+            let dayIndex = calendar.ordinality(of: .day, in: .era, for: time) ?? 0
+            let workout = hour == 18 && dayIndex % 2 == 0
+            let bpm = (hour < 6 ? 56.0 : 72.0) + (workout ? 70 : 0) + Double(Int(time.timeIntervalSince1970 / 300) % 7)
+            result.append(MeasuredValue(date: time, value: bpm))
+            time = time.addingTimeInterval(300)
+        }
+        return result
+    }
+
     /// Schlaf: ca. 23:15–6:50 mit Phasen, am Wochenende später; jede 5. Nacht kürzer.
     func sleepSegments(from: Date, to: Date) async throws -> [SleepSegment] {
         guard scenario == .typical else { return [] }

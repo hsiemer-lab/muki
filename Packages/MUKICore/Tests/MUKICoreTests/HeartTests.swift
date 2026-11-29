@@ -78,3 +78,39 @@ struct HydrationTests {
         #expect(Hydration.summary(portions: [(1600, true)]).reachedReference)
     }
 }
+
+@Suite("Cardio Load (TRIMP)")
+struct CardioLoadTests {
+    func samples(bpm: Double, minutes: Int, start: Date = DayKey.at(0).date(hour: 18)) -> [MeasuredValue] {
+        (0..<minutes).map { MeasuredValue(date: start.addingTimeInterval(Double($0) * 60), value: bpm) }
+    }
+
+    @Test("30 Min. bei 75 % HRR: bekannter TRIMP-Wert")
+    func knownValue() {
+        // Ruhe 60, Max 180 → 150 bpm = 75 % HRR → 30 × 0,75 × 0,64 × e^(1,44) ≈ 60,7
+        let load = CardioLoad.trimp(samples: samples(bpm: 150, minutes: 30), restingHR: 60, maxHR: 180, sex: .male)
+        #expect(abs(load - 30 * 0.75 * 0.64 * exp(1.92 * 0.75)) < 0.01)
+        #expect(abs(load - 60.7) < 0.2)
+    }
+
+    @Test("Unter 30 % HRR keine Last, Lücken begrenzt, höherer Puls = mehr Last")
+    func thresholdsAndGaps() {
+        #expect(CardioLoad.trimp(samples: samples(bpm: 90, minutes: 60), restingHR: 60, maxHR: 180, sex: .male) == 0)
+        let gap = [MeasuredValue(date: DayKey.at(0).date(hour: 8), value: 150), MeasuredValue(date: DayKey.at(0).date(hour: 12), value: 150)]
+        let gapLoad = CardioLoad.trimp(samples: gap, restingHR: 60, maxHR: 180, sex: .male)
+        #expect(gapLoad < 20) // höchstens 5 + 1 Minute gezählt
+        let easy = CardioLoad.trimp(samples: samples(bpm: 130, minutes: 30), restingHR: 60, maxHR: 180, sex: .female)
+        let hard = CardioLoad.trimp(samples: samples(bpm: 165, minutes: 30), restingHR: 60, maxHR: 180, sex: .female)
+        #expect(hard > easy * 1.5)
+        #expect(CardioLoad.maxHeartRate(ageYears: 40) == 180)
+    }
+
+    @Test("Einordnung gegenüber dem 7-Tage-Schnitt")
+    func levels() {
+        #expect(CardioLoad.level(today: 10, sevenDayAverage: 100) == .rest)
+        #expect(CardioLoad.level(today: 50, sevenDayAverage: 100) == .light)
+        #expect(CardioLoad.level(today: 100, sevenDayAverage: 100) == .usual)
+        #expect(CardioLoad.level(today: 140, sevenDayAverage: 100) == .high)
+        #expect(CardioLoad.level(today: 40, sevenDayAverage: nil) == .noBaseline)
+    }
+}

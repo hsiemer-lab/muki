@@ -204,7 +204,9 @@ struct TodayView: View {
                     }
                 case .training: trainingCard
                 case .heart:
-                    HeartCard(heart: snapshot.heart, today: day) { explanation = HeartCard.explanation(snapshot.heart) }
+                    HeartCard(heart: snapshot.heart, today: day, cardioLoad: snapshot.cardioLoadToday, cardioLoadAverage7: snapshot.cardioLoadAverage7) {
+                        explanation = HeartCard.explanation(snapshot.heart, cardioLoad: snapshot.cardioLoadToday, cardioLoadAverage7: snapshot.cardioLoadAverage7)
+                    }
                 case .steps: stepsCard(snapshot)
                 case .energy: energyCard(snapshot)
                 case .drinks: DrinkCounterCard(day: day)

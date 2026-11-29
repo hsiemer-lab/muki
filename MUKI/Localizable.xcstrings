@@ -1226,6 +1226,46 @@
         }
       }
     },
+    "Cardio Load": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio load"
+          }
+        }
+      }
+    },
+    "Cardio Load heute": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio load today"
+          }
+        }
+      }
+    },
+    "Cardio Load Ø 7 Tage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio load avg. 7 days"
+          }
+        }
+      }
+    },
+    "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Erst ab 30 % der Reserve zählt es. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio load: cardiovascular strain using the TRIMP method (Banister), as used by Polar – minutes × share of heart rate reserve × a weighting that rises steeply with heart rate. It only counts from 30 % of the reserve. Max heart rate estimated as 208 − 0.7 × age (Tanaka). MUKI calculates it from your heart rate data, so values can differ from the Polar app."
+          }
+        }
+      }
+    },
     "Cola Zero": {
       "localizations": {
         "en": {
@@ -3051,12 +3091,12 @@
         }
       }
     },
-    "Heute %@–%@ · Ø %@": {
+    "Heute %@–%@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today %@–%@ · avg. %@"
+            "value": "Today %@–%@"
           }
         }
       }
@@ -3741,6 +3781,16 @@
         }
       }
     },
+    "Leichter als dein Schnitt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lighter than your average"
+          }
+        }
+      }
+    },
     "Lese Nährwerttabelle …": {
       "localizations": {
         "en": {
@@ -4018,6 +4068,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "More weight: %@ instead of %@. Last time you completed all sets."
+          }
+        }
+      }
+    },
+    "Mehr als dein Schnitt – stark": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More than your average – strong"
           }
         }
       }
@@ -5224,12 +5284,12 @@
         }
       }
     },
-    "Ruhepuls": {
+    "Ruhepuls %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Resting heart rate"
+            "value": "Resting HR %@"
           }
         }
       }
@@ -5250,16 +5310,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resting heart rate (%@)"
-          }
-        }
-      }
-    },
-    "Ruhepuls der letzten %lld Tage": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resting heart rate over the last %lld days"
           }
         }
       }
@@ -5290,6 +5340,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest day"
+          }
+        }
+      }
+    },
+    "Ruhiger Tag – gut für die Erholung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quiet day – good for recovery"
           }
         }
       }
@@ -6111,16 +6171,6 @@
         }
       }
     },
-    "Training Ø %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Workout avg. %@"
-          }
-        }
-      }
-    },
     "Trainingspläne": {
       "localizations": {
         "en": {
@@ -6730,6 +6780,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Values from different machines are shown separately because they aren't comparable."
+          }
+        }
+      }
+    },
+    "Wie dein Schnitt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like your average"
           }
         }
       }
@@ -7374,6 +7434,7 @@
         }
       }
     },
+    "bpm": {},
     "g": {},
     "heute %lld · Ø %@/Tag": {
       "localizations": {
@@ -7558,12 +7619,12 @@
         }
       }
     },
-    "Ø heute": {
+    "Ø Puls heute": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avg. today"
+            "value": "Avg. heart rate today"
           }
         }
       }
@@ -7574,16 +7635,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avg. last %lld nights"
-          }
-        }
-      }
-    },
-    "Ø letztes Training": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avg. last workout"
           }
         }
       }

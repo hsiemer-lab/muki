@@ -25,6 +25,10 @@ struct TodaySnapshot: Sendable {
     let sleepEvaluation: SleepAnalysis.Evaluation?
     /// Herz-Werte (Ruhepuls, HRV, Puls heute) – leer, wenn der Tracker nichts liefert.
     let heart: HeartSummary
+    /// Cardio Load (TRIMP) heute und Ø der 7 Tage davor (nur Tage mit Pulsdaten).
+    let cardioLoadToday: Double?
+    let cardioLoadAverage7: Double?
+
     /// Aktivitätsziel (kcal aktiv) für den zweiten Ring; `nil`, solange es keinen Vergleichswert gibt.
     let activityGoalKcal: Double?
     /// Ob das Ziel automatisch bestimmt wurde.
@@ -131,6 +135,21 @@ final class TodayViewModel {
         let sleepStart = today.adding(days: -sleepHistoryDays, calendar: calendar).startDate(in: calendar)
         let sleepSegments = (try? await health.sleepSegments(from: sleepStart, to: now)) ?? []
         let heart = (try? await health.heartSummary(today: today, days: 35, calendar: calendar)) ?? HeartSummary()
+        // Cardio Load: Pulsmessungen der letzten 8 Tage, je Tag ausgewertet.
+        let loadStart = today.adding(days: -7, calendar: calendar).startDate(in: calendar)
+        let pulseSamples = (try? await health.heartRateSamples(from: loadStart, to: now)) ?? []
+        let age = profile.age(in: today.year)
+        let resting = heart.latestResting?.bpm ?? heart.todayMin.map { min($0, 70) } ?? 60
+        var samplesByDay: [DayKey: [MeasuredValue]] = [:]
+        for sample in pulseSamples { samplesByDay[DayKey(sample.date, calendar: calendar), default: []].append(sample) }
+        func load(_ day: DayKey) -> Double? {
+            guard let samples = samplesByDay[day], !samples.isEmpty else { return nil }
+            return CardioLoad.trimp(samples: samples, restingHR: resting, maxHR: CardioLoad.maxHeartRate(ageYears: age), sex: profile.sex)
+        }
+        let cardioLoadToday = load(today)
+        let pastLoads = (1...7).compactMap { load(today.adding(days: -$0, calendar: calendar)) }
+        let cardioLoadAverage7 = pastLoads.isEmpty ? nil : pastLoads.reduce(0, +) / Double(pastLoads.count)
+
         let sleepNights = SleepAnalysis.nights(from: sleepSegments, calendar: calendar)
         let sleepEvaluation = SleepAnalysis.evaluate(
             nights: sleepNights, ageYears: profile.age(in: today.year), segments: sleepSegments, calendar: calendar
@@ -214,6 +233,8 @@ final class TodayViewModel {
             sleepNights: sleepNights,
             sleepEvaluation: sleepEvaluation,
             heart: heart,
+            cardioLoadToday: cardioLoadToday,
+            cardioLoadAverage7: cardioLoadAverage7,
             activityGoalKcal: ActivityGoal.goal(manual: local.manualActivityGoal, energy: energyDays, today: today, calendar: calendar)
                 .map { local.manualActivityGoal == nil ? $0 * balance.wearableCorrectionFactor : $0 },
             activityGoalIsAutomatic: local.manualActivityGoal == nil,

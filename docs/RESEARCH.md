@@ -143,3 +143,9 @@ Reihenfolge der Quellen, von verlässlich nach geschätzt:
 - **Phasen** (Tief/Leicht/REM) von Trackern sind Schätzungen aus Bewegung und Puls. MUKI zeigt sie an, bewertet sie aber nicht.
 - **Ton:** keine Punktzahl und kein Rot. „Ausbaufähig“ statt „schlecht“. Der Hinweis, dass kurze Nächte oft mehr Hunger machen, ist bewusst vorsichtig formuliert: Schlafmangel geht in Studien mit höherer Energiezufuhr einher, die Größe des Effekts schwankt.
 - Mehrere Quellen (z. B. Polar und iPhone) werden zusammengeführt: Überschneidungen zählen nur einmal, Wachphasen werden abgezogen, Mittagsschlaf (10–19 Uhr) zählt nicht zur Nacht.
+
+## 14. Cardio Load (TRIMP)
+
+- Polar beschreibt Cardio Load als Erweiterung des TRIMP-Modells von Banister: `Minuten × HRR × a · e^(b · HRR)` mit HRR = Anteil der Herzfrequenz-Reserve und einer Mindestschwelle von 30 % HRR ([arXiv 2503.14841](https://arxiv.org/pdf/2503.14841)). Die Koeffizienten (♂ 0,64/1,92, ♀ 0,86/1,67) stammen von Banister/Morton (z. B. [GoldenCheetah TRIMP](https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/saucy/goldencheetah/saucy/view/head:/src/TRIMPPoints.cpp)). Welche Koeffizienten Polar intern genau nutzt, ist nicht veröffentlicht. MUKIs Werte sind deshalb **vergleichbar, aber nicht identisch** mit der Polar-App.
+- Maximalpuls ohne Messung: Tanaka et al. 2001 (208 − 0,7 × Alter).
+- Einordnung „wie dein Schnitt“ gegenüber dem Ø der letzten 7 Tage (75–125 %). Das ist eine eigene, bewusst einfache Orientierung und kein Belastungs- oder Verletzungsmodell.

@@ -2,38 +2,25 @@ import Charts
 import MUKICore
 import SwiftUI
 
-/// Herz auf einen Blick: Ruhepuls groß, Verlauf, HRV und Puls heute.
+/// Herz auf einen Blick: Ø Puls heute und Cardio Load groß, darunter Tagesverlauf, Ruhepuls und HRV.
 struct HeartCard: View {
     let heart: HeartSummary
     let today: DayKey
+    var cardioLoad: Double?
+    var cardioLoadAverage7: Double?
     let onTap: () -> Void
-
-    private var restingSeries: [(day: DayKey, bpm: Double)] {
-        heart.restingByDay.sorted { $0.key < $1.key }.suffix(14).map { ($0.key, $0.value) }
-    }
 
     var body: some View {
         Card(action: onTap) {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(title: String(localized: "Herz"), systemImage: "heart")
-                if heart.isEmpty {
+                if heart.isEmpty && cardioLoad == nil {
                     Text("Keine Pulsdaten in Apple Health. Viele Tracker übertragen den Puls nur während des Trainings.")
                         .font(.callout).foregroundStyle(.secondary)
                 } else {
-                    HStack(alignment: .center, spacing: Theme.spacing) {
-                        mainValue
-                        if restingSeries.count >= 3 {
-                            Chart(restingSeries, id: \.day) { point in
-                                LineMark(x: .value("Tag", point.day.startDate(in: .current), unit: .day), y: .value("Ruhepuls", point.bpm))
-                                    .foregroundStyle(.pink)
-                                    .interpolationMethod(.monotone)
-                            }
-                            .chartXAxis(.hidden)
-                            .chartYAxis(.hidden)
-                            .chartYScale(domain: .automatic(includesZero: false))
-                            .frame(height: 50)
-                            .accessibilityLabel("Ruhepuls der letzten \(restingSeries.count) Tage")
-                        }
+                    HStack(alignment: .top, spacing: Theme.spacing) {
+                        averageValue.frame(maxWidth: .infinity, alignment: .leading)
+                        loadValue.frame(maxWidth: .infinity, alignment: .leading)
                     }
                     if heart.todayHourly.count >= 2 {
                         HeartDayChart(heart: heart).frame(height: 120)
@@ -47,27 +34,39 @@ struct HeartCard: View {
         }
     }
 
-    @ViewBuilder
-    private var mainValue: some View {
-        if let resting = heart.latestResting {
+    private var averageValue: some View {
+        VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Image(systemName: "heart.fill").foregroundStyle(.pink).symbolEffect(.pulse)
-                Text(Fmt.number(resting.bpm)).font(.title.weight(.semibold)).monospacedDigit()
-                Text("Ruhepuls").font(.footnote).foregroundStyle(.secondary)
+                Text(heart.todayAverage.map { Fmt.number($0) } ?? "–").font(.title.weight(.semibold)).monospacedDigit()
+                Text("bpm").font(.footnote).foregroundStyle(.secondary)
             }
-            .accessibilityElement(children: .combine)
-        } else if let average = heart.todayAverage {
+            Text("Ø Puls heute").font(.caption).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var loadValue: some View {
+        VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Image(systemName: "heart.fill").foregroundStyle(.pink)
-                Text(Fmt.number(average)).font(.title.weight(.semibold)).monospacedDigit()
-                Text("Ø heute").font(.footnote).foregroundStyle(.secondary)
+                Image(systemName: "bolt.heart.fill").foregroundStyle(.pink)
+                Text(cardioLoad.map { Fmt.number($0) } ?? "–").font(.title.weight(.semibold)).monospacedDigit()
             }
-        } else if let workout = heart.lastWorkoutAverage {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Image(systemName: "heart.fill").foregroundStyle(.pink)
-                Text(Fmt.number(workout)).font(.title.weight(.semibold)).monospacedDigit()
-                Text("Ø letztes Training").font(.footnote).foregroundStyle(.secondary)
+            Text("Cardio Load").font(.caption).foregroundStyle(.secondary)
+            if let cardioLoad, let levelText = Self.levelText(CardioLoad.level(today: cardioLoad, sevenDayAverage: cardioLoadAverage7)) {
+                Text(levelText).font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    static func levelText(_ level: CardioLoad.Level) -> String? {
+        switch level {
+        case .rest: String(localized: "Ruhiger Tag – gut für die Erholung")
+        case .light: String(localized: "Leichter als dein Schnitt")
+        case .usual: String(localized: "Wie dein Schnitt")
+        case .high: String(localized: "Mehr als dein Schnitt – stark")
+        case .noBaseline: nil
         }
     }
 
@@ -83,14 +82,14 @@ struct HeartCard: View {
 
     @ViewBuilder
     private var detailItems: some View {
+        if let low = heart.todayMin, let high = heart.todayMax {
+            Label("Heute \(Fmt.number(low))–\(Fmt.number(high))", systemImage: "arrow.up.arrow.down")
+        }
+        if let resting = heart.latestResting {
+            Label("Ruhepuls \(Fmt.number(resting.bpm))", systemImage: "bed.double")
+        }
         if let hrv = heart.latestHRV {
             Label("HRV \(Fmt.number(hrv.ms)) ms", systemImage: "waveform.path.ecg")
-        }
-        if let low = heart.todayMin, let high = heart.todayMax {
-            Label("Heute \(Fmt.number(low))–\(Fmt.number(high)) · Ø \(Fmt.number(heart.todayAverage ?? 0))", systemImage: "arrow.up.arrow.down")
-        }
-        if let workout = heart.lastWorkoutAverage, heart.latestResting != nil {
-            Label("Training Ø \(Fmt.number(workout))", systemImage: "figure.strengthtraining.traditional")
         }
     }
 
@@ -105,7 +104,7 @@ struct HeartCard: View {
         }
     }
 
-    static func explanation(_ heart: HeartSummary) -> Explanation {
+    static func explanation(_ heart: HeartSummary, cardioLoad: Double? = nil, cardioLoadAverage7: Double? = nil) -> Explanation {
         var rows: [Explanation.Row] = []
         if let resting = heart.latestResting {
             rows.append(.init(label: String(localized: "Ruhepuls (\(Fmt.date(resting.day.startDate(in: .current))))"), value: "\(Fmt.number(resting.bpm)) bpm", emphasized: true))
@@ -116,8 +115,11 @@ struct HeartCard: View {
         if let low = heart.todayMin, let average = heart.todayAverage, let high = heart.todayMax {
             rows.append(.init(label: String(localized: "Puls heute (min/Ø/max)"), value: "\(Fmt.number(low)) / \(Fmt.number(average)) / \(Fmt.number(high))"))
         }
-        if let workout = heart.lastWorkoutAverage {
-            rows.append(.init(label: String(localized: "Ø letztes Training"), value: "\(Fmt.number(workout)) bpm"))
+        if let cardioLoad {
+            rows.append(.init(label: String(localized: "Cardio Load heute"), value: Fmt.number(cardioLoad), emphasized: true))
+        }
+        if let cardioLoadAverage7 {
+            rows.append(.init(label: String(localized: "Cardio Load Ø 7 Tage"), value: Fmt.number(cardioLoadAverage7)))
         }
         return Explanation(
             title: String(localized: "Herz"),
@@ -125,6 +127,7 @@ struct HeartCard: View {
             rows: rows,
             notes: [
                 String(localized: "Ruhepuls: MUKI vergleicht die letzten 3 Tage mit deinem eigenen Mittel der 30 Tage davor. Ab 5 Schlägen mehr gibt es einen freundlichen Hinweis – das ist kein Befund, nur ein Blick auf deinen Trend."),
+                String(localized: "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Erst ab 30 % der Reserve zählt es. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen."),
                 String(localized: "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf."),
                 String(localized: "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV."),
                 String(localized: "MUKI stellt keine Diagnose. Bei Beschwerden bitte ärztlich abklären lassen."),
