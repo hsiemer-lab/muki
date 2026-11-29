@@ -43,6 +43,7 @@ struct LocalHistory: Sendable {
     var intake: [DailyIntakeRecord]
     var plannedExtras: [DayKey: Double]
     var weeklyBudget: Bool
+    var trainingWeekdays: Set<Int> = []
 
     static let empty = LocalHistory(intake: [], plannedExtras: [:], weeklyBudget: false)
 }
@@ -182,7 +183,8 @@ final class TodayViewModel {
             leanMassKg: leanTrend.last?.trend,
             calibration: calibration,
             weekIntake: weekIntake,
-            plannedExtras: local.plannedExtras
+            plannedExtras: local.plannedExtras,
+            trainingWeekdays: local.trainingWeekdays
         )
         let balance = DailyBalanceCalculator.compute(input, calendar: calendar)
 

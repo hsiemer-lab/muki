@@ -20,6 +20,8 @@ public struct DailyBalanceInput: Sendable {
     public var weekIntake: [DayKey: DailyIntakeRecord]?
     /// Geplante Genuss-Extras je Tag (kcal).
     public var plannedExtras: [DayKey: Double]
+    /// Trainings-Wochentage (1 = Mo … 7 = So) für die Trainingstag-Logik; leer = aus.
+    public var trainingWeekdays: Set<Int>
 
     public init(
         profile: UserProfile,
@@ -32,7 +34,8 @@ public struct DailyBalanceInput: Sendable {
         wearableCorrectionFactor: Double = 1.0,
         calibration: Calibration? = nil,
         weekIntake: [DayKey: DailyIntakeRecord]? = nil,
-        plannedExtras: [DayKey: Double] = [:]
+        plannedExtras: [DayKey: Double] = [:],
+        trainingWeekdays: Set<Int> = []
     ) {
         self.profile = profile
         self.today = today
@@ -45,6 +48,7 @@ public struct DailyBalanceInput: Sendable {
         self.calibration = calibration
         self.weekIntake = weekIntake
         self.plannedExtras = plannedExtras
+        self.trainingWeekdays = trainingWeekdays
     }
 }
 
@@ -57,8 +61,10 @@ public struct DailyBalance: Sendable, Equatable {
     public let calorieTarget: CalorieTargetBreakdown?
     /// Wochenplan, falls das Wochenbudget aktiv ist.
     public let weekPlan: WeeklyBudget.Plan?
-    /// Ziel für heute: aus dem Wochenplan, sonst das Grund-Tagesziel.
+    /// Ziel für heute: aus dem Wochenplan, sonst das Grund-Tagesziel (+ Trainingstag-Anpassung).
     public let todayTargetKcal: Double?
+    /// Trainingstag-Anpassung heute (0 = aus).
+    public let trainingDayAdjustmentKcal: Double
     public let eatenKcal: Double
     /// Restbudget = Ziel heute − gegessen (negativ = darüber).
     public let remainingKcal: Double?
@@ -108,14 +114,20 @@ public enum DailyBalanceCalculator {
         let target = tdee.flatMap {
             CalorieTargetCalculator.target(tdeeKcal: $0.kcal, mode: mode, tempo: profile.tempo, sex: profile.sex)
         }
+        let weekdays = input.trainingWeekdays
+        let adjustment: (DayKey) -> Double = { day in
+            TrainingDayAdjustment.adjustment(for: day, trainingWeekdays: weekdays, calendar: calendar)
+        }
         let weekPlan: WeeklyBudget.Plan? = target.flatMap { target in
             guard let weekIntake = input.weekIntake else { return nil }
             return WeeklyBudget.plan(
                 today: input.today, baseTargetKcal: target.targetKcal, minimumKcal: target.minimumKcal,
-                eaten: weekIntake, plannedExtras: input.plannedExtras, calendar: calendar
+                eaten: weekIntake, plannedExtras: input.plannedExtras, dayAdjustment: adjustment, calendar: calendar
             )
         }
-        let todayTarget = weekPlan?.todayTargetKcal ?? target?.targetKcal
+        let todayAdjustment = target == nil ? 0 : adjustment(input.today)
+        let todayTarget = weekPlan?.todayTargetKcal
+            ?? target.map { max($0.targetKcal + todayAdjustment, $0.minimumKcal) }
         let protein = weight.map {
             ProteinTargetCalculator.target(settings: profile.protein, bodyMassKg: $0, leanMassKg: input.leanMassKg, mode: mode)
         }
@@ -129,6 +141,7 @@ public enum DailyBalanceCalculator {
             calorieTarget: target,
             weekPlan: weekPlan,
             todayTargetKcal: todayTarget,
+            trainingDayAdjustmentKcal: todayAdjustment,
             eatenKcal: input.eatenKcal,
             remainingKcal: todayTarget.map { $0 - input.eatenKcal },
             protein: protein,

@@ -19,6 +19,8 @@ enum AppSettings {
         static let weeklyBudget = "budget.weekly"
         /// Mitteilung um 11 Uhr, wenn noch keine Waagen-Messung da ist.
         static let scaleReminder = "reminder.scale"
+        /// Trainings-Wochentage für die Trainingstag-Logik (1 = Mo … 7 = So), leer = aus.
+        static let trainingWeekdays = "budget.trainingWeekdays"
     }
 
     static func register(in defaults: UserDefaults = .standard) {
@@ -64,6 +66,11 @@ enum AppSettings {
     static var tracker: FitnessTracker {
         FitnessTracker(rawValue: UserDefaults.standard.string(forKey: Key.tracker) ?? "") ?? .other
     }
+    static var trainingWeekdays: Set<Int> {
+        get { Set((UserDefaults.standard.array(forKey: Key.trainingWeekdays) as? [Int]) ?? []) }
+        set { UserDefaults.standard.set(newValue.sorted(), forKey: Key.trainingWeekdays) }
+    }
+
     static var defaultRestSeconds: Int { max(15, UserDefaults.standard.integer(forKey: Key.defaultRestSeconds)) }
 
     private static func safeRange(_ lower: Int, _ upper: Int) -> Range<Int> {

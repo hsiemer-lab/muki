@@ -294,3 +294,46 @@ struct OpenFoodFactsSearchTests {
         #expect(OpenFoodFactsParser.searchURL(query: "a") == nil)
     }
 }
+
+@Suite("Trainingstag-Logik")
+struct TrainingDayTests {
+    let calendar = TestCalendar.utc
+    let monday = DayKey(year: 2026, month: 11, day: 2)
+    func day(_ offset: Int) -> DayKey { monday.adding(days: offset, calendar: calendar) }
+
+    @Test("Mo/Mi/Fr: +150 an Trainingstagen, Ruhetage gleichen aus, Wochensumme 0")
+    func adjustment() {
+        let weekdays: Set<Int> = [1, 3, 5]
+        let values = (0..<7).map { TrainingDayAdjustment.adjustment(for: day($0), trainingWeekdays: weekdays, calendar: calendar) }
+        #expect(values[0] == 150)
+        #expect(values[1] == -112.5)
+        #expect(abs(values.reduce(0, +)) < 1e-9)
+        #expect(TrainingDayAdjustment.adjustment(for: monday, trainingWeekdays: [], calendar: calendar) == 0)
+        #expect(TrainingDayAdjustment.adjustment(for: monday, trainingWeekdays: Set(1...7), calendar: calendar) == 0)
+    }
+
+    @Test("Wochenbudget mit Trainingstagen: Profil bleibt, Summe gleich")
+    func weekWithTraining() {
+        let plan = WeeklyBudget.plan(
+            today: monday, baseTargetKcal: 2000, minimumKcal: 1500, eaten: [:], plannedExtras: [:],
+            dayAdjustment: { TrainingDayAdjustment.adjustment(for: $0, trainingWeekdays: [1, 3, 5], calendar: self.calendar) },
+            calendar: calendar
+        )
+        #expect(plan.days[0].targetKcal == 2150)
+        #expect(plan.days[1].targetKcal == 1887.5)
+        #expect(abs(plan.days.map(\.targetKcal).reduce(0, +) - 14_000) < 0.01)
+    }
+
+    @Test("Ohne Wochenbudget: Tagesziel + Anpassung")
+    func withoutWeek() {
+        let energy = (0..<7).map { DailyEnergy(day: day(-7 + $0), basalKcal: 1800, activeKcal: 700) }
+        let trend = [TrendPoint(day: monday, measured: 85, trend: 85)]
+        let balance = DailyBalanceCalculator.compute(
+            DailyBalanceInput(profile: .sample(), today: monday, energy: energy, weightTrend: trend, trainingWeekdays: [1, 3, 5]),
+            calendar: calendar
+        )
+        #expect(balance.calorieTarget?.targetKcal == 2100)
+        #expect(balance.todayTargetKcal == 2250)
+        #expect(balance.trainingDayAdjustmentKcal == 150)
+    }
+}

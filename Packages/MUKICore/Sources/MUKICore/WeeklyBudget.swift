@@ -23,6 +23,8 @@ public enum WeeklyBudget {
         public let isToday: Bool
         /// Vergangener Tag ohne vollständige Erfassung – zählt wie „im Plan“.
         public let countedAsPlanned: Bool
+        /// Trainingstag-Anpassung dieses Tages (+150 / − an Ruhetagen, 0 = aus).
+        public let dayAdjustmentKcal: Double
     }
 
     public struct Plan: Sendable, Equatable {
@@ -59,11 +61,14 @@ public enum WeeklyBudget {
         minimumKcal: Double,
         eaten: [DayKey: DailyIntakeRecord],
         plannedExtras: [DayKey: Double],
+        dayAdjustment: (DayKey) -> Double = { _ in 0 },
         calendar: Calendar
     ) -> Plan {
         let start = weekStart(of: today, calendar: calendar)
         let week = (0..<7).map { start.adding(days: $0, calendar: calendar) }
-        let budget = 7 * baseTargetKcal
+        /// Grundziel je Tag (z. B. Trainingstag +150, Ruhetag weniger), nie unter der Mindestzufuhr.
+        func base(_ day: DayKey) -> Double { max(baseTargetKcal + dayAdjustment(day), minimumKcal) }
+        let budget = week.reduce(0) { $0 + base($1) }
 
         var used = 0.0
         var deviation = 0.0
@@ -71,9 +76,9 @@ public enum WeeklyBudget {
             let extra = max(plannedExtras[day] ?? 0, 0)
             if let record = eaten[day], record.isComplete {
                 used += record.kcal
-                deviation += record.kcal - baseTargetKcal
+                deviation += record.kcal - base(day)
             } else {
-                used += baseTargetKcal + extra
+                used += base(day) + extra
                 deviation += extra
             }
         }
@@ -81,16 +86,17 @@ public enum WeeklyBudget {
         let remaining = week.filter { $0 >= today }
         let extraDays = remaining.filter { (plannedExtras[$0] ?? 0) > 0 }
         let normalDays = remaining.filter { (plannedExtras[$0] ?? 0) <= 0 }
-        let extraTotal = extraDays.reduce(0) { $0 + baseTargetKcal + max(plannedExtras[$1] ?? 0, 0) }
+        let extraTotal = extraDays.reduce(0) { $0 + base($1) + max(plannedExtras[$1] ?? 0, 0) }
         let available = budget - used - extraTotal
 
-        var normalTarget = baseTargetKcal
+        // Gleiche Verschiebung für alle normalen Resttage (± 200 kcal), Tagesprofil bleibt erhalten.
+        var shift = 0.0
         if !normalDays.isEmpty {
-            let share = available / Double(normalDays.count)
-            normalTarget = share.clamped(to: (baseTargetKcal - maxDailyShiftKcal)...(baseTargetKcal + maxDailyShiftKcal))
-            normalTarget = max(normalTarget, minimumKcal)
+            let normalBase = normalDays.reduce(0) { $0 + base($1) }
+            shift = ((available - normalBase) / Double(normalDays.count)).clamped(to: -maxDailyShiftKcal...maxDailyShiftKcal)
         }
-        let assigned = Double(normalDays.count) * normalTarget
+        func normalTarget(_ day: DayKey) -> Double { max(base(day) + shift, minimumKcal) }
+        let assigned = normalDays.reduce(0) { $0 + normalTarget($1) }
         let unabsorbed = normalDays.isEmpty ? -available : assigned - available
 
         let days = week.map { day -> DayPlan in
@@ -99,9 +105,9 @@ public enum WeeklyBudget {
             let isPast = day < today
             let target: Double
             if isPast {
-                target = baseTargetKcal + extra
+                target = base(day) + extra
             } else {
-                target = extra > 0 ? baseTargetKcal + extra : normalTarget
+                target = extra > 0 ? base(day) + extra : normalTarget(day)
             }
             return DayPlan(
                 day: day,
@@ -110,7 +116,8 @@ public enum WeeklyBudget {
                 plannedExtraKcal: extra,
                 isPast: isPast,
                 isToday: day == today,
-                countedAsPlanned: isPast && !(record?.isComplete ?? false)
+                countedAsPlanned: isPast && !(record?.isComplete ?? false),
+                dayAdjustmentKcal: dayAdjustment(day)
             )
         }
 

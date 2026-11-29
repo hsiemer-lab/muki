@@ -85,7 +85,7 @@ struct TodayView: View {
             }
             .refreshable { await reload() }
             .sheet(item: $explanation) { ExplanationSheet(explanation: $0) }
-            .sheet(isPresented: $showsSettings) { SettingsView() }
+            .sheet(isPresented: $showsSettings, onDismiss: { Task { await reload() } }) { SettingsView() }
         }
         .onChange(of: model.snapshot?.loadedAt) { _, _ in showScalePopupIfNeeded() }
         .onChange(of: widgetToken, initial: true) { _, _ in
@@ -169,7 +169,8 @@ struct TodayView: View {
         return LocalHistory(
             intake: IntakeHistory.records(from: start, through: yesterday, context: context, calendar: calendar),
             plannedExtras: IntakeHistory.plannedExtras(from: weekStart, context: context),
-            weeklyBudget: weeklyBudget
+            weeklyBudget: weeklyBudget,
+            trainingWeekdays: AppSettings.trainingWeekdays
         )
     }
 

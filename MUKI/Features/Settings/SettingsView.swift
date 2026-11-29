@@ -59,6 +59,7 @@ struct SettingsView: View {
                 } footer: {
                     Text("Jeder Tracker funktioniert, der Verbrauch und Trainings nach Apple Health schreibt (z. B. Polar, WHOOP, Apple Watch, Garmin). Die Auswahl ändert nur Texte und welches Gerät bevorzugt wird, wenn zwei dasselbe Training aufzeichnen.")
                 }
+                TrainingDaySettingsSection()
                 Section {
                     Toggle("Wochenbudget", isOn: $weeklyBudget)
                     NavigationLink("Mahlzeiten-Zeiten") { MealWindowSettings() }
@@ -205,5 +206,45 @@ struct MealWindowSettings: View {
                 }
             }
         )
+    }
+}
+
+
+/// Trainingstag-Logik: feste Trainings-Wochentage wählen.
+struct TrainingDaySettingsSection: View {
+    @State private var weekdays = AppSettings.trainingWeekdays
+    private let symbols = Calendar.current.shortWeekdaySymbols
+
+    var body: some View {
+        Section {
+            HStack(spacing: 4) {
+                ForEach(1...7, id: \.self) { day in
+                    let selected = weekdays.contains(day)
+                    Button(symbol(day)) {
+                        if selected { weekdays.remove(day) } else { weekdays.insert(day) }
+                        AppSettings.trainingWeekdays = weekdays
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(selected ? Theme.accent : .secondary)
+                    .font(.caption.weight(selected ? .bold : .regular))
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            if !weekdays.isEmpty && weekdays.count < 7 {
+                let rest = TrainingDayAdjustment.trainingDayExtraKcal * Double(weekdays.count) / Double(7 - weekdays.count)
+                Text("Trainingstage +\(Fmt.kcal(TrainingDayAdjustment.trainingDayExtraKcal)), Ruhetage −\(Fmt.kcal(rest))")
+                    .font(.footnote).monospacedDigit()
+            }
+        } header: {
+            Text("Trainingstag-Logik")
+        } footer: {
+            Text("Wähle deine festen Trainingstage. Dann gibt es dort 150 kcal mehr (am besten aus Kohlenhydraten), an Ruhetagen entsprechend weniger – der Wochenschnitt bleibt gleich. Keine Tage gewählt = aus.")
+        }
+    }
+
+    /// 1 = Montag … 7 = Sonntag; `shortWeekdaySymbols` beginnt mit Sonntag.
+    private func symbol(_ day: Int) -> String {
+        let index = day % 7
+        return symbols.indices.contains(index) ? String(symbols[index].prefix(2)) : "\(day)"
     }
 }

@@ -24,8 +24,15 @@ enum TodayExplanations {
             .init(label: "Zielanpassung (\(balance.mode.displayName))", value: Fmt.signedKcal(target.goalAdjustmentKcal)),
             .init(label: "Grund-Tagesziel", value: Fmt.kcal(target.targetKcal), emphasized: balance.weekPlan == nil),
         ]
+        if balance.trainingDayAdjustmentKcal != 0 {
+            rows.append(.init(
+                label: balance.trainingDayAdjustmentKcal > 0 ? "Trainingstag" : "Ruhetag",
+                value: Fmt.signedKcal(balance.trainingDayAdjustmentKcal)
+            ))
+            notes.append("Trainingstag-Logik: An deinen Trainingstagen gibt es 150 kcal mehr (am besten aus Kohlenhydraten), an Ruhetagen entsprechend weniger – der Wochenschnitt bleibt gleich.")
+        }
         if let plan = balance.weekPlan, let shift = plan.todayShiftKcal {
-            rows.append(.init(label: "Ausgleich Woche / Genuss", value: Fmt.signedKcal(shift)))
+            rows.append(.init(label: "Ausgleich Woche / Genuss", value: Fmt.signedKcal(shift - balance.trainingDayAdjustmentKcal)))
             rows.append(.init(label: "Ziel heute", value: Fmt.kcal(balance.todayTargetKcal ?? target.targetKcal), emphasized: true))
             notes.append("Wochenbudget: Mehr oder weniger an anderen Tagen verteilt sich sanft auf die restliche Woche (höchstens ± 200 kcal pro Tag). Tippe auf die Wochenleiste für Details.")
         }
