@@ -285,3 +285,11 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 - **Energiedichte:** Forbes/Hall aus der Fettmasse (Waage, sonst BMI-Schätzung). Steigung per wiederholtem Median über die Wiegungen, siehe RESEARCH.md §3.
 - **Supplements:** selbst pflegbar (Name, Marke/Shop z. B. Fromed, Form, Menge, Inhaltsstoffe als Text, Plan, Tageszeit, Vorrat). Auf Wunsch zählt ein Supplement zum Essen, z. B. Proteinpulver. Es gibt keine fest hinterlegten Shop-Daten.
 - **Mehrsprachig:** Entwicklungssprache bleibt Deutsch. Texte werden lokalisierbar geschrieben und Zahlen/Datumsformate folgen der iPhone-Region. Der String-Katalog und die Übersetzungen folgen nach dem ersten Xcode-Build (Xcode extrahiert die Texte).
+
+## 14. Entscheidungen (Stand Phase 4)
+
+- **Export:** CSV mit 4 Dateien (Essen, Körper, Training, Supplements), Semikolon und Dezimalkomma, UTF-8 mit BOM, Schutz vor Formel-Injektion. Dazu ein JSON-Gesamtexport. Geteilt wird über das Teilen-Menü, MUKI lädt nichts selbst hoch.
+- **Waagen-Erinnerung:** Ab 11 Uhr ohne Messung erscheint eine Karte mit Link zur Withings-App (Fallback App Store). Eine Mitteilung gibt es optional, Standard aus. Sie wird bei jedem App-Start neu geplant.
+- **Widgets:** Target `MUKIWidgets`, App Group `group.de.muki.app`. Die App legt einen `WidgetSnapshot` ab (Ziel heute, gegessen, Eiweiß). Um Mitternacht beginnt das Widget von selbst bei 0.
+- **Live Activity:** Pausen-Timer mit `Text(timerInterval:)`, der Countdown läuft ohne Hintergrund-Updates. Es gibt immer nur eine Activity.
+- **Studio-Geofence:** `CLMonitor` mit 150 m Radius. Die Mitteilung kommt höchstens einmal pro Tag und nicht, wenn heute schon trainiert wird. Der Ort bleibt lokal.

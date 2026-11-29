@@ -104,6 +104,11 @@ struct SettingsView: View {
                     Text("Nur an Tagen ohne Messung. Die Hinweis-Karte auf „Heute“ erscheint ab 11 Uhr immer, die Mitteilung nur mit diesem Schalter.")
                 }
                 Section {
+                    NavigationLink("Studio-Erinnerung") { GymSettingsView() }
+                } footer: {
+                    Text("Betrittst du dein Studio, fragt MUKI, ob du das nächste Training starten möchtest – höchstens einmal am Tag.")
+                }
+                Section {
                     NavigationLink("Datenexport (CSV / JSON)") { ExportView() }
                 } header: {
                     Text("Daten")

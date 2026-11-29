@@ -207,3 +207,14 @@ public enum ScaleReminder {
         return !calendar.isDate(latestMeasurement, inSameDayAs: now)
     }
 }
+
+/// Studio-Erinnerung (Geofence): höchstens einmal pro Tag und nicht, wenn heute schon trainiert wird.
+public enum GymCheckIn {
+    public static let defaultRadiusMeters = 150.0
+
+    public static func shouldNotify(now: Date, lastNotified: Date?, hasWorkoutToday: Bool, calendar: Calendar) -> Bool {
+        if hasWorkoutToday { return false }
+        if let lastNotified, calendar.isDate(lastNotified, inSameDayAs: now) { return false }
+        return true
+    }
+}

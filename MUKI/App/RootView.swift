@@ -51,6 +51,7 @@ struct MainTabView: View {
         }
         .task {
             ExerciseLibrary.seedIfNeeded(in: context)
+            GymGeofence.shared.start(container: context.container)
             // Phase 2 braucht zusätzliche Berechtigungen (Ernährung schreiben, Workouts lesen).
             // Apple Health fragt nur nach, was noch nicht beantwortet wurde.
             try? await health.requestAuthorization()

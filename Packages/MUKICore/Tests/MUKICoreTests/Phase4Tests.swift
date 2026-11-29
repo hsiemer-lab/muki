@@ -68,3 +68,46 @@ struct ScaleReminderTests {
         #expect(!ScaleReminder.shouldRemind(now: noon, latestMeasurement: DayKey.at(0).date(hour: 7), calendar: calendar))
     }
 }
+
+@Suite("Widget-Daten")
+struct WidgetSnapshotTests {
+    let calendar = TestCalendar.utc
+
+    @Test("Gleicher Tag: Rest = Ziel − gegessen; neuer Tag: von vorn")
+    func display() {
+        let snapshot = WidgetSnapshot(day: .at(0), targetKcal: 2100, eatenKcal: 1460, proteinGrams: 112, proteinTargetGrams: 160, isCalibrated: true, updatedAt: DayKey.at(0).date(hour: 14))
+        let today = snapshot.display(at: DayKey.at(0).date(hour: 20), calendar: calendar)
+        #expect(today.remainingKcal == 640)
+        #expect(!today.isFromEarlierDay)
+        #expect(today.proteinProgress == 0.7)
+        let tomorrow = snapshot.display(at: DayKey.at(1).date(hour: 7), calendar: calendar)
+        #expect(tomorrow.isFromEarlierDay)
+        #expect(tomorrow.eatenKcal == 0)
+        #expect(tomorrow.remainingKcal == 2100)
+    }
+
+    @Test("Speichern und Laden über UserDefaults")
+    func roundTrip() throws {
+        let defaults = try #require(UserDefaults(suiteName: "muki.tests.widget"))
+        defaults.removeObject(forKey: WidgetSnapshot.defaultsKey)
+        #expect(WidgetSnapshot.load(from: defaults) == nil)
+        let snapshot = WidgetSnapshot(day: .at(0), targetKcal: nil, eatenKcal: 300, proteinGrams: 20, proteinTargetGrams: nil, isCalibrated: false, updatedAt: DayKey.at(0).date(hour: 9))
+        snapshot.save(to: defaults)
+        #expect(WidgetSnapshot.load(from: defaults) == snapshot)
+        #expect(snapshot.display(at: DayKey.at(0).date(hour: 10), calendar: calendar).kcalProgress == nil)
+    }
+}
+
+@Suite("Studio-Erinnerung")
+struct GymCheckInTests {
+    let calendar = TestCalendar.utc
+
+    @Test("Einmal pro Tag, nicht wenn schon trainiert")
+    func once() {
+        let now = DayKey.at(1).date(hour: 18)
+        #expect(GymCheckIn.shouldNotify(now: now, lastNotified: nil, hasWorkoutToday: false, calendar: calendar))
+        #expect(GymCheckIn.shouldNotify(now: now, lastNotified: DayKey.at(0).date(hour: 18), hasWorkoutToday: false, calendar: calendar))
+        #expect(!GymCheckIn.shouldNotify(now: now, lastNotified: DayKey.at(1).date(hour: 7), hasWorkoutToday: false, calendar: calendar))
+        #expect(!GymCheckIn.shouldNotify(now: now, lastNotified: nil, hasWorkoutToday: true, calendar: calendar))
+    }
+}

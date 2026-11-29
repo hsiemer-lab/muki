@@ -70,7 +70,11 @@ struct LiveWorkoutView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                RestTimerBar(session: session, onSkip: stopRest)
+                RestTimerBar(session: session, onSkip: stopRest, onAdjust: {
+                guard let timer = session.restTimer, let started = session.restStartedAt else { return }
+                RestTimerActivity.update(endsAt: started.addingTimeInterval(timer.duration), startedAt: started, nextUp: nextUpText)
+                scheduleRestAlarm()
+            })
             }
             .overlay(alignment: .top) {
                 if let recordMessage {
@@ -177,14 +181,25 @@ struct LiveWorkoutView: View {
             restsNow = true
         }
         if restsNow && nextSetID != nil {
-            session.restStartedAt = .now
+            let now = Date.now
+            session.restStartedAt = now
             session.restDuration = Double(set.restSeconds)
+            RestTimerActivity.start(workout: session.planName, endsAt: now.addingTimeInterval(Double(set.restSeconds)), nextUp: nextUpText)
         }
         try? context.save()
         scheduleRestAlarm()
     }
 
+    /// „Beinpresse – Satz 3“ für die Live Activity.
+    private var nextUpText: String {
+        guard let id = nextSetID,
+              let block = blocks.first(where: { $0.sets.contains { $0.id == id } }),
+              let set = block.sets.first(where: { $0.id == id }) else { return String(localized: "Training beenden") }
+        return String(localized: "\(block.name) – Satz \(set.setIndex + 1)")
+    }
+
     private func stopRest() {
+        RestTimerActivity.stop()
         session.restStartedAt = nil
         try? context.save()
         restAlarm?.cancel()
@@ -217,6 +232,7 @@ struct LiveWorkoutView: View {
         }
         session.endedAt = .now
         session.restStartedAt = nil
+        RestTimerActivity.stop()
         try? context.save()
         restAlarm?.cancel()
         let finished = session
@@ -491,6 +507,7 @@ private struct SetRow: View {
 private struct RestTimerBar: View {
     @Bindable var session: WorkoutSession
     let onSkip: () -> Void
+    var onAdjust: () -> Void = {}
 
     var body: some View {
         if let timer = session.restTimer {
@@ -532,6 +549,7 @@ private struct RestTimerBar: View {
     private func adjust(_ seconds: TimeInterval) {
         guard let timer = session.restTimer else { return }
         session.restDuration = timer.adjusted(by: seconds, now: .now).duration
+        onAdjust()
     }
 }
 

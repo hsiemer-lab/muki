@@ -28,6 +28,15 @@ Spezifikation und Arbeitsweise: [`CLAUDE.md`](CLAUDE.md). Recherche und Quellen:
 - **Supplements:** Einstellungen → Meine Supplements, abhaken auf Heute.
 - **Kalibrierung:** sichtbar ab 14 Tagen mit ≥ 10 vollständig erfassten Tagen und ≥ 8 Wiegungen (Badge „Kalibriert seit …“, Körper-Tab).
 
+## Phase 4 einrichten & testen
+
+- **Signing:** In Xcode bei *beiden* Targets (**MUKI** und **MUKIWidgets**) dein Team wählen. Die App Group `group.de.muki.app` legt Xcode beim automatischen Signieren selbst an. Falls Xcode meldet, dass die Gruppe vergeben ist: in beiden `.entitlements`-Dateien und in `WidgetSnapshot.appGroup` einen eigenen Namen eintragen, z. B. `group.<deinname>.muki`.
+- **Widget:** Sperrbildschirm lange drücken → Anpassen → Widgets → MUKI „Restbudget & Eiweiß“. Es aktualisiert sich, sobald du in MUKI etwas erfasst.
+- **Live Activity:** Training starten, Satz abhaken → Countdown auf dem Sperrbildschirm und in der Dynamic Island.
+- **Waagen-Erinnerung:** Ab 11 Uhr ohne Messung erscheint eine Karte auf Heute. Die Mitteilung schaltest du in den Einstellungen ein.
+- **Studio-Erinnerung:** Einstellungen → Studio-Erinnerung → im Studio „Ich bin gerade im Studio“ tippen, dann einschalten (Standort „Immer“ erlauben).
+- **Export:** Einstellungen → Datenexport → CSV oder JSON → Teilen.
+
 Im **Simulator** nutzt die App automatisch synthetische Daten (`MockHealthService`). Der Barcode-Scanner braucht ein echtes iPhone; im Simulator kann die Barcode-Nummer eingetippt werden (Open Food Facts wird echt abgefragt).
 
 ## Tests (Domain-Logik)
@@ -43,6 +52,7 @@ In Xcode: Schema **MUKICore** wählen und mit ⌘U testen.
 ## Struktur
 
 ```
+MUKIWidgets/          Widget-Extension: Sperrbildschirm-Widget, Live Activity (Pausen-Timer)
 MUKI/                 App (SwiftUI)
   App/                Einstieg, Tab-Bar, Preview-Daten
   Services/           HealthKit, Open Food Facts, KI auf dem Gerät, Texterkennung (+ Mocks)

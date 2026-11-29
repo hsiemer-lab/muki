@@ -61,6 +61,10 @@ struct TodayView: View {
             .sheet(item: $explanation) { ExplanationSheet(explanation: $0) }
             .sheet(isPresented: $showsSettings) { SettingsView() }
         }
+        .onChange(of: widgetToken, initial: true) { _, _ in
+            guard let snapshot = model.snapshot, day == DayKey(.now, calendar: .current) else { return }
+            WidgetBridge.update(balance: snapshot.withIntake(intake).balance, day: day)
+        }
         .task(id: profile) { await reload() }
         .task(id: profile) { await model.observeHealthChanges(profile: profile, local: localHistory) }
         .onAppear { Task { await reload() } }
@@ -77,6 +81,11 @@ struct TodayView: View {
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fertig") { showsSupplements = false } } }
             }
         }
+    }
+
+    /// Ändert sich, sobald Essen erfasst oder neu geladen wurde → Widget aktualisieren.
+    private var widgetToken: String {
+        "\(Int(intake.kcal))-\(Int(intake.proteinGrams))-\(model.snapshot?.loadedAt.timeIntervalSince1970 ?? 0)"
     }
 
     private func reload() async {

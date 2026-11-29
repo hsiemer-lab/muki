@@ -8,18 +8,64 @@
 
 /* Begin PBXBuildFile section */
 		4D554B490000000000000010 /* MUKICore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D554B490000000000000011 /* MUKICore */; };
+		4D554B490000000000000048 /* MUKICore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D554B490000000000000049 /* MUKICore */; };
+		4D554B49000000000000004A /* MUKIWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D554B490000000000000040 /* MUKIWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4D554B49000000000000004C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D554B490000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4D554B490000000000000047;
+			remoteInfo = MUKIWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4D554B49000000000000004B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				4D554B49000000000000004A /* MUKIWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		4D554B490000000000000001 /* MUKI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MUKI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D554B490000000000000013 /* MUKI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MUKI.entitlements; sourceTree = "<group>"; };
 		4D554B490000000000000014 /* MUKICore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = MUKICore; sourceTree = "<group>"; };
+		4D554B490000000000000040 /* MUKIWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MUKIWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D554B490000000000000041 /* MUKIWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MUKIWidgets.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4D554B490000000000000043 /* Exceptions for "MUKIWidgets" folder in "MUKIWidgets" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4D554B490000000000000047 /* MUKIWidgets */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4D554B490000000000000002 /* MUKI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MUKI;
+			sourceTree = "<group>";
+		};
+		4D554B490000000000000042 /* MUKIWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4D554B490000000000000043 /* Exceptions for "MUKIWidgets" folder in "MUKIWidgets" target */,
+			);
+			path = MUKIWidgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +79,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D554B490000000000000045 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D554B490000000000000048 /* MUKICore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -40,7 +94,9 @@
 			isa = PBXGroup;
 			children = (
 				4D554B490000000000000013 /* MUKI.entitlements */,
+				4D554B490000000000000041 /* MUKIWidgets.entitlements */,
 				4D554B490000000000000002 /* MUKI */,
+				4D554B490000000000000042 /* MUKIWidgets */,
 				4D554B490000000000000015 /* Packages */,
 				4D554B490000000000000005 /* Products */,
 			);
@@ -50,6 +106,7 @@
 			isa = PBXGroup;
 			children = (
 				4D554B490000000000000001 /* MUKI.app */,
+				4D554B490000000000000040 /* MUKIWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,10 +129,12 @@
 				4D554B490000000000000007 /* Sources */,
 				4D554B490000000000000003 /* Frameworks */,
 				4D554B490000000000000008 /* Resources */,
+				4D554B49000000000000004B /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				4D554B49000000000000004D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4D554B490000000000000002 /* MUKI */,
@@ -88,6 +147,29 @@
 			productReference = 4D554B490000000000000001 /* MUKI.app */;
 			productType = "com.apple.product-type.application";
 		};
+		4D554B490000000000000047 /* MUKIWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D554B490000000000000050 /* Build configuration list for PBXNativeTarget "MUKIWidgets" */;
+			buildPhases = (
+				4D554B490000000000000044 /* Sources */,
+				4D554B490000000000000045 /* Frameworks */,
+				4D554B490000000000000046 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4D554B490000000000000042 /* MUKIWidgets */,
+			);
+			name = MUKIWidgets;
+			packageProductDependencies = (
+				4D554B490000000000000049 /* MUKICore */,
+			);
+			productName = MUKIWidgets;
+			productReference = 4D554B490000000000000040 /* MUKIWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -99,6 +181,9 @@
 				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					4D554B490000000000000006 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					4D554B490000000000000047 = {
 						CreatedOnToolsVersion = 26.0;
 					};
 				};
@@ -121,12 +206,20 @@
 			projectRoot = "";
 			targets = (
 				4D554B490000000000000006 /* MUKI */,
+				4D554B490000000000000047 /* MUKIWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		4D554B490000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D554B490000000000000046 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -143,7 +236,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D554B490000000000000044 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		4D554B49000000000000004D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4D554B490000000000000047 /* MUKIWidgets */;
+			targetProxy = 4D554B49000000000000004C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4D554B490000000000000030 /* Debug */ = {
@@ -226,7 +334,10 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI speichert den Ort deines Studios für die Studio-Erinnerung. Der Ort bleibt auf deinem iPhone.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -265,7 +376,10 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI speichert den Ort deines Studios für die Studio-Erinnerung. Der Ort bleibt auf deinem iPhone.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -282,6 +396,64 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		4D554B49000000000000004E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MUKIWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MUKIWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.muki.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4D554B49000000000000004F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MUKIWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MUKIWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.muki.app.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
@@ -310,6 +482,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		4D554B490000000000000050 /* Build configuration list for PBXNativeTarget "MUKIWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D554B49000000000000004E /* Debug */,
+				4D554B49000000000000004F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -321,6 +502,10 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		4D554B490000000000000011 /* MUKICore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MUKICore;
+		};
+		4D554B490000000000000049 /* MUKICore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = MUKICore;
 		};
