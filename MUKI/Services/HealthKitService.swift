@@ -16,6 +16,8 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         HKQuantityType(.bodyFatPercentage),
         HKQuantityType(.leanBodyMass),
         HKQuantityType(.heartRate),
+        HKQuantityType(.restingHeartRate),
+        HKQuantityType(.heartRateVariabilitySDNN),
         HKCategoryType(.sleepAnalysis),
         HKObjectType.workoutType(),
     ]}
@@ -83,6 +85,52 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         )
         let samples = try await descriptor.result(for: store)
         return samples.map { MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: unit)) }
+    }
+
+    func heartSummary(today: DayKey, days: Int, calendar: Calendar) async throws -> HeartSummary {
+        let start = today.adding(days: -days, calendar: calendar).startDate(in: calendar)
+        let end = today.endDate(in: calendar)
+        async let resting = dailyAverages(.restingHeartRate, unit: Self.beatsPerMinute, from: start, to: end, calendar: calendar)
+        async let hrv = dailyAverages(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli), from: start, to: end, calendar: calendar)
+        async let todaySamples = quantitySamples(.heartRate, unit: Self.beatsPerMinute, from: today.startDate(in: calendar), to: end)
+        async let recentWorkouts = workouts(from: today.adding(days: -14, calendar: calendar).startDate(in: calendar), to: end)
+        let (restingByDay, hrvByDay, pulse) = try await (resting, hrv, todaySamples)
+        let lastWorkout = (try? await recentWorkouts)?.last { $0.averageHeartRate != nil }
+        return HeartSummary(
+            restingByDay: restingByDay,
+            hrvByDay: hrvByDay,
+            todayMin: pulse.min(),
+            todayAverage: pulse.isEmpty ? nil : pulse.reduce(0, +) / Double(pulse.count),
+            todayMax: pulse.max(),
+            lastWorkoutAverage: lastWorkout?.averageHeartRate
+        )
+    }
+
+    private func quantitySamples(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from: Date, to: Date) async throws -> [Double] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(identifier), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        return try await descriptor.result(for: store).map { $0.quantity.doubleValue(for: unit) }
+    }
+
+    /// Tagesmittel (z. B. Ruhepuls), mehrere Quellen nach HealthKit-Priorität.
+    private func dailyAverages(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from start: Date, to end: Date, calendar: Calendar) async throws -> [DayKey: Double] {
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end, options: .strictStartDate)
+        let descriptor = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(identifier), predicate: predicate),
+            options: .discreteAverage,
+            anchorDate: start,
+            intervalComponents: DateComponents(day: 1)
+        )
+        let collection = try await descriptor.result(for: store)
+        var result: [DayKey: Double] = [:]
+        for statistics in collection.statistics() {
+            guard let average = statistics.averageQuantity() else { continue }
+            result[DayKey(statistics.startDate, calendar: calendar)] = average.doubleValue(for: unit)
+        }
+        return result
     }
 
     func sleepSegments(from: Date, to: Date) async throws -> [SleepSegment] {

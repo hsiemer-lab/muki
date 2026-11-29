@@ -110,7 +110,40 @@ enum SleepTexts {
     }
 }
 
-/// Kleine Karte auf „Heute“.
+/// Schlafring: geschlafen vs. Schlafziel (8 h), wie der Kalorienring.
+struct SleepRing: View {
+    let asleep: TimeInterval
+    var goalHours: Double = SleepGoal.defaultHours
+    var lineWidth: CGFloat = 12
+
+    private var progress: Double { SleepGoal.progress(asleep: asleep, goalHours: goalHours) }
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.indigo.opacity(0.15), lineWidth: lineWidth)
+            Circle()
+                .trim(from: 0, to: min(progress, 1))
+                .stroke(Color.indigo, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+            VStack(spacing: 0) {
+                Image(systemName: "moon.fill").font(.caption).foregroundStyle(.indigo)
+                Text(SleepTexts.hours(asleep))
+                    .font(.system(.title3, design: .rounded, weight: .bold))
+                    .monospacedDigit()
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+                Text("von \(Fmt.number(goalHours)) h").font(.caption2).foregroundStyle(.secondary)
+            }
+            .padding(lineWidth)
+        }
+        .animation(.smooth, value: asleep)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Schlaf")
+        .accessibilityValue("\(SleepTexts.hours(asleep)) von \(Fmt.number(goalHours)) Stunden")
+    }
+}
+
+/// Schlaf-Karte auf „Heute“: Ring links, Details rechts.
 struct SleepTodayCard: View {
     let nights: [SleepNight]
     let evaluation: SleepAnalysis.Evaluation?
@@ -121,14 +154,24 @@ struct SleepTodayCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(title: "Schlaf", systemImage: "bed.double")
                 if let last = nights.last, let evaluation {
-                    HStack(alignment: .firstTextBaseline) {
-                        BigValue(value: SleepTexts.hours(last.asleep), caption: caption(last))
-                        Spacer()
-                        Label(evaluation.overall.title, systemImage: evaluation.overall.systemImage)
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(evaluation.overall.tint)
+                    HStack(spacing: Theme.spacing) {
+                        SleepRing(asleep: last.asleep)
+                            .frame(width: 120, height: 120)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(evaluation.overall.title, systemImage: evaluation.overall.systemImage)
+                                .font(.headline)
+                                .foregroundStyle(evaluation.overall.tint)
+                            Text(caption(last))
+                                .font(.footnote).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if let efficiency = last.efficiency {
+                                Text("Effizienz \(Fmt.percent(fraction: efficiency, decimals: 0))")
+                                    .font(.footnote).monospacedDigit()
+                            }
+                            if last.hasStages { StageBar(night: last).frame(height: 8) }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    if last.hasStages { StageBar(night: last).frame(height: 10) }
                 } else {
                     Text("Noch keine Schlafdaten in Apple Health").foregroundStyle(.secondary)
                 }
@@ -138,7 +181,7 @@ struct SleepTodayCard: View {
 
     private func caption(_ night: SleepNight) -> String {
         let isLastNight = night.day == DayKey(.now, calendar: .current)
-        let when = isLastNight ? String(localized: "letzte Nacht") : String(localized: "Nacht auf \(Fmt.date(night.day.startDate(in: .current)))")
+        let when = isLastNight ? String(localized: "Letzte Nacht") : String(localized: "Nacht auf \(Fmt.date(night.day.startDate(in: .current)))")
         return "\(when) · \(Fmt.time(night.start))–\(Fmt.time(night.end))"
     }
 }
@@ -157,15 +200,16 @@ struct SleepBodyCard: View {
             VStack(alignment: .leading, spacing: 12) {
                 CardHeader(title: "Schlaf", systemImage: "bed.double")
                 if let last = nights.last, let evaluation {
-                    HStack(alignment: .firstTextBaseline) {
-                        BigValue(value: SleepTexts.hours(last.asleep), caption: String(localized: "letzte Nacht"))
-                        Spacer()
-                        if let average = evaluation.averageAsleep {
-                            VStack(alignment: .trailing, spacing: 0) {
-                                Text(SleepTexts.hours(average)).font(.headline).monospacedDigit()
-                                Text("Ø 7 Nächte").font(.caption).foregroundStyle(.secondary)
+                    HStack(spacing: Theme.spacing) {
+                        SleepRing(asleep: last.asleep).frame(width: 130, height: 130)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Letzte Nacht").font(.subheadline).foregroundStyle(.secondary)
+                            Text("\(Fmt.time(last.start))–\(Fmt.time(last.end))").font(.headline).monospacedDigit()
+                            if let average = evaluation.averageAsleep {
+                                Text("Ø 7 Nächte: \(SleepTexts.hours(average))").font(.subheadline).monospacedDigit()
                             }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     Text(SleepTexts.headline(evaluation))
                         .font(.callout)

@@ -16,6 +16,10 @@ struct TodayView: View {
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
     @State private var showsTreatPlanner = false
+    @State private var scalePopupVisible = false
+    @State private var scaleIconBounce = 0
+    @AppStorage("reminder.scale.popupDay") private var scalePopupShownDay = ""
+    @Environment(\.openURL) private var openURL
     @State private var showsSupplements = false
     @Query private var entries: [FoodEntry]
     @Query(filter: #Predicate<Supplement> { !$0.isArchived }) private var supplements: [Supplement]
@@ -48,11 +52,33 @@ struct TodayView: View {
                 AddFoodButton { showsAddFood = true }
                     .padding()
             }
+            .overlay(alignment: .top) {
+                if scalePopupVisible {
+                    ScaleReminderPopup(onOpenWithings: openWithings, onDismiss: collapseScalePopup)
+                        .padding(.top, 4)
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .top).combined(with: .opacity),
+                            // „Zoomt“ nach oben rechts zum Symbol neben dem Zahnrad.
+                            removal: .scale(scale: 0.05, anchor: .topTrailing).combined(with: .opacity)
+                        ))
+                }
+            }
             .sheet(isPresented: $showsAddFood) {
                 AddFoodSheet(day: day)
             }
             .navigationTitle("Heute")
             .toolbar {
+                if needsScale && !scalePopupVisible {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            withAnimation(.spring(duration: 0.4)) { scalePopupVisible = true }
+                        } label: {
+                            Image(systemName: "scalemass")
+                                .symbolEffect(.bounce, value: scaleIconBounce)
+                        }
+                        .accessibilityLabel("Heute noch keine Waagen-Messung")
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
                 }
@@ -61,6 +87,7 @@ struct TodayView: View {
             .sheet(item: $explanation) { ExplanationSheet(explanation: $0) }
             .sheet(isPresented: $showsSettings) { SettingsView() }
         }
+        .onChange(of: model.snapshot?.loadedAt) { _, _ in showScalePopupIfNeeded() }
         .onChange(of: widgetToken, initial: true) { _, _ in
             guard let snapshot = model.snapshot, day == DayKey(.now, calendar: .current) else { return }
             WidgetBridge.update(balance: snapshot.withIntake(intake).balance, day: day)
@@ -80,6 +107,46 @@ struct TodayView: View {
                 SupplementCheckList(day: day)
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fertig") { showsSupplements = false } } }
             }
+        }
+    }
+
+    // MARK: - Waagen-Hinweis
+
+    /// Heute (ab 11 Uhr) noch keine Messung.
+    private var needsScale: Bool {
+        guard let snapshot = model.snapshot, day == DayKey(.now, calendar: .current) else { return false }
+        return ScaleReminder.shouldRemind(now: .now, latestMeasurement: snapshot.latestWeight?.date, calendar: .current)
+    }
+
+    /// Einmal am Tag als Popup, danach nur noch als Symbol.
+    private func showScalePopupIfNeeded() {
+        guard needsScale else {
+            scalePopupVisible = false
+            return
+        }
+        guard scalePopupShownDay != day.description else { return }
+        scalePopupShownDay = day.description
+        withAnimation(.spring(duration: 0.5)) { scalePopupVisible = true }
+        Task {
+            try? await Task.sleep(for: .seconds(5))
+            collapseScalePopup()
+        }
+    }
+
+    private func collapseScalePopup() {
+        guard scalePopupVisible else { return }
+        withAnimation(.easeIn(duration: 0.45)) { scalePopupVisible = false }
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            scaleIconBounce += 1
+        }
+    }
+
+    private func openWithings() {
+        collapseScalePopup()
+        guard let app = ScaleReminderCard.withingsApp else { return }
+        openURL(app) { accepted in
+            if !accepted, let store = ScaleReminderCard.withingsAppStore { openURL(store) }
         }
     }
 
@@ -124,25 +191,24 @@ struct TodayView: View {
         return VStack(spacing: Theme.spacing) {
             if balance.energyToday == nil && snapshot.latestWeight == nil {
                 MissingDataCard()
-            } else if day == DayKey(.now, calendar: .current),
-                      ScaleReminder.shouldRemind(now: .now, latestMeasurement: snapshot.latestWeight?.date, calendar: .current) {
-                ScaleReminderCard()
             }
             budgetCard(balance)
-            InsightsCard(insights: insights(snapshot))
-            ForEach(Self.cardOrder(for: balance.mode), id: \.self) { kind in
+            ForEach(Self.cardOrder, id: \.self) { kind in
                 switch kind {
-                case .weight: weightCard(snapshot)
-                case .energy: energyCard(snapshot)
-                case .steps: stepsCard(snapshot)
-                case .training: trainingCard
                 case .sleep:
                     SleepTodayCard(nights: snapshot.sleepNights, evaluation: snapshot.sleepEvaluation) {
                         explanation = SleepTexts.explanation(nights: snapshot.sleepNights, evaluation: snapshot.sleepEvaluation)
                     }
+                case .training: trainingCard
+                case .heart:
+                    HeartCard(heart: snapshot.heart, today: day) { explanation = HeartCard.explanation(snapshot.heart) }
+                case .steps: stepsCard(snapshot)
+                case .energy: energyCard(snapshot)
+                case .supplements: if !supplements.isEmpty { supplementsCard }
+                case .insights: InsightsCard(insights: insights(snapshot))
+                case .weight: weightCard(snapshot)
                 }
             }
-            if !supplements.isEmpty { supplementsCard }
         }
     }
 
@@ -364,17 +430,10 @@ struct TodayView: View {
         )
     }
 
-    enum CardKind: Hashable { case weight, energy, steps, training, sleep }
+    enum CardKind: Hashable { case sleep, training, heart, steps, energy, supplements, insights, weight }
 
-    /// Reihenfolge der Karten richtet sich nach dem Ziel.
-    static func cardOrder(for mode: GoalMode) -> [CardKind] {
-        switch mode {
-        case .recomposition, .buildMuscle: [.training, .weight, .sleep, .energy, .steps]
-        case .loseWeight, .maintain: [.weight, .energy, .sleep, .training, .steps]
-        case .endurance: [.energy, .sleep, .steps, .training, .weight]
-        case .overview: [.sleep, .energy, .weight, .steps, .training]
-        }
-    }
+    /// Feste Reihenfolge unter dem Kalorien-Block: Schlaf, Training, Herz, Schritte, Verbrauch, …, Gewichtstrend ganz unten.
+    static let cardOrder: [CardKind] = [.sleep, .training, .heart, .steps, .energy, .supplements, .insights, .weight]
 }
 
 /// Hinweis, wenn Apple Health (noch) keine Daten liefert.

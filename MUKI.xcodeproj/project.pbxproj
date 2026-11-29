@@ -333,7 +333,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls, Ruhepuls, Herzfrequenzvariabilität und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI speichert den Ort deines Studios für die Studio-Erinnerung. Der Ort bleibt auf deinem iPhone.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können.";
@@ -375,7 +375,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert.";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls, Ruhepuls, Herzfrequenzvariabilität und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI speichert den Ort deines Studios für die Studio-Erinnerung. Der Ort bleibt auf deinem iPhone.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können.";

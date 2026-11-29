@@ -23,6 +23,8 @@ struct TodaySnapshot: Sendable {
     /// Schlaf der letzten 30 Nächte (älteste zuerst) und Bewertung der letzten Nacht.
     let sleepNights: [SleepNight]
     let sleepEvaluation: SleepAnalysis.Evaluation?
+    /// Herz-Werte (Ruhepuls, HRV, Puls heute) – leer, wenn der Tracker nichts liefert.
+    let heart: HeartSummary
     let loadedAt: Date
 
     /// Bilanz mit dem erfassten Essen von heute (lokal, ohne neue Health-Abfrage).
@@ -116,6 +118,7 @@ final class TodayViewModel {
         // Schlaf ist Zusatzinfo: fehlt die Berechtigung, bleibt der Rest trotzdem nutzbar.
         let sleepStart = today.adding(days: -sleepHistoryDays, calendar: calendar).startDate(in: calendar)
         let sleepSegments = (try? await health.sleepSegments(from: sleepStart, to: now)) ?? []
+        let heart = (try? await health.heartSummary(today: today, days: 35, calendar: calendar)) ?? HeartSummary()
         let sleepNights = SleepAnalysis.nights(from: sleepSegments, calendar: calendar)
         let sleepEvaluation = SleepAnalysis.evaluate(
             nights: sleepNights, ageYears: profile.age(in: today.year), segments: sleepSegments, calendar: calendar
@@ -197,6 +200,7 @@ final class TodayViewModel {
             calibration: calibration,
             sleepNights: sleepNights,
             sleepEvaluation: sleepEvaluation,
+            heart: heart,
             loadedAt: now
         )
     }

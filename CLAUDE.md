@@ -293,3 +293,10 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 - **Widgets:** Target `MUKIWidgets`, App Group `group.de.muki.app`. Die App legt einen `WidgetSnapshot` ab (Ziel heute, gegessen, Eiweiß). Um Mitternacht beginnt das Widget von selbst bei 0.
 - **Live Activity:** Pausen-Timer mit `Text(timerInterval:)`, der Countdown läuft ohne Hintergrund-Updates. Es gibt immer nur eine Activity.
 - **Studio-Geofence:** `CLMonitor` mit 150 m Radius. Die Mitteilung kommt höchstens einmal pro Tag und nicht, wenn heute schon trainiert wird. Der Ort bleibt lokal.
+
+## 15. Entscheidungen (nach Phase 4, Feedback zum Heute-Screen)
+
+- **Reihenfolge Heute (fest, nicht mehr je Ziel):** Kalorien-Block → Schlaf → Training → Herz → Schritte → Verbrauch → Supplements → Hinweise („Für dich“) → Gewichtstrend ganz unten.
+- **Schlaf als Ring** (Ziel 8 h = Mitte von 7–9 h), daneben Bewertung, Zeiten, Effizienz und Phasen.
+- **Herz-Karte:** Ruhepuls groß mit 14-Tage-Verlauf, dazu HRV, Puls heute (min–max) und Ø letztes Training. Hinweis nur bei deutlicher Abweichung vom eigenen Mittel (≥ 5 bpm über die 30 Tage davor), freundlich und ohne Befund.
+- **Waagen-Hinweis:** keine Karte mehr. Er erscheint einmal am Tag als Popup, zoomt nach 5 s (oder bei „Später“) zu einem Waagen-Symbol neben dem Zahnrad und verschwindet, sobald eine Messung da ist. Antippen des Symbols öffnet das Popup wieder.

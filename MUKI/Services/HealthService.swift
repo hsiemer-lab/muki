@@ -48,6 +48,9 @@ protocol HealthService: Sendable {
     /// Alle Messungen eines Körperwerts im Zeitraum, aufsteigend sortiert.
     func bodyMeasurements(_ metric: BodyMetric, from: Date, to: Date) async throws -> [MeasuredValue]
 
+    /// Ruhepuls, HRV (letzte `days` Tage), Puls heute und Ø-Puls des letzten Trainings.
+    func heartSummary(today: DayKey, days: Int, calendar: Calendar) async throws -> HeartSummary
+
     /// Schlafabschnitte im Zeitraum (z. B. von Polar), aufsteigend.
     func sleepSegments(from: Date, to: Date) async throws -> [SleepSegment]
 
