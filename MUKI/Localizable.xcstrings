@@ -866,6 +866,26 @@
         }
       }
     },
+    "Andere Sportart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other sport"
+          }
+        }
+      }
+    },
+    "Andere Sportart, z. B. Volleyball, Boxen, Klettern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other sport, e.g. volleyball, boxing, climbing"
+          }
+        }
+      }
+    },
     "Anderen Barcode scannen": {
       "localizations": {
         "en": {
@@ -1931,12 +1951,32 @@
         }
       }
     },
+    "Die KI hat keinen brauchbaren Plan geliefert. Versuch es noch einmal oder wähle eine Sportart aus der Liste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI didn't deliver a usable plan. Please try again or choose a sport from the list."
+          }
+        }
+      }
+    },
     "Die KI ist gerade nicht verfügbar.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "AI isn't available right now."
+          }
+        }
+      }
+    },
+    "Die KI läuft auf deinem iPhone und kennt keine tagesaktuellen Studien – sie wendet allgemeine trainingswissenschaftliche Prinzipien an. MUKI lässt nur Übungen aus deiner Bibliothek zu und begrenzt Sätze und Wiederholungen. Bitte prüfen, bevor du übernimmst.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The AI runs on your iPhone and doesn't know the latest studies – it applies general training science principles. MUKI only allows exercises from your library and limits sets and reps. Please review before adopting."
           }
         }
       }
@@ -3929,6 +3969,16 @@
         }
       }
     },
+    "KI-Vorschlag – bitte prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI suggestion – please review"
+          }
+        }
+      }
+    },
     "Kabelzug": {
       "localizations": {
         "en": {
@@ -5675,6 +5725,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plans"
+          }
+        }
+      }
+    },
+    "Pläne mit KI vorschlagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest plans with AI"
           }
         }
       }

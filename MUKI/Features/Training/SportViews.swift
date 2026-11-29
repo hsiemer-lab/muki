@@ -104,6 +104,11 @@ struct SportProgramsView: View {
     @Query private var exercises: [Exercise]
     @State private var sports = AppSettings.sports
     @State private var added = 0
+    @Environment(\.trainingAI) private var ai
+    @State private var otherSport = ""
+    @State private var aiPlans: [AISportPlan] = []
+    @State private var aiWorking = false
+    @State private var aiError: String?
 
     var body: some View {
         List {
@@ -146,6 +151,27 @@ struct SportProgramsView: View {
             }
 
             Section {
+                TextField("Andere Sportart, z. B. Volleyball, Boxen, Klettern", text: $otherSport)
+                    .submitLabel(.go)
+                    .onSubmit(suggestWithAI)
+                Button(action: suggestWithAI) {
+                    HStack {
+                        Label("Pläne mit KI vorschlagen", systemImage: "sparkles")
+                        if aiWorking { Spacer(); ProgressView() }
+                    }
+                }
+                .disabled(aiWorking || otherSport.trimmingCharacters(in: .whitespaces).count < 3)
+                if let aiError {
+                    Text(aiError).font(.footnote).foregroundStyle(.secondary)
+                }
+                ForEach(aiPlans) { plan in aiPlanRow(plan) }
+            } header: {
+                Text("Andere Sportart")
+            } footer: {
+                Text("Die KI läuft auf deinem iPhone und kennt keine tagesaktuellen Studien – sie wendet allgemeine trainingswissenschaftliche Prinzipien an. MUKI lässt nur Übungen aus deiner Bibliothek zu und begrenzt Sätze und Wiederholungen. Bitte prüfen, bevor du übernimmst.")
+            }
+
+            Section {
                 Text("Die Pläne ergänzen dein Sporttraining, sie ersetzen kein Techniktraining. Starte mit Gewichten, bei denen du 2–3 Wiederholungen „in Reserve“ hast, und steigere langsam. Sprünge erst, wenn die Grundübungen sauber sitzen.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
@@ -183,17 +209,71 @@ struct SportProgramsView: View {
         .padding(.vertical, 4)
     }
 
+    private func aiPlanRow(_ plan: AISportPlan) -> some View {
+        let sport = otherSport.trimmingCharacters(in: .whitespaces)
+        let title = "\(sport) – \(plan.title)"
+        let isAdded = plans.contains { $0.name == title }
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label(title, systemImage: "sparkles").font(.headline)
+                Spacer()
+                if isAdded {
+                    Label("Übernommen", systemImage: "checkmark.circle.fill")
+                        .font(.caption.weight(.medium)).foregroundStyle(Theme.accent)
+                } else {
+                    Button("Übernehmen") { adopt(plan.exercises, title: title) }
+                        .buttonStyle(.borderedProminent).controlSize(.small)
+                }
+            }
+            Text(plan.rationale).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            ForEach(Array(plan.exercises.enumerated()), id: \.offset) { _, entry in
+                HStack {
+                    Text(exerciseName(entry.key)).font(.subheadline)
+                    Spacer()
+                    Text("\(entry.sets) × \(entry.reps.lower)–\(entry.reps.upper)")
+                        .font(.subheadline).monospacedDigit().foregroundStyle(.secondary)
+                }
+            }
+            Text("KI-Vorschlag – bitte prüfen").font(.caption2).foregroundStyle(.orange)
+        }
+        .padding(.vertical, 4)
+    }
+
+    private func suggestWithAI() {
+        let sport = otherSport.trimmingCharacters(in: .whitespaces)
+        guard sport.count >= 3, !aiWorking else { return }
+        aiWorking = true
+        aiError = nil
+        aiPlans = []
+        ExerciseLibrary.seedIfNeeded(in: context)
+        let catalog = ((try? context.fetch(FetchDescriptor<Exercise>())) ?? [])
+            .filter { !$0.isArchived }
+            .compactMap { exercise in exercise.seedKey.map { (key: $0, name: exercise.name) } }
+        Task {
+            defer { aiWorking = false }
+            do {
+                aiPlans = try await ai.suggestPlans(sport: sport, exercises: catalog)
+            } catch {
+                aiError = error.localizedDescription
+            }
+        }
+    }
+
     private func exerciseName(_ key: String) -> String {
         exercises.first { $0.seedKey == key }?.name ?? key
     }
 
     /// Legt den Plan in „Trainingspläne“ an; fehlende Übungen werden vorher aus der Bibliothek ergänzt.
     private func adopt(_ program: SportProgram, title: String) {
+        adopt(program.exercises, title: title)
+    }
+
+    private func adopt(_ programExercises: [ProgramExercise], title: String) {
         ExerciseLibrary.seedIfNeeded(in: context)
         let all = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
         let plan = WorkoutPlan(name: title, position: (plans.map(\.position).max() ?? -1) + 1)
         context.insert(plan)
-        for (position, entry) in program.exercises.enumerated() {
+        for (position, entry) in programExercises.enumerated() {
             guard let exercise = all.first(where: { $0.seedKey == entry.key }) else { continue }
             let planned = PlannedExercise(
                 exercise: exercise, position: position, targetSets: entry.sets,

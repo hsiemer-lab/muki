@@ -150,3 +150,43 @@ public enum SportPrograms {
         Set(all.flatMap { $0.exercises.map(\.key) })
     }
 }
+
+/// Prüft KI-Planvorschläge: nur bekannte Übungen, keine Doppelungen, sinnvolle Sätze/Wiederholungen.
+public enum AIPlanValidator {
+    public static let maxExercises = 8
+    public static let setsRange = 1...6
+    public static let repsRange = 1...30
+
+    public struct RawExercise: Sendable, Equatable {
+        public let key: String
+        public let sets: Int
+        public let repsMin: Int
+        public let repsMax: Int
+
+        public init(key: String, sets: Int, repsMin: Int, repsMax: Int) {
+            self.key = key
+            self.sets = sets
+            self.repsMin = repsMin
+            self.repsMax = repsMax
+        }
+    }
+
+    public static func sanitize(_ raw: [RawExercise], knownKeys: Set<String>) -> [ProgramExercise] {
+        var seen: Set<String> = []
+        var result: [ProgramExercise] = []
+        for item in raw {
+            let key = item.key.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard knownKeys.contains(key), !seen.contains(key) else { continue }
+            seen.insert(key)
+            let sets = min(max(item.sets, setsRange.lowerBound), setsRange.upperBound)
+            var low = min(max(item.repsMin, repsRange.lowerBound), repsRange.upperBound)
+            var high = min(max(item.repsMax, repsRange.lowerBound), repsRange.upperBound)
+            if low > high { swap(&low, &high) }
+            // Pause nach Wiederholungsbereich: schwer = länger.
+            let rest = high <= 6 ? 150 : (high <= 10 ? 90 : 60)
+            result.append(ProgramExercise(key, sets, RepRange(low, high), rest: rest))
+            if result.count == maxExercises { break }
+        }
+        return result
+    }
+}

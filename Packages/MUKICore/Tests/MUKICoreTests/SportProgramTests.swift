@@ -38,3 +38,23 @@ struct SportProgramTests {
         #expect(keys.contains("nordic_curl") && keys.contains("copenhagen"))
     }
 }
+
+@Suite("KI-Pläne prüfen")
+struct AIPlanValidatorTests {
+    @Test("Unbekannte und doppelte Übungen fliegen raus, Werte werden begrenzt")
+    func sanitize() {
+        let raw = [
+            AIPlanValidator.RawExercise(key: "squat", sets: 10, repsMin: 12, repsMax: 3),
+            AIPlanValidator.RawExercise(key: "flying_unicorn_press", sets: 3, repsMin: 8, repsMax: 10),
+            AIPlanValidator.RawExercise(key: "squat", sets: 3, repsMin: 8, repsMax: 10),
+            AIPlanValidator.RawExercise(key: " pallof_press ", sets: 0, repsMin: 0, repsMax: 50),
+        ]
+        let result = AIPlanValidator.sanitize(raw, knownKeys: ["squat", "pallof_press"])
+        #expect(result.map(\.key) == ["squat", "pallof_press"])
+        #expect(result[0].sets == 6)
+        #expect(result[0].reps == RepRange(3, 12))
+        #expect(result[1].sets == 1)
+        #expect(result[1].reps == RepRange(1, 30))
+        #expect(result[0].restSeconds == 60)
+    }
+}

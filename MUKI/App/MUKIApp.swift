@@ -7,6 +7,7 @@ struct MUKIApp: App {
     private let health: any HealthService
     private let foodLookup: any FoodLookupService = OpenFoodFactsService()
     private let foodAI: any FoodAIService
+    private let trainingAI: any TrainingAIService
     private let container: ModelContainer
 
     init() {
@@ -16,9 +17,11 @@ struct MUKIApp: App {
         health = MockHealthService()
         // Apple Intelligence läuft im Simulator nur auf Macs mit Apple Intelligence – Mock ist verlässlicher.
         foodAI = MockFoodAIService()
+        trainingAI = MockTrainingAI()
         #else
         health = HealthKitService()
         foodAI = OnDeviceFoodAI()
+        trainingAI = OnDeviceTrainingAI()
         #endif
         do {
             container = try ModelContainer(for: MUKISchema.schema)
@@ -33,6 +36,7 @@ struct MUKIApp: App {
                 .environment(\.healthService, health)
                 .environment(\.foodLookup, foodLookup)
                 .environment(\.foodAI, foodAI)
+                .environment(\.trainingAI, trainingAI)
         }
         .modelContainer(container)
     }
@@ -42,4 +46,5 @@ extension EnvironmentValues {
     @Entry var healthService: any HealthService = MockHealthService()
     @Entry var foodLookup: any FoodLookupService = MockFoodLookupService()
     @Entry var foodAI: any FoodAIService = MockFoodAIService()
+    @Entry var trainingAI: any TrainingAIService = MockTrainingAI()
 }
