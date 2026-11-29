@@ -16,6 +16,7 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         HKQuantityType(.bodyFatPercentage),
         HKQuantityType(.leanBodyMass),
         HKQuantityType(.heartRate),
+        HKCategoryType(.sleepAnalysis),
         HKObjectType.workoutType(),
     ]}
     /// Schreiben: Ernährung (pro Eintrag) und optional Krafttraining.
@@ -42,6 +43,7 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         HKQuantityType(.bodyMass),
         HKQuantityType(.bodyFatPercentage),
         HKQuantityType(.leanBodyMass),
+        HKCategoryType(.sleepAnalysis),
         HKObjectType.workoutType(),
     ]}
 
@@ -81,6 +83,28 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         )
         let samples = try await descriptor.result(for: store)
         return samples.map { MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: unit)) }
+    }
+
+    func sleepSegments(from: Date, to: Date) async throws -> [SleepSegment] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let samples = try await descriptor.result(for: store)
+        return samples.compactMap { sample in
+            guard let value = HKCategoryValueSleepAnalysis(rawValue: sample.value) else { return nil }
+            let stage: SleepSegment.Stage = switch value {
+            case .inBed: .inBed
+            case .awake: .awake
+            case .asleepCore: .core
+            case .asleepDeep: .deep
+            case .asleepREM: .rem
+            case .asleepUnspecified: .asleep
+            @unknown default: .asleep
+            }
+            return SleepSegment(start: sample.startDate, end: sample.endDate, stage: stage)
+        }
     }
 
     func workouts(from: Date, to: Date) async throws -> [ExternalWorkout] {

@@ -48,6 +48,9 @@ protocol HealthService: Sendable {
     /// Alle Messungen eines Körperwerts im Zeitraum, aufsteigend sortiert.
     func bodyMeasurements(_ metric: BodyMetric, from: Date, to: Date) async throws -> [MeasuredValue]
 
+    /// Schlafabschnitte im Zeitraum (z. B. von Polar), aufsteigend.
+    func sleepSegments(from: Date, to: Date) async throws -> [SleepSegment]
+
     /// Workouts im Zeitraum (z. B. von Polar), inkl. aktivem Verbrauch und Ø-Puls, falls vorhanden.
     func workouts(from: Date, to: Date) async throws -> [ExternalWorkout]
 

@@ -131,6 +131,10 @@ struct BodyView: View {
         forecastCard(snapshot)
         if !snapshot.fatMass.isEmpty { compositionCard(snapshot) }
         tdeeCard(snapshot)
+        SleepBodyCard(
+            nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation, rangeDays: range.rawValue,
+            onTap: { explanation = SleepTexts.explanation(nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation) }
+        )
         WeeklyReviewCard(intake: localIntake(), weightTrend: snapshot.weight, sessions: sessions)
     }
 

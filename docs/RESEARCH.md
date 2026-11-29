@@ -134,3 +134,12 @@ Reihenfolge der Quellen, von verlässlich nach geschätzt:
   - Rotwein ≈ 83
   - Pils ≈ 41
   - Gin Tonic ≈ 69
+
+## 13. Schlaf
+
+- **Dauer:** Für Erwachsene werden ≥ 7 h empfohlen ([Watson et al. 2015, AASM/SRS](https://pubmed.ncbi.nlm.nih.gov/25979105/)), als Bereich 7–9 h, ab 65 Jahren 7–8 h ([Hirshkowitz et al. 2015, NSF](https://pubmed.ncbi.nlm.nih.gov/29073412/)). Bewertung in MUKI: 7 h bis Obergrenze + 1 h = gut, 6–7 h = okay, darunter = ausbaufähig.
+- **Effizienz:** geschlafen ÷ im Bett. Ab etwa 85 % gilt das als gut; das ist ein üblicher Praxiswert, kein strenger Grenzwert.
+- **Regelmäßigkeit:** Sleep Regularity Index (SRI, Phillips et al. 2017). Er gibt an, wie wahrscheinlich man 24 h später im gleichen Zustand ist (Schlaf oder wach), skaliert auf 0–100. In der UK Biobank (ca. 61.000 Personen) sagte er die Sterblichkeit stärker voraus als die Schlafdauer ([Windred et al. 2024](https://pubmed.ncbi.nlm.nih.gov/37995126/), [PMC10782501](https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/)). MUKI rechnet in 5-Minuten-Abschnitten über die letzten 7 Nächte, sobald es mindestens 3 aufeinanderfolgende Nächte gibt. Die Stufen (≥ 80 regelmäßig, 70–80 mittel) sind **eigene Orientierungswerte**, keine veröffentlichten Grenzwerte.
+- **Phasen** (Tief/Leicht/REM) von Trackern sind Schätzungen aus Bewegung und Puls. MUKI zeigt sie an, bewertet sie aber nicht.
+- **Ton:** keine Punktzahl und kein Rot. „Ausbaufähig“ statt „schlecht“. Der Hinweis, dass kurze Nächte oft mehr Hunger machen, ist bewusst vorsichtig formuliert: Schlafmangel geht in Studien mit höherer Energiezufuhr einher, die Größe des Effekts schwankt.
+- Mehrere Quellen (z. B. Polar und iPhone) werden zusammengeführt: Überschneidungen zählen nur einmal, Wachphasen werden abgezogen, Mittagsschlaf (10–19 Uhr) zählt nicht zur Nacht.

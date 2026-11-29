@@ -20,6 +20,9 @@ struct TodaySnapshot: Sendable {
     let energyDensity: EnergyDensity.Estimate?
     /// Kalibrierung inkl. Verlauf (Körper-Tab).
     let calibration: Calibration?
+    /// Schlaf der letzten 30 Nächte (älteste zuerst) und Bewertung der letzten Nacht.
+    let sleepNights: [SleepNight]
+    let sleepEvaluation: SleepAnalysis.Evaluation?
     let loadedAt: Date
 
     /// Bilanz mit dem erfassten Essen von heute (lokal, ohne neue Health-Abfrage).
@@ -62,6 +65,7 @@ final class TodayViewModel {
     /// Wie weit zurück Körperwerte gelesen werden (Trend braucht Vorlauf).
     nonisolated static let bodyHistoryDays = 120
     nonisolated static let chartDays = 30
+    nonisolated static let sleepHistoryDays = 31
 
     init(health: any HealthService, calendar: Calendar = .current, now: @escaping @Sendable () -> Date = { .now }) {
         self.health = health
@@ -108,6 +112,14 @@ final class TodayViewModel {
 
         let (energyDays, stepsByDay, weightSamples, fatSamples, leanSamples) =
             try await (energy, steps, weights, bodyFat, leanMass)
+
+        // Schlaf ist Zusatzinfo: fehlt die Berechtigung, bleibt der Rest trotzdem nutzbar.
+        let sleepStart = today.adding(days: -sleepHistoryDays, calendar: calendar).startDate(in: calendar)
+        let sleepSegments = (try? await health.sleepSegments(from: sleepStart, to: now)) ?? []
+        let sleepNights = SleepAnalysis.nights(from: sleepSegments, calendar: calendar)
+        let sleepEvaluation = SleepAnalysis.evaluate(
+            nights: sleepNights, ageYears: profile.age(in: today.year), segments: sleepSegments, calendar: calendar
+        )
 
         let dailyWeights = TrendCalculator.firstMeasurementPerDay(weightSamples, calendar: calendar)
         let dailyFat = TrendCalculator.firstMeasurementPerDay(fatSamples, calendar: calendar)
@@ -183,6 +195,8 @@ final class TodayViewModel {
             leanMassTrend: leanTrend.last?.trend,
             energyDensity: density,
             calibration: calibration,
+            sleepNights: sleepNights,
+            sleepEvaluation: sleepEvaluation,
             loadedAt: now
         )
     }

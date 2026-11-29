@@ -66,6 +66,34 @@ struct MockHealthService: HealthService {
         return result
     }
 
+    /// Schlaf: ca. 23:15–6:50 mit Phasen, am Wochenende später; jede 5. Nacht kürzer.
+    func sleepSegments(from: Date, to: Date) async throws -> [SleepSegment] {
+        guard scenario == .typical else { return [] }
+        let calendar = Calendar.current
+        let today = DayKey(now, calendar: calendar)
+        var result: [SleepSegment] = []
+        for offset in stride(from: -30, through: 0, by: 1) {
+            let day = today.adding(days: offset, calendar: calendar)
+            let start = day.startDate(in: calendar)
+            let weekend = offset % 7 == 0 || offset % 7 == -1
+            let bed = (weekend ? 0.5 : -0.75) + Double(abs(offset) % 3) * 0.2
+            let wake = (weekend ? 8.5 : 6.83) - (offset % 5 == 0 ? 1.2 : 0)
+            let sleepStart = start.addingTimeInterval(bed * 3600)
+            let sleepEnd = start.addingTimeInterval(wake * 3600)
+            guard sleepStart >= from, sleepEnd <= to else { continue }
+            result.append(SleepSegment(start: sleepStart.addingTimeInterval(-900), end: sleepEnd, stage: .inBed))
+            let length = sleepEnd.timeIntervalSince(sleepStart)
+            let pattern: [(SleepSegment.Stage, Double)] = [(.core, 0.25), (.deep, 0.15), (.core, 0.2), (.rem, 0.12), (.awake, 0.03), (.core, 0.13), (.rem, 0.12)]
+            var cursor = sleepStart
+            for (stage, share) in pattern {
+                let end = cursor.addingTimeInterval(length * share)
+                result.append(SleepSegment(start: cursor, end: end, stage: stage))
+                cursor = end
+            }
+        }
+        return result
+    }
+
     /// Polar-ähnliche Krafttrainings: Mo/Mi/Fr 18:00–19:05 sowie heute ab einer Stunde vor jetzt.
     func workouts(from: Date, to: Date) async throws -> [ExternalWorkout] {
         guard scenario == .typical else { return [] }

@@ -136,6 +136,10 @@ struct TodayView: View {
                 case .energy: energyCard(snapshot)
                 case .steps: stepsCard(snapshot)
                 case .training: trainingCard
+                case .sleep:
+                    SleepTodayCard(nights: snapshot.sleepNights, evaluation: snapshot.sleepEvaluation) {
+                        explanation = SleepTexts.explanation(nights: snapshot.sleepNights, evaluation: snapshot.sleepEvaluation)
+                    }
                 }
             }
             if !supplements.isEmpty { supplementsCard }
@@ -360,15 +364,15 @@ struct TodayView: View {
         )
     }
 
-    enum CardKind: Hashable { case weight, energy, steps, training }
+    enum CardKind: Hashable { case weight, energy, steps, training, sleep }
 
     /// Reihenfolge der Karten richtet sich nach dem Ziel.
     static func cardOrder(for mode: GoalMode) -> [CardKind] {
         switch mode {
-        case .recomposition, .buildMuscle: [.training, .weight, .energy, .steps]
-        case .loseWeight, .maintain: [.weight, .energy, .training, .steps]
-        case .endurance: [.energy, .steps, .training, .weight]
-        case .overview: [.energy, .weight, .steps, .training]
+        case .recomposition, .buildMuscle: [.training, .weight, .sleep, .energy, .steps]
+        case .loseWeight, .maintain: [.weight, .energy, .sleep, .training, .steps]
+        case .endurance: [.energy, .sleep, .steps, .training, .weight]
+        case .overview: [.sleep, .energy, .weight, .steps, .training]
         }
     }
 }
