@@ -17,6 +17,8 @@ enum AppSettings {
         static let tracker = "device.tracker"
         /// Wochenbudget statt starrem Tagesziel.
         static let weeklyBudget = "budget.weekly"
+        /// Mitteilung um 11 Uhr, wenn noch keine Waagen-Messung da ist.
+        static let scaleReminder = "reminder.scale"
     }
 
     static func register(in defaults: UserDefaults = .standard) {
@@ -34,6 +36,7 @@ enum AppSettings {
             Key.showRIR: false,
             Key.tracker: FitnessTracker.polar.rawValue,
             Key.weeklyBudget: true,
+            Key.scaleReminder: false,
         ])
     }
 

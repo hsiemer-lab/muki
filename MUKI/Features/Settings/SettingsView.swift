@@ -16,6 +16,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.defaultRestSeconds) private var restSeconds = 90
     @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
+    @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
     @Environment(\.foodAI) private var ai
     @State private var aiAvailability: FoodAIAvailability?
 
@@ -88,6 +89,24 @@ struct SettingsView: View {
                     Text("Training")
                 } footer: {
                     Text("Reserve: Wie viele Wiederholungen du noch geschafft hättest (für Fortgeschrittene). Krafttraining speichern: nur wenn dein Tracker das Training nicht aufgezeichnet hat – MUKI wartet dafür 2 Stunden nach dem Training, damit nichts doppelt erscheint.")
+                }
+                Section {
+                    Toggle("Waagen-Erinnerung um 11 Uhr", isOn: $scaleReminder)
+                        .onChange(of: scaleReminder) { _, on in
+                            guard on else { return }
+                            Task {
+                                if !(await ScaleReminderNotifier.requestPermission()) { scaleReminder = false }
+                            }
+                        }
+                } header: {
+                    Text("Erinnerungen")
+                } footer: {
+                    Text("Nur an Tagen ohne Messung. Die Hinweis-Karte auf „Heute“ erscheint ab 11 Uhr immer, die Mitteilung nur mit diesem Schalter.")
+                }
+                Section {
+                    NavigationLink("Datenexport (CSV / JSON)") { ExportView() }
+                } header: {
+                    Text("Daten")
                 }
                 Section("Apple Health") {
                     Button("Zugriff erneut anfragen") {

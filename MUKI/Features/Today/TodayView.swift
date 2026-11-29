@@ -14,6 +14,7 @@ struct TodayView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var context
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
+    @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
     @State private var showsTreatPlanner = false
     @State private var showsSupplements = false
     @Query private var entries: [FoodEntry]
@@ -80,6 +81,7 @@ struct TodayView: View {
 
     private func reload() async {
         await model.load(profile: profile, local: localHistory())
+        await ScaleReminderNotifier.reschedule(latestMeasurement: model.snapshot?.latestWeight?.date, enabled: scaleReminder)
     }
 
     /// Zufuhr der letzten 120 Tage (ohne heute), Genuss-Plan, Wochenbudget an/aus.
@@ -113,6 +115,9 @@ struct TodayView: View {
         return VStack(spacing: Theme.spacing) {
             if balance.energyToday == nil && snapshot.latestWeight == nil {
                 MissingDataCard()
+            } else if day == DayKey(.now, calendar: .current),
+                      ScaleReminder.shouldRemind(now: .now, latestMeasurement: snapshot.latestWeight?.date, calendar: .current) {
+                ScaleReminderCard()
             }
             budgetCard(balance)
             InsightsCard(insights: insights(snapshot))
