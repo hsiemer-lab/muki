@@ -32,6 +32,18 @@ public struct WidgetSnapshot: Codable, Sendable, Equatable {
         /// `true`, wenn die Werte von einem früheren Tag stammen.
         public let isFromEarlierDay: Bool
 
+        public init(
+            remainingKcal: Double?, targetKcal: Double?, eatenKcal: Double,
+            proteinGrams: Double, proteinTargetGrams: Double?, isFromEarlierDay: Bool
+        ) {
+            self.remainingKcal = remainingKcal
+            self.targetKcal = targetKcal
+            self.eatenKcal = eatenKcal
+            self.proteinGrams = proteinGrams
+            self.proteinTargetGrams = proteinTargetGrams
+            self.isFromEarlierDay = isFromEarlierDay
+        }
+
         public var proteinProgress: Double? {
             guard let proteinTargetGrams, proteinTargetGrams > 0 else { return nil }
             return min(proteinGrams / proteinTargetGrams, 1)
