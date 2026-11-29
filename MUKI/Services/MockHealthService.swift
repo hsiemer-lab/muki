@@ -66,6 +66,42 @@ struct MockHealthService: HealthService {
         return result
     }
 
+    /// Polar-ähnliche Krafttrainings: Mo/Mi/Fr 18:00–19:05 sowie heute ab einer Stunde vor jetzt.
+    func workouts(from: Date, to: Date) async throws -> [ExternalWorkout] {
+        guard scenario == .typical else { return [] }
+        let calendar = Calendar.current
+        var result: [ExternalWorkout] = []
+        var day = DayKey(from, calendar: calendar)
+        let last = DayKey(to, calendar: calendar)
+        while day <= last {
+            let start = day.startDate(in: calendar)
+            let weekday = calendar.component(.weekday, from: start)
+            if [2, 4, 6].contains(weekday) {
+                let begin = start.addingTimeInterval(18 * 3_600)
+                result.append(ExternalWorkout(
+                    id: UUID(), start: begin, end: begin.addingTimeInterval(65 * 60),
+                    activeKcal: 310, averageHeartRate: 112, sourceName: "Polar Flow"
+                ))
+            }
+            day = day.adding(days: 1, calendar: calendar)
+        }
+        let recent = now.addingTimeInterval(-3_600)
+        result.append(ExternalWorkout(
+            id: UUID(), start: recent, end: now, activeKcal: 280, averageHeartRate: 108, sourceName: "Polar Flow"
+        ))
+        return result.filter { $0.end >= from && $0.start <= to }
+    }
+
+    func saveFood(_ sample: FoodHealthSample) async throws -> [UUID] {
+        [UUID(), UUID(), UUID(), UUID()]
+    }
+
+    func deleteFoodSamples(_ uuids: [UUID]) async throws {}
+
+    func saveStrengthWorkout(start: Date, end: Date, sessionID: UUID) async throws -> UUID {
+        UUID()
+    }
+
     func changes() -> AsyncStream<Void> {
         AsyncStream { _ in }
     }

@@ -2,13 +2,19 @@ import MUKICore
 import SwiftData
 import SwiftUI
 
-/// Phase 1: Profil & Ziele ansehen und bearbeiten. Weitere Einstellungen folgen in späteren Phasen.
+/// Profil & Ziele, Geräte, Essen, Training, Apple Health.
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
     @Environment(\.healthService) private var health
     @Query(sort: \ProfileRecord.createdAt) private var records: [ProfileRecord]
     @State private var editing = false
+    @Environment(\.openURL) private var openURL
+    @AppStorage(AppSettings.Key.tracker) private var tracker = FitnessTracker.polar.rawValue
+    @AppStorage(AppSettings.Key.writeNutritionToHealth) private var writeNutrition = true
+    @AppStorage(AppSettings.Key.writeStrengthWorkouts) private var writeStrength = false
+    @AppStorage(AppSettings.Key.defaultRestSeconds) private var restSeconds = 90
+    @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
 
     private var record: ProfileRecord? { records.first }
 
@@ -40,9 +46,38 @@ struct SettingsView: View {
                         Button("Profil & Ziele bearbeiten") { editing = true }
                     }
                 }
+                Section {
+                    Picker("Mein Fitness-Tracker", selection: $tracker) {
+                        ForEach(FitnessTracker.allCases) { Text($0.displayName).tag($0.rawValue) }
+                    }
+                } header: {
+                    Text("Geräte")
+                } footer: {
+                    Text("Jeder Tracker funktioniert, der Verbrauch und Trainings nach Apple Health schreibt (z. B. Polar, WHOOP, Apple Watch, Garmin). Die Auswahl ändert nur Texte und welches Gerät bevorzugt wird, wenn zwei dasselbe Training aufzeichnen.")
+                }
+                Section {
+                    NavigationLink("Mahlzeiten-Zeiten") { MealWindowSettings() }
+                    Toggle("Essen in Apple Health speichern", isOn: $writeNutrition)
+                } header: {
+                    Text("Essen")
+                } footer: {
+                    Text("MUKI ordnet neue Einträge nach der Uhrzeit einer Mahlzeit zu. Du kannst sie jederzeit ändern.")
+                }
+                Section {
+                    Stepper("Pause: \(Fmt.clock(Double(restSeconds)))", value: $restSeconds, in: 15...600, step: 15)
+                    Toggle("„Reserve“ pro Satz erfassen", isOn: $showRIR)
+                    Toggle("Krafttraining in Apple Health speichern", isOn: $writeStrength)
+                } header: {
+                    Text("Training")
+                } footer: {
+                    Text("Reserve: Wie viele Wiederholungen du noch geschafft hättest (für Fortgeschrittene). Krafttraining speichern: nur wenn dein Tracker das Training nicht aufgezeichnet hat – MUKI wartet dafür 2 Stunden nach dem Training, damit nichts doppelt erscheint.")
+                }
                 Section("Apple Health") {
                     Button("Zugriff erneut anfragen") {
                         Task { try? await health.requestAuthorization() }
+                    }
+                    Button("Health-App öffnen") {
+                        if let url = URL(string: "x-apple-health://") { openURL(url) }
                     }
                 }
                 Section {
@@ -75,4 +110,58 @@ struct SettingsView: View {
 #Preview {
     SettingsView()
         .modelContainer(PreviewData.container)
+}
+
+/// Zeitfenster für die automatische Zuordnung zu Frühstück/Mittag/Abend.
+struct MealWindowSettings: View {
+    @State private var windows = AppSettings.mealWindows()
+
+    var body: some View {
+        Form {
+            window("Frühstück", range: $windows.breakfast)
+            window("Mittagessen", range: $windows.lunch)
+            window("Abendessen", range: $windows.dinner)
+            Section {
+                if !windows.isValid {
+                    Label("Die Zeiten überschneiden sich. Es gilt weiter die alte Einstellung.", systemImage: "exclamationmark.triangle")
+                        .foregroundStyle(Theme.over)
+                }
+                Button("Standard wiederherstellen") { windows = .standard }
+            } footer: {
+                Text("Alles außerhalb dieser Zeiten zählt als Snack.")
+            }
+        }
+        .navigationTitle("Mahlzeiten-Zeiten")
+        .onChange(of: windows) { _, newValue in
+            if newValue.isValid { AppSettings.setMealWindows(newValue) }
+        }
+    }
+
+    private func window(_ title: String, range: Binding<Range<Int>>) -> some View {
+        Section(title) {
+            DatePicker("Von", selection: minuteBinding(range, lower: true), displayedComponents: .hourAndMinute)
+            DatePicker("Bis", selection: minuteBinding(range, lower: false), displayedComponents: .hourAndMinute)
+        }
+    }
+
+    private func minuteBinding(_ range: Binding<Range<Int>>, lower: Bool) -> Binding<Date> {
+        let calendar = Calendar.current
+        let midnight = calendar.startOfDay(for: .now)
+        return Binding(
+            get: {
+                let minute = lower ? range.wrappedValue.lowerBound : range.wrappedValue.upperBound
+                return midnight.addingTimeInterval(TimeInterval(minute * 60))
+            },
+            set: { date in
+                let parts = calendar.dateComponents([.hour, .minute], from: date)
+                let minute = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+                let current = range.wrappedValue
+                if lower {
+                    range.wrappedValue = minute < current.upperBound ? minute..<current.upperBound : minute..<minute
+                } else {
+                    range.wrappedValue = current.lowerBound < minute ? current.lowerBound..<minute : current.lowerBound..<current.lowerBound
+                }
+            }
+        )
+    }
 }

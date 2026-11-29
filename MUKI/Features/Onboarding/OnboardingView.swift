@@ -6,6 +6,7 @@ struct OnboardingView: View {
     let health: any HealthService
     let onFinish: (UserProfile) -> Void
     var onCancel: (() -> Void)?
+    @AppStorage(AppSettings.Key.tracker) private var tracker = FitnessTracker.polar.rawValue
 
     init(existing: UserProfile? = nil, health: any HealthService, onFinish: @escaping (UserProfile) -> Void, onCancel: (() -> Void)? = nil) {
         _model = State(initialValue: OnboardingModel(existing: existing))
@@ -83,7 +84,7 @@ struct OnboardingView: View {
                 Text("MUKI")
                     .font(.largeTitle.bold())
                     .foregroundStyle(Theme.accent)
-                Text("Deine Energiebilanz aus Polar, Withings und deinem Essen – genau, nachvollziehbar und an dein Ziel angepasst.")
+                Text("Deine Energiebilanz aus deinem Fitness-Tracker, der Waage und deinem Essen – genau, nachvollziehbar und an dein Ziel angepasst.")
                 Label("Jede Zahl antippen: MUKI zeigt, woher sie kommt.", systemImage: "info.circle")
                 Label("Deine Daten bleiben auf deinem iPhone.", systemImage: "lock")
                 Label("Keine medizinische Beratung – MUKI ist ein Werkzeug zur Selbstbeobachtung.", systemImage: "stethoscope")
@@ -203,7 +204,7 @@ struct OnboardingView: View {
                     LabeledContent("Trainingstage pro Woche", value: "\(model.trainingDaysPerWeek)")
                 }
             } footer: {
-                Text("Bestimmt den Aktivitätsfaktor, solange noch keine Polar-Daten vorliegen.")
+                Text("Bestimmt den Aktivitätsfaktor, solange noch keine Tracker-Daten vorliegen.")
             }
             Section {
                 Picker("Bezug", selection: $model.proteinBasis) {
@@ -236,8 +237,11 @@ struct OnboardingView: View {
 
     private var healthAccess: some View {
         Section {
+            Picker("Mein Fitness-Tracker", selection: $tracker) {
+                ForEach(FitnessTracker.allCases) { Text($0.displayName).tag($0.rawValue) }
+            }
             VStack(alignment: .leading, spacing: 10) {
-                Label("Verbrauch, Grundumsatz und Schritte (Polar)", systemImage: "bolt.heart")
+                Label("Verbrauch, Grundumsatz, Schritte und Trainings (Fitness-Tracker)", systemImage: "bolt.heart")
                 Label("Gewicht, Körperfett, Magermasse (Withings)", systemImage: "scalemass")
             }
             .padding(.vertical, 4)

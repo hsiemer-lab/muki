@@ -1,17 +1,33 @@
 import Charts
 import MUKICore
+import SwiftData
 import SwiftUI
 
 struct TodayView: View {
     let profile: UserProfile
+    let day: DayKey
+    var onOpenTraining: () -> Void = {}
     @State private var model: TodayViewModel
     @State private var explanation: Explanation?
     @State private var showsSettings = false
+    @State private var showsAddFood = false
     @Environment(\.scenePhase) private var scenePhase
+    @Query private var entries: [FoodEntry]
+    @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+    @Query(filter: #Predicate<WorkoutPlan> { !$0.isArchived }, sort: \WorkoutPlan.position) private var plans: [WorkoutPlan]
 
-    init(profile: UserProfile, health: any HealthService) {
+    init(profile: UserProfile, health: any HealthService, day: DayKey = DayKey(.now, calendar: .current), onOpenTraining: @escaping () -> Void = {}) {
         self.profile = profile
+        self.day = day
+        self.onOpenTraining = onOpenTraining
         _model = State(initialValue: TodayViewModel(health: health))
+        let start = day.startDate(in: .current)
+        let end = day.endDate(in: .current)
+        _entries = Query(filter: #Predicate<FoodEntry> { $0.date >= start && $0.date < end }, sort: \FoodEntry.date)
+    }
+
+    private var intake: Nutrients {
+        entries.reduce(Nutrients.zero) { $0 + $1.nutrients }
     }
 
     var body: some View {
@@ -19,7 +35,14 @@ struct TodayView: View {
             ScrollView {
                 content
                     .padding(.horizontal)
-                    .padding(.bottom, 32)
+                    .padding(.bottom, 96)
+            }
+            .overlay(alignment: .bottomTrailing) {
+                AddFoodButton { showsAddFood = true }
+                    .padding()
+            }
+            .sheet(isPresented: $showsAddFood) {
+                AddFoodSheet(day: day)
             }
             .navigationTitle("Heute")
             .toolbar {
@@ -42,7 +65,7 @@ struct TodayView: View {
     private var content: some View {
         switch (model.state, model.snapshot) {
         case (_, .some(let snapshot)):
-            loaded(snapshot)
+            loaded(snapshot.withIntake(intake))
         case (.failed(let message), nil):
             ContentUnavailableView("Daten konnten nicht geladen werden", systemImage: "exclamationmark.triangle", description: Text(message))
         default:
@@ -63,6 +86,7 @@ struct TodayView: View {
                 case .weight: weightCard(snapshot)
                 case .energy: energyCard(snapshot)
                 case .steps: stepsCard(snapshot)
+                case .training: trainingCard
                 }
             }
         }
@@ -101,9 +125,9 @@ struct TodayView: View {
                     .accessibilityHint("Zeigt, wie das Eiweißziel berechnet wird")
                 }
                 HStack {
-                    smallNutrient("Kohlenhydrate", grams: 0)
+                    smallNutrient("Kohlenhydrate", grams: intake.carbsGrams)
                     Spacer()
-                    smallNutrient("Fett", grams: 0)
+                    smallNutrient("Fett", grams: intake.fatGrams)
                 }
             }
         }
@@ -116,7 +140,7 @@ struct TodayView: View {
                 if let kcal = snapshot.balance.energyTodayCorrectedKcal {
                     BigValue(value: Fmt.kcal(kcal), caption: "bisher, Stand \(Fmt.time(snapshot.loadedAt))")
                 } else {
-                    Text("Noch keine Polar-Daten für heute").foregroundStyle(.secondary)
+                    Text("Noch keine Daten von \(AppSettings.tracker.displayName) für heute").foregroundStyle(.secondary)
                 }
                 if let tdee = snapshot.balance.tdee {
                     Button { explanation = TodayExplanations.tdee(snapshot.balance) } label: {
@@ -163,6 +187,38 @@ struct TodayView: View {
         }
     }
 
+    private var trainingCard: some View {
+        let todays = sessions.filter { DayKey($0.startedAt, calendar: .current) == day }
+        let running = sessions.first { $0.isRunning }
+        let lastPlanID = sessions.first { !$0.isRunning && $0.plan != nil }?.plan?.id
+        let nextID = PlanRotation.next(orderedPlans: plans.map(\.id), lastCompleted: lastPlanID)
+        let next = plans.first { $0.id == nextID }
+        return Card(action: onOpenTraining) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Label("Training", systemImage: "dumbbell")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+                }
+                if let running {
+                    BigValue(value: running.planName, caption: "Läuft gerade – tippen zum Fortsetzen")
+                } else if let done = todays.first(where: { !$0.isRunning }) {
+                    BigValue(
+                        value: "Erledigt: \(done.planName)",
+                        caption: "\(done.completedSets.count) Sätze · \(Fmt.duration(done.duration))"
+                    )
+                } else if let next {
+                    BigValue(value: next.name, caption: "Als Nächstes dran")
+                } else {
+                    Text("Noch kein Trainingsplan").foregroundStyle(.secondary)
+                }
+            }
+        }
+        .accessibilityHint("Öffnet den Training-Tab")
+    }
+
     // MARK: - Hilfen
 
     private func smallNutrient(_ title: String, grams: Double) -> some View {
@@ -184,14 +240,15 @@ struct TodayView: View {
         return StatusBadge(text: "Schätzung", kind: .estimate)
     }
 
-    enum CardKind: Hashable { case weight, energy, steps }
+    enum CardKind: Hashable { case weight, energy, steps, training }
 
     /// Reihenfolge der Karten richtet sich nach dem Ziel.
     static func cardOrder(for mode: GoalMode) -> [CardKind] {
         switch mode {
-        case .loseWeight, .recomposition, .buildMuscle, .maintain: [.weight, .energy, .steps]
-        case .endurance: [.energy, .steps, .weight]
-        case .overview: [.energy, .weight, .steps]
+        case .recomposition, .buildMuscle: [.training, .weight, .energy, .steps]
+        case .loseWeight, .maintain: [.weight, .energy, .training, .steps]
+        case .endurance: [.energy, .steps, .training, .weight]
+        case .overview: [.energy, .weight, .steps, .training]
         }
     }
 }
@@ -205,7 +262,7 @@ private struct MissingDataCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Noch keine Daten aus Apple Health", systemImage: "heart.text.square")
                     .font(.headline)
-                Text("Prüfe, ob Polar Flow und Withings mit Apple Health verbunden sind und MUKI Lesezugriff hat (Health-App → Profil → Apps → MUKI).")
+                Text("Prüfe, ob \(AppSettings.tracker.companionApp) und Withings mit Apple Health verbunden sind und MUKI Lesezugriff hat (Health-App → Profil → Apps → MUKI).")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Button("Health-App öffnen") {
@@ -258,8 +315,10 @@ struct WeightMiniChart: View {
 
 #Preview("Typisch") {
     TodayView(profile: .preview, health: MockHealthService())
+        .modelContainer(PreviewData.container)
 }
 
 #Preview("Keine Daten") {
     TodayView(profile: .preview, health: MockHealthService(scenario: .empty))
+        .modelContainer(PreviewData.container)
 }

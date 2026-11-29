@@ -1,0 +1,127 @@
+import Foundation
+import MUKICore
+
+/// Einfache Einstellungen in `UserDefaults` (über `@AppStorage` in Views nutzbar).
+enum AppSettings {
+    enum Key {
+        static let breakfastStart = "meal.breakfast.start"
+        static let breakfastEnd = "meal.breakfast.end"
+        static let lunchStart = "meal.lunch.start"
+        static let lunchEnd = "meal.lunch.end"
+        static let dinnerStart = "meal.dinner.start"
+        static let dinnerEnd = "meal.dinner.end"
+        static let writeNutritionToHealth = "health.writeNutrition"
+        static let writeStrengthWorkouts = "health.writeStrengthWorkouts"
+        static let defaultRestSeconds = "training.defaultRestSeconds"
+        static let showRIR = "training.showRIR"
+        static let tracker = "device.tracker"
+    }
+
+    static func register(in defaults: UserDefaults = .standard) {
+        let standard = MealTimeWindows.standard
+        defaults.register(defaults: [
+            Key.breakfastStart: standard.breakfast.lowerBound,
+            Key.breakfastEnd: standard.breakfast.upperBound,
+            Key.lunchStart: standard.lunch.lowerBound,
+            Key.lunchEnd: standard.lunch.upperBound,
+            Key.dinnerStart: standard.dinner.lowerBound,
+            Key.dinnerEnd: standard.dinner.upperBound,
+            Key.writeNutritionToHealth: true,
+            Key.writeStrengthWorkouts: false,
+            Key.defaultRestSeconds: 90,
+            Key.showRIR: false,
+            Key.tracker: FitnessTracker.polar.rawValue,
+        ])
+    }
+
+    /// Aktuelle Zeitfenster; bei ungültigen Werten der Standard.
+    static func mealWindows(_ defaults: UserDefaults = .standard) -> MealTimeWindows {
+        let windows = MealTimeWindows(
+            breakfast: safeRange(defaults.integer(forKey: Key.breakfastStart), defaults.integer(forKey: Key.breakfastEnd)),
+            lunch: safeRange(defaults.integer(forKey: Key.lunchStart), defaults.integer(forKey: Key.lunchEnd)),
+            dinner: safeRange(defaults.integer(forKey: Key.dinnerStart), defaults.integer(forKey: Key.dinnerEnd))
+        )
+        return windows.isValid ? windows : .standard
+    }
+
+    static func setMealWindows(_ windows: MealTimeWindows, _ defaults: UserDefaults = .standard) {
+        defaults.set(windows.breakfast.lowerBound, forKey: Key.breakfastStart)
+        defaults.set(windows.breakfast.upperBound, forKey: Key.breakfastEnd)
+        defaults.set(windows.lunch.lowerBound, forKey: Key.lunchStart)
+        defaults.set(windows.lunch.upperBound, forKey: Key.lunchEnd)
+        defaults.set(windows.dinner.lowerBound, forKey: Key.dinnerStart)
+        defaults.set(windows.dinner.upperBound, forKey: Key.dinnerEnd)
+    }
+
+    static var writeNutritionToHealth: Bool { UserDefaults.standard.bool(forKey: Key.writeNutritionToHealth) }
+    static var writeStrengthWorkouts: Bool { UserDefaults.standard.bool(forKey: Key.writeStrengthWorkouts) }
+    static var tracker: FitnessTracker {
+        FitnessTracker(rawValue: UserDefaults.standard.string(forKey: Key.tracker) ?? "") ?? .other
+    }
+    static var defaultRestSeconds: Int { max(15, UserDefaults.standard.integer(forKey: Key.defaultRestSeconds)) }
+
+    private static func safeRange(_ lower: Int, _ upper: Int) -> Range<Int> {
+        lower < upper ? lower..<upper : lower..<lower
+    }
+}
+
+/// Der Fitness-Tracker, den du trägst. Daten kommen immer über Apple Health –
+/// jedes Gerät, das Verbrauch und Workouts dorthin schreibt, funktioniert.
+/// Die Auswahl bestimmt nur Texte und welche Quelle bei doppelt aufgezeichneten Trainings bevorzugt wird.
+enum FitnessTracker: String, CaseIterable, Identifiable {
+    case polar
+    case whoop
+    case appleWatch
+    case garmin
+    case fitbit
+    case oura
+    case samsung
+    case withings
+    case other
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .polar: "Polar"
+        case .whoop: "WHOOP"
+        case .appleWatch: "Apple Watch"
+        case .garmin: "Garmin"
+        case .fitbit: "Fitbit"
+        case .oura: "Oura"
+        case .samsung: "Samsung"
+        case .withings: "Withings-Uhr"
+        case .other: "Fitness-Tracker"
+        }
+    }
+
+    /// App, über die das Gerät mit Apple Health synchronisiert.
+    var companionApp: String {
+        switch self {
+        case .polar: "Polar Flow"
+        case .whoop: "WHOOP-App"
+        case .appleWatch: "Apple Watch (automatisch)"
+        case .garmin: "Garmin Connect"
+        case .fitbit: "Fitbit-App"
+        case .oura: "Oura-App"
+        case .samsung: "Samsung Health"
+        case .withings: "Withings-App"
+        case .other: "App deines Trackers"
+        }
+    }
+
+    /// Teil des Quellennamens in Apple Health, um Workouts dieses Geräts zu bevorzugen.
+    var sourceKeyword: String? {
+        switch self {
+        case .polar: "polar"
+        case .whoop: "whoop"
+        case .appleWatch: "watch"
+        case .garmin: "garmin"
+        case .fitbit: "fitbit"
+        case .oura: "oura"
+        case .samsung: "samsung"
+        case .withings: "withings"
+        case .other: nil
+        }
+    }
+}

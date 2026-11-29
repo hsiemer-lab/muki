@@ -9,7 +9,7 @@ enum TodayExplanations {
                 title: "Kalorienziel",
                 summary: balance.mode == .overview
                     ? "Im Modus „Nur Überblick“ gibt es kein Kalorienziel."
-                    : "Noch keine Berechnung möglich: Es fehlen Verbrauchsdaten von Polar und ein Gewicht aus Apple Health."
+                    : "Noch keine Berechnung möglich: Es fehlen Verbrauchsdaten von \(AppSettings.tracker.displayName) und ein Gewicht aus Apple Health."
             )
         }
         var notes = [
@@ -39,7 +39,7 @@ enum TodayExplanations {
         guard let tdee = balance.tdee else {
             return Explanation(
                 title: "Tagesbedarf",
-                summary: "Noch keine Schätzung möglich. Es braucht entweder 3 vollständige Tage mit Polar-Daten oder ein Gewicht für die Formel."
+                summary: "Noch keine Schätzung möglich. Es braucht entweder 3 vollständige Tage mit Daten von \(AppSettings.tracker.displayName) oder ein Gewicht für die Formel."
             )
         }
         switch tdee.source {
@@ -61,12 +61,12 @@ enum TodayExplanations {
                 ],
                 formula: "TDEE = Ø (Grundumsatz + aktiver Verbrauch)",
                 notes: notes,
-                source: "Polar Loop 2 → Polar Flow → Apple Health"
+                source: "\(AppSettings.tracker.displayName) → \(AppSettings.tracker.companionApp) → Apple Health"
             )
         case .formula(let bmr, let factor):
             return Explanation(
                 title: "Tagesbedarf",
-                summary: "Noch zu wenige vollständige Polar-Tage (mindestens \(StartTDEE.minimumValidDays)). Bis dahin nutzt MUKI eine Formel.",
+                summary: "Noch zu wenige vollständige Tage mit \(AppSettings.tracker.displayName)-Daten (mindestens \(StartTDEE.minimumValidDays)). Bis dahin nutzt MUKI eine Formel.",
                 rows: [
                     .init(label: "Grundumsatz (Mifflin-St-Jeor)", value: Fmt.kcal(bmr)),
                     .init(label: "Aktivitätsfaktor", value: Fmt.number(factor, decimals: 2)),
@@ -110,7 +110,7 @@ enum TodayExplanations {
 
     static func energyToday(_ snapshot: TodaySnapshot) -> Explanation {
         guard let energy = snapshot.balance.energyToday else {
-            return Explanation(title: "Verbrauch heute", summary: "Heute sind noch keine Verbrauchsdaten von Polar in Apple Health angekommen.")
+            return Explanation(title: "Verbrauch heute", summary: "Heute sind noch keine Verbrauchsdaten von \(AppSettings.tracker.displayName) in Apple Health angekommen.")
         }
         return Explanation(
             title: "Verbrauch heute",
@@ -123,7 +123,7 @@ enum TodayExplanations {
             ],
             formula: "Verbrauch = (Grundumsatz + aktiv) × Korrekturfaktor",
             notes: ["Der Korrekturfaktor ist bis zur Kalibrierung (Phase 3) 1,00."],
-            source: "Polar Loop 2 → Polar Flow → Apple Health"
+            source: "\(AppSettings.tracker.displayName) → \(AppSettings.tracker.companionApp) → Apple Health"
         )
     }
 
@@ -162,9 +162,9 @@ enum TodayExplanations {
     static func steps(_ snapshot: TodaySnapshot) -> Explanation {
         Explanation(
             title: "Schritte",
-            summary: "Schritte heute laut Apple Health (Polar Loop 2). Sie fließen bereits in den aktiven Verbrauch ein und werden nicht zusätzlich gezählt.",
+            summary: "Schritte heute laut Apple Health (\(AppSettings.tracker.displayName)). Sie fließen bereits in den aktiven Verbrauch ein und werden nicht zusätzlich gezählt.",
             rows: [.init(label: "Schritte heute", value: Fmt.number(snapshot.stepsToday ?? 0), emphasized: true)],
-            source: "Polar Loop 2 → Polar Flow → Apple Health"
+            source: "\(AppSettings.tracker.displayName) → \(AppSettings.tracker.companionApp) → Apple Health"
         )
     }
 
@@ -172,14 +172,14 @@ enum TodayExplanations {
 
     static func tdeeConfidenceNote(_ tdee: TDEEEstimate) -> String {
         switch tdee.source {
-        case .wearable: "Status: Schätzung aus Polar-Daten. Die Kalibrierung anhand deiner Gewichtsentwicklung folgt, sobald genug Daten vorliegen."
-        case .formula: "Status: Schätzung per Formel, bis 3 vollständige Polar-Tage vorliegen."
+        case .wearable: "Status: Schätzung aus den Daten von \(AppSettings.tracker.displayName). Die Kalibrierung anhand deiner Gewichtsentwicklung folgt, sobald genug Daten vorliegen."
+        case .formula: "Status: Schätzung per Formel, bis 3 vollständige Tage mit \(AppSettings.tracker.displayName)-Daten vorliegen."
         }
     }
 
     static func tdeeSource(_ tdee: TDEEEstimate) -> String {
         switch tdee.source {
-        case .wearable(let days): "Polar Loop 2 (Ø \(days) Tage) über Apple Health"
+        case .wearable(let days): "\(AppSettings.tracker.displayName) (Ø \(days) Tage) über Apple Health"
         case .formula: "Mifflin-St-Jeor × Aktivitätsfaktor"
         }
     }
