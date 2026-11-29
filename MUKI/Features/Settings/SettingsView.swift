@@ -17,6 +17,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
+    @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = true
     @Environment(\.foodAI) private var ai
     @State private var aiAvailability: FoodAIAvailability?
 
@@ -103,6 +104,12 @@ struct SettingsView: View {
                     Text("Erinnerungen")
                 } footer: {
                     Text("Nur an Tagen ohne Messung. Die Hinweis-Karte auf „Heute“ erscheint ab 11 Uhr immer, die Mitteilung nur mit diesem Schalter.")
+                }
+                Section {
+                    Toggle("Rauch-Zähler auf „Heute“", isOn: $smokingEnabled)
+                    NavigationLink("Rauch-Zähler: Verlauf") { SmokingDetailView() }
+                } footer: {
+                    Text("Zigaretten, Tabak-Sticks und Vapes getrennt zählen – mit Vergleich zu deinem eigenen Schnitt, ohne Bewertung.")
                 }
                 Section {
                     NavigationLink("Studio-Erinnerung") { GymSettingsView() }

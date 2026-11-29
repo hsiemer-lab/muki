@@ -39,6 +39,7 @@ enum AppSettings {
             Key.tracker: FitnessTracker.polar.rawValue,
             Key.weeklyBudget: true,
             Key.scaleReminder: false,
+            SmokingSettings.enabledKey: true,
         ])
     }
 

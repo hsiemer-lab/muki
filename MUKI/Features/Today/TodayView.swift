@@ -15,6 +15,7 @@ struct TodayView: View {
     @Environment(\.modelContext) private var context
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
+    @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = true
     @State private var showsTreatPlanner = false
     @State private var scalePopupVisible = false
     @State private var scaleIconBounce = 0
@@ -206,6 +207,7 @@ struct TodayView: View {
                 case .steps: stepsCard(snapshot)
                 case .energy: energyCard(snapshot)
                 case .supplements: if !supplements.isEmpty { supplementsCard }
+                case .smoking: if smokingEnabled && day == DayKey(.now, calendar: .current) { SmokingCard(now: .now) }
                 case .insights: InsightsCard(insights: insights(snapshot))
                 case .weight: weightCard(snapshot)
                 }
@@ -431,10 +433,10 @@ struct TodayView: View {
         )
     }
 
-    enum CardKind: Hashable { case sleep, training, heart, steps, energy, supplements, insights, weight }
+    enum CardKind: Hashable { case sleep, training, heart, steps, energy, supplements, smoking, insights, weight }
 
     /// Feste Reihenfolge unter dem Kalorien-Block: Schlaf, Training, Herz, Schritte, Verbrauch, …, Gewichtstrend ganz unten.
-    static let cardOrder: [CardKind] = [.sleep, .training, .heart, .steps, .energy, .supplements, .insights, .weight]
+    static let cardOrder: [CardKind] = [.sleep, .training, .heart, .steps, .energy, .supplements, .smoking, .insights, .weight]
 }
 
 /// Hinweis, wenn Apple Health (noch) keine Daten liefert.
