@@ -272,3 +272,39 @@ struct WorkoutLinkingTests {
         ) == .link(polar))
     }
 }
+
+@Suite("Geräte & Widerstand")
+struct MachineLoadTests {
+    @Test("Kabelzug 2:1 halbiert die effektive Last")
+    func cableRatio() {
+        let cable = MachineProfile(kind: .cable, ratio: 2)
+        #expect(cable.effectiveLoadKg(displayedKg: 40) == 20)
+        let pulley = MachineProfile(kind: .cable, ratio: 4)
+        #expect(pulley.effectiveLoadKg(displayedKg: 40) == 10)
+    }
+
+    @Test("Grundwiderstand wird addiert, ungültige Werte abgefangen")
+    func base() {
+        let legPress = MachineProfile(kind: .plateLoaded, baseResistanceKg: 45)
+        #expect(legPress.effectiveLoadKg(displayedKg: 100) == 145)
+        let broken = MachineProfile(kind: .cable, ratio: 0, baseResistanceKg: -5, stepKg: 0)
+        #expect(broken.effectiveLoadKg(displayedKg: 30) == 30)
+        #expect(broken.stepKg == nil)
+    }
+
+    @Test("Steigerung richtet sich nach der Gerätestufe")
+    func increment() {
+        #expect(LoadIncrement.resolve(region: .upper, exerciseOverrideKg: nil, machineStepKg: nil) == 2.5)
+        #expect(LoadIncrement.resolve(region: .upper, exerciseOverrideKg: nil, machineStepKg: 5) == 5)
+        #expect(LoadIncrement.resolve(region: .upper, exerciseOverrideKg: nil, machineStepKg: 1.25) == 2.5)
+        #expect(LoadIncrement.resolve(region: .lower, exerciseOverrideKg: nil, machineStepKg: 7) == 7)
+        #expect(LoadIncrement.resolve(region: .lower, exerciseOverrideKg: 2.5, machineStepKg: 5) == 2.5)
+    }
+
+    @Test("Runden auf einstellbare Stufe")
+    func rounding() {
+        #expect(LoadIncrement.round(42.5, toStep: 5) == 45)
+        #expect(LoadIncrement.round(41, toStep: 5) == 40)
+        #expect(LoadIncrement.round(41, toStep: nil) == 41)
+    }
+}

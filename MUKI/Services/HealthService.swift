@@ -13,19 +13,30 @@ enum BodyMetric: Sendable, CaseIterable {
 
 enum HealthServiceError: LocalizedError {
     case notAvailable
+    case workoutNotSaved
 
     var errorDescription: String? {
         switch self {
         case .notAvailable: "Apple Health ist auf diesem Gerät nicht verfügbar."
+        case .workoutNotSaved: "Das Training konnte nicht in Apple Health gespeichert werden."
         }
     }
+}
+
+/// Eine Mahlzeiten-Position, wie sie nach Apple Health geschrieben wird.
+struct FoodHealthSample: Sendable {
+    let entryID: UUID
+    let date: Date
+    let meal: MealType
+    let name: String
+    let nutrients: Nutrients
 }
 
 /// Zugriff auf Gesundheitsdaten. Als Protokoll, damit Previews und Tests Mock-Daten nutzen können.
 protocol HealthService: Sendable {
     var isAvailable: Bool { get }
 
-    /// Fragt die Leseberechtigungen für Phase 1 an.
+    /// Fragt Lese- und Schreibberechtigungen an. Apple Health fragt nur nach Typen, die noch nicht beantwortet wurden.
     func requestAuthorization() async throws
 
     /// Grundumsatz + aktiver Verbrauch je Kalendertag im Zeitraum [from, to].
@@ -36,6 +47,18 @@ protocol HealthService: Sendable {
 
     /// Alle Messungen eines Körperwerts im Zeitraum, aufsteigend sortiert.
     func bodyMeasurements(_ metric: BodyMetric, from: Date, to: Date) async throws -> [MeasuredValue]
+
+    /// Workouts im Zeitraum (z. B. von Polar), inkl. aktivem Verbrauch und Ø-Puls, falls vorhanden.
+    func workouts(from: Date, to: Date) async throws -> [ExternalWorkout]
+
+    /// Schreibt Kalorien und Makros eines Eintrags; liefert die UUIDs der erzeugten Samples.
+    func saveFood(_ sample: FoodHealthSample) async throws -> [UUID]
+
+    /// Löscht von MUKI geschriebene Ernährungs-Samples.
+    func deleteFoodSamples(_ uuids: [UUID]) async throws
+
+    /// Schreibt ein Krafttraining (nur wenn kein Geräte-Workout im selben Zeitraum existiert).
+    func saveStrengthWorkout(start: Date, end: Date, sessionID: UUID) async throws -> UUID
 
     /// Meldet, wenn neue Daten in Apple Health ankommen (auch verspätete Synchronisierungen).
     func changes() -> AsyncStream<Void>

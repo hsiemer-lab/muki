@@ -15,7 +15,26 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         HKQuantityType(.bodyMass),
         HKQuantityType(.bodyFatPercentage),
         HKQuantityType(.leanBodyMass),
+        HKQuantityType(.heartRate),
+        HKObjectType.workoutType(),
     ]}
+    /// Schreiben: Ernährung (pro Eintrag) und optional Krafttraining.
+    private static var dietaryTypes: [HKQuantityType] {[
+        HKQuantityType(.dietaryEnergyConsumed),
+        HKQuantityType(.dietaryProtein),
+        HKQuantityType(.dietaryCarbohydrates),
+        HKQuantityType(.dietaryFatTotal),
+    ]}
+    private static var shareTypes: Set<HKSampleType> {
+        var types = Set<HKSampleType>()
+        for type in dietaryTypes { types.insert(type) }
+        types.insert(HKObjectType.workoutType())
+        return types
+    }
+    /// Eigener Metadaten-Schlüssel für die Mahlzeit (Frühstück, Mittag …).
+    static let mealTypeMetadataKey = "MUKIMealType"
+    static let entryIDMetadataKey = "MUKIEntryID"
+
     private static var observedTypes: [HKSampleType] {[
         HKQuantityType(.activeEnergyBurned),
         HKQuantityType(.basalEnergyBurned),
@@ -23,13 +42,14 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         HKQuantityType(.bodyMass),
         HKQuantityType(.bodyFatPercentage),
         HKQuantityType(.leanBodyMass),
+        HKObjectType.workoutType(),
     ]}
 
     var isAvailable: Bool { HKHealthStore.isHealthDataAvailable() }
 
     func requestAuthorization() async throws {
         guard isAvailable else { throw HealthServiceError.notAvailable }
-        try await store.requestAuthorization(toShare: [], read: Self.readTypes)
+        try await store.requestAuthorization(toShare: Self.shareTypes, read: Self.readTypes)
         await enableBackgroundDelivery()
     }
 
@@ -61,6 +81,89 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         )
         let samples = try await descriptor.result(for: store)
         return samples.map { MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: unit)) }
+    }
+
+    func workouts(from: Date, to: Date) async throws -> [ExternalWorkout] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.workout(predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let workouts = try await descriptor.result(for: store)
+        let ownBundle = Bundle.main.bundleIdentifier
+        var result: [ExternalWorkout] = []
+        for workout in workouts {
+            let kcal = workout.statistics(for: HKQuantityType(.activeEnergyBurned))?
+                .sumQuantity()?.doubleValue(for: .kilocalorie())
+            var heartRate = workout.statistics(for: HKQuantityType(.heartRate))?
+                .averageQuantity()?.doubleValue(for: Self.beatsPerMinute)
+            if heartRate == nil {
+                heartRate = try? await averageHeartRate(from: workout.startDate, to: workout.endDate)
+            }
+            let source = workout.sourceRevision.source
+            result.append(ExternalWorkout(
+                id: workout.uuid,
+                start: workout.startDate,
+                end: workout.endDate,
+                activeKcal: kcal,
+                averageHeartRate: heartRate,
+                sourceName: source.name,
+                isFromThisApp: source.bundleIdentifier == ownBundle
+            ))
+        }
+        return result
+    }
+
+    func saveFood(_ sample: FoodHealthSample) async throws -> [UUID] {
+        guard isAvailable else { throw HealthServiceError.notAvailable }
+        let metadata: [String: Any] = [
+            HKMetadataKeyFoodType: sample.name,
+            Self.mealTypeMetadataKey: sample.meal.rawValue,
+            Self.entryIDMetadataKey: sample.entryID.uuidString,
+        ]
+        let values: [(HKQuantityTypeIdentifier, HKUnit, Double)] = [
+            (.dietaryEnergyConsumed, .kilocalorie(), sample.nutrients.kcal),
+            (.dietaryProtein, .gram(), sample.nutrients.proteinGrams),
+            (.dietaryCarbohydrates, .gram(), sample.nutrients.carbsGrams),
+            (.dietaryFatTotal, .gram(), sample.nutrients.fatGrams),
+        ]
+        let samples = values
+            .filter { $0.2 > 0 || $0.0 == .dietaryEnergyConsumed }
+            .map { identifier, unit, value in
+                HKQuantitySample(
+                    type: HKQuantityType(identifier),
+                    quantity: HKQuantity(unit: unit, doubleValue: max(0, value)),
+                    start: sample.date,
+                    end: sample.date,
+                    metadata: metadata
+                )
+            }
+        try await store.save(samples)
+        return samples.map(\.uuid)
+    }
+
+    func deleteFoodSamples(_ uuids: [UUID]) async throws {
+        guard !uuids.isEmpty, isAvailable else { return }
+        let predicate = HKQuery.predicateForObjects(with: Set(uuids))
+        for type in Self.dietaryTypes {
+            _ = try await store.deleteObjects(of: type, predicate: predicate)
+        }
+    }
+
+    func saveStrengthWorkout(start: Date, end: Date, sessionID: UUID) async throws -> UUID {
+        guard isAvailable else { throw HealthServiceError.notAvailable }
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = .traditionalStrengthTraining
+        configuration.locationType = .indoor
+        let builder = HKWorkoutBuilder(healthStore: store, configuration: configuration, device: .local())
+        try await builder.beginCollection(at: start)
+        try await builder.addMetadata([
+            HKMetadataKeySyncIdentifier: sessionID.uuidString,
+            HKMetadataKeySyncVersion: 1,
+        ])
+        try await builder.endCollection(at: end)
+        guard let workout = try await builder.finishWorkout() else { throw HealthServiceError.workoutNotSaved }
+        return workout.uuid
     }
 
     func changes() -> AsyncStream<Void> {
@@ -105,6 +208,17 @@ final class HealthKitService: HealthService, @unchecked Sendable {
             result[DayKey(statistics.startDate, calendar: calendar)] = sum.doubleValue(for: unit)
         }
         return result
+    }
+
+    private static let beatsPerMinute = HKUnit.count().unitDivided(by: .minute())
+
+    private func averageHeartRate(from start: Date, to end: Date) async throws -> Double? {
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end)
+        let descriptor = HKStatisticsQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.heartRate), predicate: predicate),
+            options: .discreteAverage
+        )
+        return try await descriptor.result(for: store)?.averageQuantity()?.doubleValue(for: Self.beatsPerMinute)
     }
 
     private func enableBackgroundDelivery() async {

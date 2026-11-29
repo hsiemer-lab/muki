@@ -4,7 +4,10 @@ import Observation
 
 /// Alles, was der Heute-Screen anzeigt – fertig berechnet.
 struct TodaySnapshot: Sendable {
-    let balance: DailyBalance
+    /// Tagesbilanz; `withIntake` setzt das tatsächlich Gegessene ein.
+    var balance: DailyBalance
+    /// Eingaben der Bilanz (ohne Essen), damit sie ohne neue Health-Abfrage neu berechnet werden kann.
+    let balanceInput: DailyBalanceInput
     let stepsToday: Double?
     let latestWeight: MeasuredValue?
     let latestBodyFat: MeasuredValue?
@@ -14,6 +17,16 @@ struct TodaySnapshot: Sendable {
     let bodyFatTrend: Double?
     let leanMassTrend: Double?
     let loadedAt: Date
+
+    /// Bilanz mit dem erfassten Essen von heute (lokal, ohne neue Health-Abfrage).
+    func withIntake(_ intake: Nutrients, calendar: Calendar = .current) -> TodaySnapshot {
+        var input = balanceInput
+        input.eatenKcal = intake.kcal
+        input.eatenProteinGrams = intake.proteinGrams
+        var copy = self
+        copy.balance = DailyBalanceCalculator.compute(input, calendar: calendar)
+        return copy
+    }
 }
 
 @MainActor
@@ -93,21 +106,19 @@ final class TodayViewModel {
         }
         let leanTrend = TrendCalculator.exponentialTrend(daily: leanDaily, through: today, calendar: calendar)
 
-        let balance = DailyBalanceCalculator.compute(
-            DailyBalanceInput(
-                profile: profile,
-                today: today,
-                energy: energyDays,
-                weightTrend: weightTrend,
-                leanMassKg: leanTrend.last?.trend,
-                eatenKcal: 0,           // Essen erfassen folgt in Phase 2
-                eatenProteinGrams: 0
-            ),
-            calendar: calendar
+        // Gegessenes wird in der View aus SwiftData eingesetzt (siehe `withIntake`).
+        let input = DailyBalanceInput(
+            profile: profile,
+            today: today,
+            energy: energyDays,
+            weightTrend: weightTrend,
+            leanMassKg: leanTrend.last?.trend
         )
+        let balance = DailyBalanceCalculator.compute(input, calendar: calendar)
 
         return TodaySnapshot(
             balance: balance,
+            balanceInput: input,
             stepsToday: stepsByDay[today],
             latestWeight: weightSamples.last,
             latestBodyFat: fatSamples.last,

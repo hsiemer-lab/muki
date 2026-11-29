@@ -58,6 +58,30 @@ enum Fmt {
         date.formatted(.dateTime.day().month(.abbreviated).locale(locale))
     }
 
+    /// „52 Min.“ bzw. „1 Std. 5 Min.“
+    static func duration(_ interval: TimeInterval) -> String {
+        let minutes = max(0, Int((interval / 60).rounded()))
+        if minutes < 60 { return "\(minutes) Min." }
+        let rest = minutes % 60
+        return rest == 0 ? "\(minutes / 60) Std." : "\(minutes / 60) Std. \(rest) Min."
+    }
+
+    /// „1:30“ für Timer.
+    static func clock(_ interval: TimeInterval) -> String {
+        let seconds = max(0, Int(interval.rounded(.up)))
+        return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+
+    /// Gewicht ohne überflüssige Nachkommastellen: „40 kg“, „42,5 kg“.
+    static func weight(_ kg: Double) -> String {
+        let decimals = kg.rounded() == kg ? 0 : (kg * 2).rounded() == kg * 2 ? 1 : 2
+        return "\(number(kg, decimals: decimals)) kg"
+    }
+
+    static func weekday(_ date: Date) -> String {
+        date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(locale))
+    }
+
     static func time(_ date: Date) -> String {
         date.formatted(.dateTime.hour().minute().locale(locale))
     }

@@ -5,9 +5,11 @@ import SwiftUI
 @main
 struct MUKIApp: App {
     private let health: any HealthService
+    private let foodLookup: any FoodLookupService = OpenFoodFactsService()
     private let container: ModelContainer
 
     init() {
+        AppSettings.register()
         #if targetEnvironment(simulator)
         // Im Simulator gibt es keine Polar-/Withings-Daten → synthetische Werte.
         health = MockHealthService()
@@ -15,7 +17,7 @@ struct MUKIApp: App {
         health = HealthKitService()
         #endif
         do {
-            container = try ModelContainer(for: ProfileRecord.self)
+            container = try ModelContainer(for: MUKISchema.schema)
         } catch {
             fatalError("Datenbank konnte nicht geöffnet werden: \(error)")
         }
@@ -25,6 +27,7 @@ struct MUKIApp: App {
         WindowGroup {
             RootView()
                 .environment(\.healthService, health)
+                .environment(\.foodLookup, foodLookup)
         }
         .modelContainer(container)
     }
@@ -32,4 +35,5 @@ struct MUKIApp: App {
 
 extension EnvironmentValues {
     @Entry var healthService: any HealthService = MockHealthService()
+    @Entry var foodLookup: any FoodLookupService = MockFoodLookupService()
 }

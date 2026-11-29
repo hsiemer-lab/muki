@@ -20,24 +20,47 @@ struct RootView: View {
     }
 }
 
+enum AppTab: Hashable {
+    case today, food, training, body
+}
+
 struct MainTabView: View {
     let profile: UserProfile
     @Environment(\.healthService) private var health
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var selection: AppTab = .today
+    /// Wechselt um Mitternacht, damit „Heute“ neu aufgebaut wird.
+    @State private var today = DayKey(.now, calendar: .current)
 
     var body: some View {
-        TabView {
-            Tab("Heute", systemImage: "sun.max") {
-                TodayView(profile: profile, health: health)
+        TabView(selection: $selection) {
+            Tab("Heute", systemImage: "sun.max", value: AppTab.today) {
+                TodayView(profile: profile, health: health, day: today) { selection = .training }
+                    .id(today)
             }
-            Tab("Essen", systemImage: "fork.knife") {
-                ComingLaterView(title: "Essen", systemImage: "fork.knife", phase: "Phase 2")
+            Tab("Essen", systemImage: "fork.knife", value: AppTab.food) {
+                FoodDiaryView()
             }
-            Tab("Training", systemImage: "dumbbell") {
-                ComingLaterView(title: "Training", systemImage: "dumbbell", phase: "Phase 2")
+            Tab("Training", systemImage: "dumbbell", value: AppTab.training) {
+                TrainingView()
             }
-            Tab("Körper", systemImage: "figure") {
+            Tab("Körper", systemImage: "figure", value: AppTab.body) {
                 ComingLaterView(title: "Körper", systemImage: "figure", phase: "Phase 3")
             }
+        }
+        .task {
+            ExerciseLibrary.seedIfNeeded(in: context)
+            // Phase 2 braucht zusätzliche Berechtigungen (Ernährung schreiben, Workouts lesen).
+            // Apple Health fragt nur nach, was noch nicht beantwortet wurde.
+            try? await health.requestAuthorization()
+            FoodJournal(context: context, health: health).syncPending()
+            await WorkoutHealthSync(context: context, health: health).processFinishedSessions()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            today = DayKey(.now, calendar: .current)
+            Task { await WorkoutHealthSync(context: context, health: health).processFinishedSessions() }
         }
     }
 }
