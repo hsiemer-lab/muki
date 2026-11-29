@@ -149,3 +149,21 @@ Reihenfolge der Quellen, von verlässlich nach geschätzt:
 - Polar beschreibt Cardio Load als Erweiterung des TRIMP-Modells von Banister: `Minuten × HRR × a · e^(b · HRR)` mit HRR = Anteil der Herzfrequenz-Reserve und einer Mindestschwelle von 30 % HRR ([arXiv 2503.14841](https://arxiv.org/pdf/2503.14841)). Die Koeffizienten (♂ 0,64/1,92, ♀ 0,86/1,67) stammen von Banister/Morton (z. B. [GoldenCheetah TRIMP](https://bazaar.launchpad.net/~ubuntu-branches/ubuntu/saucy/goldencheetah/saucy/view/head:/src/TRIMPPoints.cpp)). Welche Koeffizienten Polar intern genau nutzt, ist nicht veröffentlicht. MUKIs Werte sind deshalb **vergleichbar, aber nicht identisch** mit der Polar-App.
 - Maximalpuls ohne Messung: Tanaka et al. 2001 (208 − 0,7 × Alter).
 - Einordnung „wie dein Schnitt“ gegenüber dem Ø der letzten 7 Tage (75–125 %). Das ist eine eigene, bewusst einfache Orientierung und kein Belastungs- oder Verletzungsmodell.
+
+## 15. Herzgesundheit (Körper-Tab)
+
+Angezeigt wird, was Apple Health liefert. Was dein Gerät nicht misst, nennt die Karte, statt zu raten.
+
+| Wert | Einordnung | Quelle |
+|---|---|---|
+| Aktive Herzminuten (7 Tage) | WHO: 150–300 Min. moderat oder 75–150 Min. intensiv pro Woche; intensiv zählt doppelt. Moderat = 40–59 % der Herzfrequenz-Reserve, intensiv ≥ 60 % (ACSM). Maximalpuls nach Tanaka. | WHO 2020 |
+| Ruhepuls | Normbereich 60–100. Je +10 bpm ≈ +9 % Gesamtsterblichkeit. MUKI: < 65 gut, 65–79 üblich, 80–100 im Blick behalten, > 100 abklären, < 40 im Blick behalten. Die Stufen innerhalb des Normbereichs sind eigene Orientierung. | [Zhang et al. 2016, CMAJ](https://pubmed.ncbi.nlm.nih.gov/26598376/) |
+| HRV (SDNN) | Keine allgemeinen Grenzwerte, nur der Vergleich mit dem eigenen Schnitt (7 Tage vs. 8–60 Tage davor, ± 5 % = stabil). | Hillebrand et al. 2013 |
+| VO₂max | 1 MET = 3,5 ml/kg/min. Je +1 MET ca. −13 % Gesamtsterblichkeit und −15 % Herz-Kreislauf-Ereignisse. Keine Alters-Perzentilen, weil ich die Tabellen nicht verlässlich prüfen konnte. | Kodama et al. 2009, JAMA |
+| Blutdruck | ESC 2024: nicht erhöht < 120/70, erhöht 120–139/70–89, Hypertonie ≥ 140/90. Es zählt der Mittelwert der Heimmessungen der letzten 7 Tage. | [ESC 2024](https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/) |
+| Puls-Erholung (1 Min.) | ≤ 12 bpm Abfall war auffällig (adjustiertes RR 2,0). Uhren messen ohne standardisiertes Auslaufen, deshalb nur „im Blick behalten“. | [Cole et al. 1999, NEJM](https://pubmed.ncbi.nlm.nih.gov/10536127/) |
+| SpO₂ | ≥ 95 % normal, 90–94 % leicht niedrig, < 90 % abklären. | klinischer Standard |
+| Atemfrequenz | 12–20 pro Minute in Ruhe. | klinischer Standard |
+| Unregelmäßiger Rhythmus | Jede Mitteilung → ärztlich abklären. Das ist keine Diagnose. | – |
+
+Formulierungen bleiben ohne Rot und ohne Diagnose. „Ärztlich abklären“ steht nur bei klaren Grenzwerten.

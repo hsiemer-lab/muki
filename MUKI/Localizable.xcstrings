@@ -7,6 +7,46 @@
     "%@ %%": {
       "shouldTranslate": false
     },
+    "%@ %% höher als dein Schnitt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% above your average"
+          }
+        }
+      }
+    },
+    "%@ %% höher als dein Schnitt – gut erholt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% above your average – well recovered"
+          }
+        }
+      }
+    },
+    "%@ %% niedriger als dein Schnitt – gute Entwicklung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% below your average – good progress"
+          }
+        }
+      }
+    },
+    "%@ %% niedriger als dein Schnitt – vielleicht etwas mehr Erholung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% below your average – maybe a bit more recovery"
+          }
+        }
+      }
+    },
     "%@ %@": {
       "shouldTranslate": false
     },
@@ -35,6 +75,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ / 7 d"
+          }
+        }
+      }
+    },
+    "%@ / Min.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ / min"
           }
         }
       }
@@ -105,6 +155,16 @@
     },
     "%@ ml": {},
     "%@ ml · %@": {},
+    "%@ seit %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ since %@"
+          }
+        }
+      }
+    },
     "%@ von %@ %@": {
       "localizations": {
         "en": {
@@ -121,6 +181,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ of %@ hours"
+          }
+        }
+      }
+    },
+    "%@ von 150 Min.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of 150 min"
           }
         }
       }
@@ -160,6 +230,16 @@
     },
     "%@ · %@ · %@": {
       "shouldTranslate": false
+    },
+    "%@ · Ø aus %lld Messungen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · avg. of %lld readings"
+          }
+        }
+      }
     },
     "%@ × %lld": {
       "shouldTranslate": false
@@ -216,6 +296,16 @@
     },
     "%lld": {
       "shouldTranslate": false
+    },
+    "%lld Mitteilung(en)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld notification(s)"
+          }
+        }
+      }
     },
     "%lld Sätze": {
       "localizations": {
@@ -473,6 +563,16 @@
         }
       }
     },
+    "95–100 % sind normal. Im Schlaf und in großer Höhe sind etwas niedrigere Werte möglich; Messungen am Handgelenk sind ungenauer als beim Arzt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "95–100 % is normal. Slightly lower values are possible during sleep and at high altitude; wrist readings are less accurate than at the doctor's."
+          }
+        }
+      }
+    },
     "Abbrechen": {
       "localizations": {
         "en": {
@@ -559,6 +659,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active so far"
+          }
+        }
+      }
+    },
+    "Aktive Herzminuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active heart minutes"
+          }
+        }
+      }
+    },
+    "Aktive Herzminuten diese Woche (WHO)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active heart minutes this week (WHO)"
           }
         }
       }
@@ -773,6 +893,16 @@
         }
       }
     },
+    "Anteil des Blutfarbstoffs, der Sauerstoff transportiert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share of hemoglobin carrying oxygen."
+          }
+        }
+      }
+    },
     "App deines Trackers": {
       "localizations": {
         "en": {
@@ -791,6 +921,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Health isn't available on this device."
+          }
+        }
+      }
+    },
+    "Apple Health speichert SDNN aus kurzen Messungen – Werte anderer Apps (RMSSD) sind nicht direkt vergleichbar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health stores SDNN from short measurements – values from other apps (RMSSD) aren't directly comparable."
           }
         }
       }
@@ -871,6 +1011,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Machine type"
+          }
+        }
+      }
+    },
+    "Atemfrequenz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respiratory rate"
+          }
+        }
+      }
+    },
+    "Atemzüge pro Minute, meist im Schlaf gemessen. Üblich sind 12–20.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breaths per minute, usually measured during sleep. 12–20 is typical."
           }
         }
       }
@@ -1066,6 +1226,16 @@
         }
       }
     },
+    "Bei Werten im Bluthochdruck-Bereich oder dauerhaft „erhöht“ bitte mit der Hausärztin oder dem Hausarzt sprechen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If values are in the hypertension range or stay “elevated”, please talk to your doctor."
+          }
+        }
+      }
+    },
     "Beobachtet = Ø Zufuhr − Gewichtsänderung/Tag × Energiedichte\nTDEE folgt langsam (max. ± 40 kcal/Tag)": {
       "localizations": {
         "en": {
@@ -1132,6 +1302,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weight moved"
+          }
+        }
+      }
+    },
+    "Bewegung, weniger Salz und Alkohol sowie Gewichtsabnahme senken den Blutdruck messbar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise, less salt and alcohol and weight loss measurably lower blood pressure."
           }
         }
       }
@@ -1206,6 +1386,36 @@
         }
       }
     },
+    "Blutdruck": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blood pressure"
+          }
+        }
+      }
+    },
+    "Bluthochdruck": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hypertension"
+          }
+        }
+      }
+    },
+    "Bluthochdruck-Bereich (≥ 140 / 90)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hypertension range (≥ 140 / 90)"
+          }
+        }
+      }
+    },
     "Brust": {
       "localizations": {
         "en": {
@@ -1266,6 +1476,16 @@
         }
       }
     },
+    "Cardio-Fitness (VO₂max)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio fitness (VO₂max)"
+          }
+        }
+      }
+    },
     "Cola Zero": {
       "localizations": {
         "en": {
@@ -1276,6 +1496,7 @@
         }
       }
     },
+    "Cole C. R. et al., NEJM 1999": {},
     "Danach kannst du die ganze Mahlzeit mit einem Tipp erneut eintragen.": {
       "localizations": {
         "en": {
@@ -1352,6 +1573,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is a suggestion. Check the amounts – photo estimates are often a bit low, especially for large portions and sauces."
+          }
+        }
+      }
+    },
+    "Das ist keine Diagnose. Bitte zeig die Mitteilungen deiner Ärztin oder deinem Arzt – Vorhofflimmern ist gut behandelbar, wenn es erkannt wird.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn't a diagnosis. Please show the notifications to your doctor – atrial fibrillation is very treatable once detected."
           }
         }
       }
@@ -1486,6 +1717,16 @@
         }
       }
     },
+    "Dein Puls bei normalem Gehtempo. Sinkt er über Wochen, ist dein Herz-Kreislauf-System fitter geworden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your heart rate at a normal walking pace. If it drops over weeks, your cardiovascular system has become fitter."
+          }
+        }
+      }
+    },
     "Dein Trend hat sich in 4 Wochen um %@ bewegt. Falls du halten möchtest, passt MUKI das Ziel mit der Kalibrierung von selbst an.": {
       "localizations": {
         "en": {
@@ -1532,6 +1773,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your sleep times are varying a lot right now. Similar times – weekends included – help your body."
+          }
+        }
+      }
+    },
+    "Deine Uhr hat Hinweise auf einen unregelmäßigen Rhythmus erkannt, der auf Vorhofflimmern deuten kann.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your watch detected signs of an irregular rhythm that may suggest atrial fibrillation."
           }
         }
       }
@@ -1656,6 +1907,26 @@
         }
       }
     },
+    "Die Uhr schätzt den Wert aus Puls und Tempo beim Gehen, Laufen oder Wandern draußen – kein Labortest, aber gut für den Verlauf.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The watch estimates the value from heart rate and pace when walking, running or hiking outdoors – not a lab test, but good for the trend."
+          }
+        }
+      }
+    },
+    "Die WHO empfiehlt Erwachsenen 150–300 Minuten moderate oder 75–150 Minuten intensive Bewegung pro Woche (oder eine Mischung). Jede Minute zählt – auch kurze Einheiten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The WHO recommends 150–300 minutes of moderate or 75–150 minutes of vigorous activity per week for adults (or a mix). Every minute counts – short bouts too."
+          }
+        }
+      }
+    },
     "Die Woche läuft wie geplant.": {
       "localizations": {
         "en": {
@@ -1736,6 +2007,7 @@
         }
       }
     },
+    "ESC Guidelines for Elevated Blood Pressure and Hypertension 2024": {},
     "Effizienz": {
       "localizations": {
         "en": {
@@ -1866,6 +2138,26 @@
         }
       }
     },
+    "Ein deutlicher Anstieg gegenüber deinem Schnitt kann ein frühes Zeichen für einen Infekt sein.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A clear rise compared to your average can be an early sign of an infection."
+          }
+        }
+      }
+    },
+    "Eine Meta-Analyse mit über 1,2 Mio. Menschen fand je 10 Schläge mehr ein etwa 9 % höheres Sterberisiko (Zhang et al. 2016). Ausdauertraining senkt den Ruhepuls.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A meta-analysis of over 1.2 million people found about 9 % higher mortality risk per 10 beats more (Zhang et al. 2016). Endurance training lowers resting heart rate."
+          }
+        }
+      }
+    },
     "Eine Portion": {
       "localizations": {
         "en": {
@@ -1902,6 +2194,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        }
+      }
+    },
+    "Einteilung nach den Leitlinien der Europäischen Kardiologen (ESC 2024).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classification according to the European Society of Cardiology guidelines (ESC 2024)."
           }
         }
       }
@@ -2066,6 +2368,26 @@
         }
       }
     },
+    "Erhöht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevated"
+          }
+        }
+      }
+    },
+    "Erhöht (120–139 / 70–89)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevated (120–139 / 70–89)"
+          }
+        }
+      }
+    },
     "Erinnerung im Studio": {
       "localizations": {
         "en": {
@@ -2142,6 +2464,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "First time: choose a weight you can do %lld clean reps with."
+          }
+        }
+      }
+    },
+    "Es gibt keine festen Normwerte – aussagekräftig ist dein eigener Verlauf.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no fixed norms – your own trend is what matters."
           }
         }
       }
@@ -2971,6 +3303,16 @@
       }
     },
     "HRV (SDNN)": {},
+    "HRV ist sehr individuell und hängt stark von Alter und Gerät ab. Allgemeine Grenzwerte gibt es nicht – MUKI vergleicht nur mit deinem eigenen Schnitt der letzten Wochen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HRV is very individual and depends strongly on age and device. There are no general cutoffs – MUKI only compares with your own average of recent weeks."
+          }
+        }
+      }
+    },
     "Halte die Kamera auf den Strichcode.": {
       "localizations": {
         "en": {
@@ -3037,6 +3379,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heart"
+          }
+        }
+      }
+    },
+    "Herzfrequenzvariabilität": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate variability"
+          }
+        }
+      }
+    },
+    "Herzfrequenzvariabilität (HRV)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate variability (HRV)"
+          }
+        }
+      }
+    },
+    "Herzgesundheit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart health"
           }
         }
       }
@@ -3231,6 +3603,7 @@
         }
       }
     },
+    "Hillebrand S. et al., Europace 2013": {},
     "Hinweise": {
       "localizations": {
         "en": {
@@ -3271,6 +3644,16 @@
         }
       }
     },
+    "Im Blick behalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep an eye on it"
+          }
+        }
+      }
+    },
     "Im Kaloriendefizit mit Krafttraining hilft mehr Eiweiß, Muskelmasse zu erhalten. Deshalb liegt der Standard beim Abnehmen und bei der Rekomposition höher (2,0 g/kg).": {
       "localizations": {
         "en": {
@@ -3301,12 +3684,32 @@
         }
       }
     },
+    "Im üblichen Bereich": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the usual range"
+          }
+        }
+      }
+    },
     "In dieser Woche wurde noch nichts gespeichert.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Nothing saved yet this week."
+          }
+        }
+      }
+    },
+    "In einer großen Studie war ein Abfall von 12 Schlägen oder weniger mit einem etwa doppelten Sterberisiko verbunden (Cole et al. 1999).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a large study, a drop of 12 beats or less was linked to about twice the mortality risk (Cole et al. 1999)."
           }
         }
       }
@@ -3327,6 +3730,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inner ring in the daily balance: active calories today. Automatic = your usual value of the last 14 days."
+          }
+        }
+      }
+    },
+    "Intensiv (ab 60 %)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigorous (from 60 %)"
+          }
+        }
+      }
+    },
+    "Je 1 MET mehr (3,5 ml/kg/min) war in einer großen Meta-Analyse mit etwa 13 % weniger Sterblichkeit und 15 % weniger Herz-Kreislauf-Erkrankungen verbunden (Kodama et al. 2009).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each additional MET (3.5 ml/kg/min) was linked to about 13 % lower mortality and 15 % fewer cardiovascular events in a large meta-analysis (Kodama et al. 2009)."
           }
         }
       }
@@ -3561,6 +3984,7 @@
         }
       }
     },
+    "Kodama S. et al., JAMA 2009": {},
     "Kohlenhydrate": {
       "localizations": {
         "en": {
@@ -3597,6 +4021,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save strength training to Apple Health"
+          }
+        }
+      }
+    },
+    "Kurzfristig steigt er nach wenig Schlaf, Alkohol, Stress oder bei Infekten – deshalb zählt dein Trend.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short term it rises after little sleep, alcohol, stress or infections – that's why your trend matters."
           }
         }
       }
@@ -4042,6 +4476,26 @@
         }
       }
     },
+    "Maximalpuls geschätzt nach Tanaka (208 − 0,7 × Alter). Krafttraining zählt hier nur, soweit der Puls steigt – die WHO empfiehlt es zusätzlich an 2 Tagen pro Woche.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max heart rate estimated with Tanaka (208 − 0.7 × age). Strength training only counts here as far as your heart rate rises – the WHO recommends it additionally on 2 days a week."
+          }
+        }
+      }
+    },
+    "Maßgeblich ist der Mittelwert mehrerer Messungen zu Hause, nicht ein Einzelwert. Am besten morgens und abends, nach 5 Minuten Ruhe im Sitzen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What matters is the average of several home readings, not a single value. Ideally morning and evening, after 5 minutes of seated rest."
+          }
+        }
+      }
+    },
     "Mehr": {
       "localizations": {
         "en": {
@@ -4183,6 +4637,16 @@
         }
       }
     },
+    "Minuten der letzten 7 Tage, in denen dein Puls im moderaten oder intensiven Bereich lag – aus allen Pulsmessungen, auch außerhalb von Trainings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes over the last 7 days in which your heart rate was in the moderate or vigorous range – from all heart rate readings, not just workouts."
+          }
+        }
+      }
+    },
     "Mittag": {
       "localizations": {
         "en": {
@@ -4229,6 +4693,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Moderate"
+          }
+        }
+      }
+    },
+    "Moderat (40–59 % der Puls-Reserve)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate (40–59 % of heart rate reserve)"
           }
         }
       }
@@ -4434,6 +4908,36 @@
         }
       }
     },
+    "Nicht erhöht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not elevated"
+          }
+        }
+      }
+    },
+    "Nicht in Apple Health: %@. Diese Werte liefern z. B. Apple Watch oder ein Withings-Blutdruckmessgerät.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in Apple Health: %@. These values come e.g. from an Apple Watch or a Withings blood pressure monitor."
+          }
+        }
+      }
+    },
+    "Niedrige HRV hängt in Studien mit höherem Herz-Kreislauf-Risiko zusammen; kurzfristig sinkt sie nach hartem Training, Alkohol, wenig Schlaf oder Stress.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low HRV is linked to higher cardiovascular risk in studies; short term it drops after hard training, alcohol, little sleep or stress."
+          }
+        }
+      }
+    },
     "Noch": {
       "localizations": {
         "en": {
@@ -4450,6 +4954,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ servings left – time to reorder"
+          }
+        }
+      }
+    },
+    "Noch %@ Min. bis zur Empfehlung – zügiges Gehen zählt schon.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min to go until the recommendation – brisk walking already counts."
           }
         }
       }
@@ -4664,6 +5178,16 @@
         }
       }
     },
+    "Normbereich für Erwachsene: 60–100 Schläge pro Minute; bei Trainierten oft darunter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal range for adults: 60–100 beats per minute; often lower in trained people."
+          }
+        }
+      }
+    },
     "Notiz": {
       "localizations": {
         "en": {
@@ -4864,6 +5388,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Optional: e.g. “fried in oil”, “large portion”"
+          }
+        }
+      }
+    },
+    "Orientierung nach aktuellen Studien und Leitlinien – keine Diagnose.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guidance based on current studies and guidelines – not a diagnosis."
           }
         }
       }
@@ -5120,6 +5654,46 @@
         }
       }
     },
+    "Puls in völliger Ruhe, meist nachts oder morgens gemessen. Ein niedriger Ruhepuls spricht oft für ein trainiertes Herz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate at complete rest, usually measured at night or in the morning. A low resting heart rate often indicates a trained heart."
+          }
+        }
+      }
+    },
+    "Puls-Erholung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate recovery"
+          }
+        }
+      }
+    },
+    "Puls-Erholung (1 Min.)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate recovery (1 min)"
+          }
+        }
+      }
+    },
+    "Puls-Reserve = (Puls − Ruhepuls) ÷ (Maximalpuls − Ruhepuls)\nÄquivalent = moderat + 2 × intensiv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate reserve = (HR − resting HR) ÷ (max HR − resting HR)\nEquivalent = moderate + 2 × vigorous"
+          }
+        }
+      }
+    },
     "Pulver": {
       "localizations": {
         "en": {
@@ -5284,6 +5858,16 @@
         }
       }
     },
+    "Ruhepuls": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resting heart rate"
+          }
+        }
+      }
+    },
     "Ruhepuls %@": {
       "localizations": {
         "en": {
@@ -5410,6 +5994,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete set"
+          }
+        }
+      }
+    },
+    "Sauerstoffsättigung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oxygen saturation"
+          }
+        }
+      }
+    },
+    "Sauerstoffsättigung (SpO₂)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oxygen saturation (SpO₂)"
           }
         }
       }
@@ -5646,6 +6250,16 @@
         }
       }
     },
+    "Stabil gegenüber deinem Schnitt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stable compared to your average"
+          }
+        }
+      }
+    },
     "Standard wiederherstellen": {
       "localizations": {
         "en": {
@@ -5722,6 +6336,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "It's on the package in the nutrition table, “per 100 g” column. For drinks, “per 100 ml”."
+          }
+        }
+      }
+    },
+    "Steigern lässt er sich am besten mit Ausdauer, auch mit kurzen intensiven Intervallen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It improves best with endurance training, including short high-intensity intervals."
           }
         }
       }
@@ -6312,6 +6936,16 @@
         }
       }
     },
+    "Uhren messen ohne standardisiertes Auslaufen – einzelne Werte schwanken. Achte auf den Verlauf über mehrere Trainings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watches measure without a standardized cool-down – single values vary. Look at the trend over several workouts."
+          }
+        }
+      }
+    },
     "Uhrzeit": {
       "localizations": {
         "en": {
@@ -6328,6 +6962,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename"
+          }
+        }
+      }
+    },
+    "Unregelmäßiger Herzrhythmus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irregular heart rhythm"
           }
         }
       }
@@ -6593,6 +7237,17 @@
         }
       }
     },
+    "WHO Guidelines on Physical Activity 2020 · ACSM": {},
+    "WHO-Äquivalent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHO equivalent"
+          }
+        }
+      }
+    },
     "WHOOP-App": {
       "localizations": {
         "en": {
@@ -6794,12 +7449,42 @@
         }
       }
     },
+    "Wie schnell der Puls in der ersten Minute nach Belastung fällt. Ein schneller Abfall zeigt ein gut reguliertes Herz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How fast your heart rate drops in the first minute after exercise. A fast drop shows a well-regulated heart."
+          }
+        }
+      }
+    },
     "Wie schwer fühlt sich der Kabelzug an?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "How heavy does the cable feel?"
+          }
+        }
+      }
+    },
+    "Wie stark die Abstände zwischen den Herzschlägen schwanken. Mehr Variabilität bedeutet meist ein gut erholtes, anpassungsfähiges Nervensystem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much the intervals between heartbeats vary. More variability usually means a well-recovered, adaptable nervous system."
+          }
+        }
+      }
+    },
+    "Wie viel Sauerstoff dein Körper bei voller Belastung aufnehmen kann – einer der stärksten Gesundheitsmarker überhaupt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much oxygen your body can take up at full exertion – one of the strongest health markers there is."
           }
         }
       }
@@ -6820,6 +7505,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "How many more reps you could have done"
+          }
+        }
+      }
+    },
+    "Wiederholt unter 90 % oder Atemnot: bitte ärztlich abklären lassen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeatedly below 90 % or shortness of breath: please see a doctor."
           }
         }
       }
@@ -6974,6 +7669,16 @@
         }
       }
     },
+    "Wochenempfehlung erreicht – stark!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly recommendation reached – great!"
+          }
+        }
+      }
+    },
     "Wochenrückblick": {
       "localizations": {
         "en": {
@@ -7020,6 +7725,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Number below the barcode"
+          }
+        }
+      }
+    },
+    "Zeigt Einordnung und Quellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows assessment and sources"
           }
         }
       }
@@ -7084,6 +7799,7 @@
         }
       }
     },
+    "Zhang D. et al., CMAJ 2016": {},
     "Ziel": {
       "localizations": {
         "en": {
@@ -7468,6 +8184,26 @@
     },
     "kcal": {},
     "kg": {},
+    "letzte 30 Tage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "last 30 days"
+          }
+        }
+      }
+    },
+    "nach dem Training am %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after the workout on %@"
+          }
+        }
+      }
+    },
     "pro 100 g": {
       "localizations": {
         "en": {
@@ -7559,6 +8295,16 @@
         }
       }
     },
+    "Ärztlich abklären": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See a doctor"
+          }
+        }
+      }
+    },
     "Öffnet den Training-Tab": {
       "localizations": {
         "en": {
@@ -7609,12 +8355,32 @@
         }
       }
     },
+    "Ø 7 Tage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. 7 days"
+          }
+        }
+      }
+    },
     "Ø Puls": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Avg. heart rate"
+          }
+        }
+      }
+    },
+    "Ø Puls beim Gehen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. heart rate while walking"
           }
         }
       }
@@ -7645,6 +8411,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Averages only from fully logged days."
+          }
+        }
+      }
+    },
+    "Über 100 in Ruhe oder unter 40 mit Schwindel: bitte ärztlich abklären lassen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above 100 at rest or below 40 with dizziness: please see a doctor."
           }
         }
       }
@@ -7779,7 +8555,9 @@
         }
       }
     },
-    "−15 s": {}
+    "−%@ bpm": {},
+    "−15 s": {},
+    "≈ %@ MET": {}
   },
   "version": "1.0"
 }

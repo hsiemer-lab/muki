@@ -10,6 +10,9 @@ struct BodySnapshot: Sendable {
     let leanMass: [TrendPoint]
     let bodyFat: [TrendPoint]
     let today: TodaySnapshot
+    /// Herzgesundheit (60 Tage) und aktive Herzminuten der letzten 7 Tage.
+    let heartHealth: HeartHealthData
+    let activeMinutes: HeartHealth.ActiveMinutes?
 }
 
 @MainActor
@@ -35,7 +38,20 @@ final class BodyViewModel {
             async let todaySnapshot = TodayViewModel.makeSnapshot(profile: profile, health: health, local: local, calendar: calendar, now: now)
             async let weights = health.bodyMeasurements(.bodyMass, from: start, to: now)
             async let fat = health.bodyMeasurements(.bodyFatFraction, from: start, to: now)
+            async let heartData = health.heartHealth(
+                from: today.adding(days: -60, calendar: calendar).startDate(in: calendar), to: now, calendar: calendar
+            )
+            async let weekPulse = health.heartRateSamples(
+                from: today.adding(days: -6, calendar: calendar).startDate(in: calendar), to: now
+            )
             let (snapshotToday, weightSamples, fatSamples) = try await (todaySnapshot, weights, fat)
+            let heartHealth = (try? await heartData) ?? HeartHealthData()
+            let pulse = (try? await weekPulse) ?? []
+            let resting = heartHealth.restingByDay.max { $0.key < $1.key }?.value ?? snapshotToday.heart.latestResting?.bpm ?? 60
+            let activeMinutes = pulse.isEmpty ? nil : HeartHealth.activeMinutes(
+                samples: pulse, restingHR: resting,
+                maxHR: CardioLoad.maxHeartRate(ageYears: profile.age(in: today.year))
+            )
 
             let dailyWeights = TrendCalculator.firstMeasurementPerDay(weightSamples, calendar: calendar)
             let dailyFat = TrendCalculator.firstMeasurementPerDay(fatSamples, calendar: calendar)
@@ -48,7 +64,9 @@ final class BodyViewModel {
                     daily: TrendCalculator.leanMass(weights: dailyWeights, bodyFatFractions: dailyFat), through: today, calendar: calendar
                 ),
                 bodyFat: TrendCalculator.exponentialTrend(daily: dailyFat, through: today, calendar: calendar),
-                today: snapshotToday
+                today: snapshotToday,
+                heartHealth: heartHealth,
+                activeMinutes: activeMinutes
             )
             errorMessage = nil
         } catch {
@@ -133,6 +151,10 @@ struct BodyView: View {
         forecastCard(snapshot)
         if !snapshot.fatMass.isEmpty { compositionCard(snapshot) }
         tdeeCard(snapshot)
+        HeartHealthCard(
+            data: snapshot.heartHealth, activeMinutes: snapshot.activeMinutes,
+            today: DayKey(.now, calendar: .current), onExplain: { explanation = $0 }
+        )
         SleepBodyCard(
             nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation, rangeDays: range.rawValue,
             onTap: { explanation = SleepTexts.explanation(nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation) }

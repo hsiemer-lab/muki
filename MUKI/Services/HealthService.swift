@@ -32,6 +32,32 @@ struct FoodHealthSample: Sendable {
     let nutrients: Nutrients
 }
 
+/// Eine Blutdruckmessung (z. B. Withings-Blutdruckmessgerät).
+struct BloodPressureReading: Sendable, Equatable {
+    let date: Date
+    let systolic: Double
+    let diastolic: Double
+}
+
+/// Alle Herz-Kreislauf-Werte, die Apple Health liefern kann – je nach Gerät ist vieles leer.
+struct HeartHealthData: Sendable {
+    var restingByDay: [DayKey: Double] = [:]
+    var hrvByDay: [DayKey: Double] = [:]
+    /// Ø Puls beim Gehen (Apple Watch).
+    var walkingByDay: [DayKey: Double] = [:]
+    /// Atemfrequenz (meist im Schlaf gemessen).
+    var respiratoryByDay: [DayKey: Double] = [:]
+    /// VO2max / Cardio-Fitness (ml/kg/min).
+    var vo2max: [MeasuredValue] = []
+    /// Herzfrequenz-Erholung nach 1 Minute (bpm).
+    var recovery: [MeasuredValue] = []
+    var bloodPressure: [BloodPressureReading] = []
+    /// Sauerstoffsättigung als Anteil 0…1.
+    var oxygen: [MeasuredValue] = []
+    /// Mitteilungen zu unregelmäßigem Herzrhythmus (Apple Watch).
+    var irregularRhythmEvents: [Date] = []
+}
+
 /// Zugriff auf Gesundheitsdaten. Als Protokoll, damit Previews und Tests Mock-Daten nutzen können.
 protocol HealthService: Sendable {
     var isAvailable: Bool { get }
@@ -50,6 +76,9 @@ protocol HealthService: Sendable {
 
     /// Ruhepuls, HRV (letzte `days` Tage), Puls heute und Ø-Puls des letzten Trainings.
     func heartSummary(today: DayKey, days: Int, calendar: Calendar) async throws -> HeartSummary
+
+    /// Herzgesundheit: alle verfügbaren Herz-Kreislauf-Werte im Zeitraum.
+    func heartHealth(from: Date, to: Date, calendar: Calendar) async throws -> HeartHealthData
 
     /// Einzelne Pulsmessungen mit Zeitpunkt (für Cardio Load), aufsteigend.
     func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue]

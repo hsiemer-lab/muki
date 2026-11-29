@@ -18,6 +18,14 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         HKQuantityType(.heartRate),
         HKQuantityType(.restingHeartRate),
         HKQuantityType(.heartRateVariabilitySDNN),
+        HKQuantityType(.walkingHeartRateAverage),
+        HKQuantityType(.vo2Max),
+        HKQuantityType(.heartRateRecoveryOneMinute),
+        HKQuantityType(.bloodPressureSystolic),
+        HKQuantityType(.bloodPressureDiastolic),
+        HKQuantityType(.oxygenSaturation),
+        HKQuantityType(.respiratoryRate),
+        HKCategoryType(.irregularHeartRhythmEvent),
         HKCategoryType(.sleepAnalysis),
         HKObjectType.workoutType(),
     ]}
@@ -124,6 +132,58 @@ final class HealthKitService: HealthService, @unchecked Sendable {
                   let maximum = statistics.maximumQuantity()?.doubleValue(for: Self.beatsPerMinute) else { return nil }
             return HourlyHeartRate(hour: statistics.startDate, average: average, max: maximum)
         }
+    }
+
+    func heartHealth(from: Date, to: Date, calendar: Calendar) async throws -> HeartHealthData {
+        let perMinute = HKUnit.count().unitDivided(by: .minute())
+        let vo2Unit = HKUnit.literUnit(with: .milli).unitDivided(by: HKUnit.gramUnit(with: .kilo).unitMultiplied(by: .minute()))
+        let mmHg = HKUnit.millimeterOfMercury()
+        // Jede Abfrage einzeln abgesichert: fehlt ein Typ oder eine Berechtigung, bleiben die anderen nutzbar.
+        async let resting = try? dailyAverages(.restingHeartRate, unit: Self.beatsPerMinute, from: from, to: to, calendar: calendar)
+        async let hrv = try? dailyAverages(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli), from: from, to: to, calendar: calendar)
+        async let walking = try? dailyAverages(.walkingHeartRateAverage, unit: Self.beatsPerMinute, from: from, to: to, calendar: calendar)
+        async let respiratory = try? dailyAverages(.respiratoryRate, unit: perMinute, from: from, to: to, calendar: calendar)
+        async let vo2 = try? datedSamples(.vo2Max, unit: vo2Unit, from: from, to: to)
+        async let recovery = try? datedSamples(.heartRateRecoveryOneMinute, unit: Self.beatsPerMinute, from: from, to: to)
+        async let systolic = try? datedSamples(.bloodPressureSystolic, unit: mmHg, from: from, to: to)
+        async let diastolic = try? datedSamples(.bloodPressureDiastolic, unit: mmHg, from: from, to: to)
+        async let oxygen = try? datedSamples(.oxygenSaturation, unit: .percent(), from: from, to: to)
+        async let irregular = try? irregularRhythmDates(from: from, to: to)
+
+        // Blutdruck: systolisch und diastolisch zur selben Zeit gemessen → eine Messung.
+        let diastolicByDate = Dictionary((await diastolic ?? []).map { ($0.date, $0.value) }, uniquingKeysWith: { first, _ in first })
+        let pressure = (await systolic ?? []).compactMap { sample in
+            diastolicByDate[sample.date].map { BloodPressureReading(date: sample.date, systolic: sample.value, diastolic: $0) }
+        }
+        return HeartHealthData(
+            restingByDay: await resting ?? [:],
+            hrvByDay: await hrv ?? [:],
+            walkingByDay: await walking ?? [:],
+            respiratoryByDay: await respiratory ?? [:],
+            vo2max: await vo2 ?? [],
+            recovery: await recovery ?? [],
+            bloodPressure: pressure,
+            oxygen: await oxygen ?? [],
+            irregularRhythmEvents: await irregular ?? []
+        )
+    }
+
+    private func datedSamples(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from: Date, to: Date) async throws -> [MeasuredValue] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(identifier), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        return try await descriptor.result(for: store).map { MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: unit)) }
+    }
+
+    private func irregularRhythmDates(from: Date, to: Date) async throws -> [Date] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.categorySample(type: HKCategoryType(.irregularHeartRhythmEvent), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        return try await descriptor.result(for: store).map(\.startDate)
     }
 
     func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue] {

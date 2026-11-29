@@ -88,6 +88,29 @@ struct MockHealthService: HealthService {
         )
     }
 
+    func heartHealth(from: Date, to: Date, calendar: Calendar) async throws -> HeartHealthData {
+        guard scenario == .typical else { return HeartHealthData() }
+        let today = DayKey(now, calendar: calendar)
+        var data = HeartHealthData()
+        for offset in -60...0 {
+            let day = today.adding(days: offset, calendar: calendar)
+            let date = day.startDate(in: calendar).addingTimeInterval(7 * 3600)
+            data.restingByDay[day] = 57 + sin(Double(offset) * 0.6) * 2 - Double(offset + 60) * 0.02
+            data.hrvByDay[day] = 48 + cos(Double(offset) * 0.5) * 5
+            data.walkingByDay[day] = 96 + sin(Double(offset)) * 3
+            data.respiratoryByDay[day] = 14.5 + sin(Double(offset) * 0.3)
+            data.oxygen.append(MeasuredValue(date: date, value: 0.965 + sin(Double(offset)) * 0.01))
+            if offset % 7 == 0 {
+                data.vo2max.append(MeasuredValue(date: date, value: 41 + Double(offset + 60) * 0.03))
+                data.recovery.append(MeasuredValue(date: date.addingTimeInterval(11 * 3600), value: 24))
+            }
+            if offset % 3 == 0 {
+                data.bloodPressure.append(BloodPressureReading(date: date, systolic: 124 + sin(Double(offset)) * 5, diastolic: 78 + cos(Double(offset)) * 3))
+            }
+        }
+        return data
+    }
+
     /// Puls alle 5 Minuten, mit einem Training um 18 Uhr (an Trainingstagen).
     func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue] {
         guard scenario == .typical else { return [] }
