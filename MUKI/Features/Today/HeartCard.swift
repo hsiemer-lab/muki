@@ -35,6 +35,9 @@ struct HeartCard: View {
                             .accessibilityLabel("Ruhepuls der letzten \(restingSeries.count) Tage")
                         }
                     }
+                    if heart.todayHourly.count >= 2 {
+                        HeartDayChart(heart: heart).frame(height: 120)
+                    }
                     details
                     if let note = trendNote {
                         Text(note).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -84,7 +87,7 @@ struct HeartCard: View {
             Label("HRV \(Fmt.number(hrv.ms)) ms", systemImage: "waveform.path.ecg")
         }
         if let low = heart.todayMin, let high = heart.todayMax {
-            Label("Heute \(Fmt.number(low))–\(Fmt.number(high))", systemImage: "arrow.up.arrow.down")
+            Label("Heute \(Fmt.number(low))–\(Fmt.number(high)) · Ø \(Fmt.number(heart.todayAverage ?? 0))", systemImage: "arrow.up.arrow.down")
         }
         if let workout = heart.lastWorkoutAverage, heart.latestResting != nil {
             Label("Training Ø \(Fmt.number(workout))", systemImage: "figure.strengthtraining.traditional")
@@ -157,5 +160,64 @@ struct ScaleReminderPopup: View {
         .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
         .padding(.horizontal)
         .accessibilityElement(children: .contain)
+    }
+}
+
+
+/// Puls heute: Stunden-Durchschnitt als Fläche, Tagesschnitt als Linie, Spitzen als Punkte.
+struct HeartDayChart: View {
+    let heart: HeartSummary
+
+    var body: some View {
+        let peaks = heart.peaks()
+        let upper = max((heart.todayHourly.map(\.max).max() ?? 100) + 15, 100)
+        Chart {
+            ForEach(heart.todayHourly, id: \.hour) { point in
+                AreaMark(
+                    x: .value("Uhrzeit", point.hour, unit: .hour),
+                    yStart: .value("Basis", 40),
+                    yEnd: .value("Ø Puls", point.average)
+                )
+                .foregroundStyle(.linearGradient(colors: [.pink.opacity(0.35), .pink.opacity(0.05)], startPoint: .top, endPoint: .bottom))
+                .interpolationMethod(.monotone)
+                LineMark(x: .value("Uhrzeit", point.hour, unit: .hour), y: .value("Ø Puls", point.average))
+                    .foregroundStyle(.pink)
+                    .interpolationMethod(.monotone)
+            }
+            if let average = heart.todayAverage {
+                RuleMark(y: .value("Tagesschnitt", average))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                    .foregroundStyle(.secondary)
+                    .annotation(position: .top, alignment: .leading) {
+                        Text("Ø \(Fmt.number(average))").font(.caption2).foregroundStyle(.secondary)
+                    }
+            }
+            ForEach(peaks, id: \.hour) { peak in
+                PointMark(x: .value("Uhrzeit", peak.hour, unit: .hour), y: .value("Spitze", peak.max))
+                    .foregroundStyle(.pink)
+                    .symbolSize(36)
+                    .annotation(position: .top) {
+                        Text(Fmt.number(peak.max)).font(.caption2.weight(.semibold)).monospacedDigit()
+                    }
+            }
+        }
+        .chartYScale(domain: 40...upper)
+        .chartXAxis {
+            AxisMarks(values: .stride(by: .hour, count: 6)) { _ in
+                AxisValueLabel(format: .dateTime.hour())
+            }
+        }
+        .chartYAxis { AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) }
+        .accessibilityLabel("Puls heute")
+        .accessibilityValue(accessibilityText(peaks))
+    }
+
+    private func accessibilityText(_ peaks: [HourlyHeartRate]) -> String {
+        var parts: [String] = []
+        if let average = heart.todayAverage { parts.append(String(localized: "Durchschnitt \(Fmt.number(average)) Schläge pro Minute")) }
+        if let top = peaks.first {
+            parts.append(String(localized: "Spitze \(Fmt.number(top.max)) um \(Fmt.time(top.hour))"))
+        }
+        return parts.joined(separator: ", ")
     }
 }

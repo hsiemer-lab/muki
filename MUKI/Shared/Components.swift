@@ -95,12 +95,33 @@ struct CalorieRing: View {
     let eaten: Double
     let target: Double
     var lineWidth: CGFloat = 18
+    /// Zweiter, innerer Ring: aktive Kalorien im Verhältnis zum Aktivitätsziel (0…, über 1 = Ziel übertroffen).
+    var activityProgress: Double?
 
     private var progress: Double { target > 0 ? eaten / target : 0 }
     private var remaining: Double { target - eaten }
+    private var innerInset: CGFloat { lineWidth + 6 }
 
     var body: some View {
         ZStack {
+            if let activityProgress {
+                Group {
+                    Circle()
+                        .stroke(Theme.activity.opacity(0.15), lineWidth: lineWidth * 0.75)
+                    Circle()
+                        .trim(from: 0, to: min(activityProgress, 1))
+                        .stroke(Theme.activity, style: StrokeStyle(lineWidth: lineWidth * 0.75, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                    if activityProgress > 1 {
+                        // Zweite Runde etwas kräftiger, wie bei den Aktivitätsringen der Apple Watch.
+                        Circle()
+                            .trim(from: 0, to: min(activityProgress - 1, 1))
+                            .stroke(Theme.activity.opacity(0.7), style: StrokeStyle(lineWidth: lineWidth * 0.75, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                    }
+                }
+                .padding(innerInset)
+            }
             Circle()
                 .stroke(Theme.accent.opacity(0.15), lineWidth: lineWidth)
             Circle()
@@ -126,9 +147,10 @@ struct CalorieRing: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-            .padding(lineWidth * 1.5)
+            .padding(activityProgress == nil ? lineWidth * 1.5 : lineWidth * 1.5 + innerInset)
         }
         .animation(.smooth, value: eaten)
+        .animation(.smooth, value: activityProgress)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Kalorien")
         .accessibilityValue(

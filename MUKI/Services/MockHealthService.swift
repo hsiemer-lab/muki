@@ -75,7 +75,17 @@ struct MockHealthService: HealthService {
             resting[day] = 56 + sin(Double(offset) * 0.9) * 2 + (offset > -3 ? 1 : 0)
             hrv[day] = 52 + cos(Double(offset) * 0.7) * 6
         }
-        return HeartSummary(restingByDay: resting, hrvByDay: hrv, todayMin: 54, todayAverage: 71, todayMax: 128, lastWorkoutAverage: 118)
+        let start = today.startDate(in: calendar)
+        let currentHour = calendar.component(.hour, from: now)
+        let hourly = (0...max(currentHour, 0)).map { hour -> HourlyHeartRate in
+            let workout = hour == 18 || hour == 7
+            let average = (hour < 6 ? 56 : 70) + (workout ? 45 : Double(hour % 4) * 3)
+            return HourlyHeartRate(hour: start.addingTimeInterval(Double(hour) * 3600), average: average, max: average + (workout ? 30 : 12))
+        }
+        return HeartSummary(
+            restingByDay: resting, hrvByDay: hrv, todayMin: 54, todayAverage: 71, todayMax: 128,
+            lastWorkoutAverage: 118, todayHourly: hourly
+        )
     }
 
     /// Schlaf: ca. 23:15–6:50 mit Phasen, am Wochenende später; jede 5. Nacht kürzer.

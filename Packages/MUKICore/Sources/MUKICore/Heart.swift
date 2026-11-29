@@ -13,11 +13,14 @@ public struct HeartSummary: Sendable, Equatable {
     public var todayMax: Double?
     /// Ø-Puls des letzten Trainings mit Pulsdaten.
     public var lastWorkoutAverage: Double?
+    /// Puls heute je Stunde (Durchschnitt und Spitze), älteste zuerst.
+    public var todayHourly: [HourlyHeartRate]
 
     public init(
         restingByDay: [DayKey: Double] = [:], hrvByDay: [DayKey: Double] = [:],
         todayMin: Double? = nil, todayAverage: Double? = nil, todayMax: Double? = nil,
-        lastWorkoutAverage: Double? = nil
+        lastWorkoutAverage: Double? = nil,
+        todayHourly: [HourlyHeartRate] = []
     ) {
         self.restingByDay = restingByDay
         self.hrvByDay = hrvByDay
@@ -25,6 +28,17 @@ public struct HeartSummary: Sendable, Equatable {
         self.todayAverage = todayAverage
         self.todayMax = todayMax
         self.lastWorkoutAverage = lastWorkoutAverage
+        self.todayHourly = todayHourly
+    }
+
+    /// Die höchsten Stundenspitzen (für Markierungen im Diagramm), höchste zuerst.
+    public func peaks(limit: Int = 3, minimumAboveAverage: Double = 15) -> [HourlyHeartRate] {
+        guard let average = todayAverage else { return [] }
+        return todayHourly
+            .filter { $0.max >= average + minimumAboveAverage }
+            .sorted { $0.max > $1.max }
+            .prefix(limit)
+            .map { $0 }
     }
 
     public var isEmpty: Bool {
@@ -37,6 +51,19 @@ public struct HeartSummary: Sendable, Equatable {
 
     public var latestHRV: (day: DayKey, ms: Double)? {
         hrvByDay.max { $0.key < $1.key }.map { ($0.key, $0.value) }
+    }
+}
+
+/// Puls einer Stunde.
+public struct HourlyHeartRate: Sendable, Equatable {
+    public let hour: Date
+    public let average: Double
+    public let max: Double
+
+    public init(hour: Date, average: Double, max: Double) {
+        self.hour = hour
+        self.average = average
+        self.max = max
     }
 }
 
@@ -76,5 +103,28 @@ public enum SleepGoal {
     public static func progress(asleep: TimeInterval, goalHours: Double = defaultHours) -> Double {
         guard goalHours > 0 else { return 0 }
         return max(0, asleep / (goalHours * 3600))
+    }
+}
+
+/// Aktivitätsziel für den zweiten Ring: fest eingestellt oder automatisch dein üblicher Wert.
+public enum ActivityGoal {
+    public static let minimumKcal = 150.0
+    public static let windowDays = 14
+    /// Tage mit weniger aktivem Verbrauch gelten als „Gerät nicht getragen“.
+    public static let wornThresholdKcal = 50.0
+
+    /// Median der aktiven kcal der letzten 14 Tage vor heute, auf 10 kcal gerundet (mindestens 150).
+    public static func automatic(energy: [DailyEnergy], today: DayKey, calendar: Calendar) -> Double? {
+        let start = today.adding(days: -windowDays, calendar: calendar)
+        let values = energy
+            .filter { $0.day >= start && $0.day < today && $0.activeKcal >= wornThresholdKcal }
+            .map(\.activeKcal)
+        guard values.count >= 3, let median = RobustSlope.median(values) else { return nil }
+        return max(minimumKcal, (median / 10).rounded() * 10)
+    }
+
+    public static func goal(manual: Double?, energy: [DailyEnergy], today: DayKey, calendar: Calendar) -> Double? {
+        if let manual, manual > 0 { return manual }
+        return automatic(energy: energy, today: today, calendar: calendar)
     }
 }

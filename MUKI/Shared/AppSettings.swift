@@ -21,6 +21,8 @@ enum AppSettings {
         static let scaleReminder = "reminder.scale"
         /// Trainings-Wochentage für die Trainingstag-Logik (1 = Mo … 7 = So), leer = aus.
         static let trainingWeekdays = "budget.trainingWeekdays"
+        /// Aktivitätsziel in kcal (0 = automatisch aus den letzten 14 Tagen).
+        static let activityGoal = "activity.goal"
     }
 
     static func register(in defaults: UserDefaults = .standard) {
@@ -70,6 +72,12 @@ enum AppSettings {
     static var trainingWeekdays: Set<Int> {
         get { Set((UserDefaults.standard.array(forKey: Key.trainingWeekdays) as? [Int]) ?? []) }
         set { UserDefaults.standard.set(newValue.sorted(), forKey: Key.trainingWeekdays) }
+    }
+
+    /// Fest eingestelltes Aktivitätsziel oder `nil` (automatisch).
+    static var manualActivityGoal: Double? {
+        let value = UserDefaults.standard.double(forKey: Key.activityGoal)
+        return value > 0 ? value : nil
     }
 
     static var defaultRestSeconds: Int { max(15, UserDefaults.standard.integer(forKey: Key.defaultRestSeconds)) }

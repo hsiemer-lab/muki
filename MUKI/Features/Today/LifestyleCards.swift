@@ -236,3 +236,36 @@ private struct TreatPreset: Identifiable {
         TreatPreset(title: String(localized: "Party"), kcal: 1200),
     ]
 }
+
+
+/// Legende unter den Ringen: außen Essen, innen Aktivität.
+struct RingLegend: View {
+    let eaten: Double
+    let target: Double
+    let active: Double?
+    let activityGoal: Double?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            row(color: Theme.accent, title: String(localized: "Gegessen"), value: eaten, goal: target)
+            if let activityGoal {
+                row(color: Theme.activity, title: String(localized: "Aktiv"), value: active ?? 0, goal: activityGoal)
+            }
+        }
+        .font(.footnote)
+        .monospacedDigit()
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Zeigt, wie das Aktivitätsziel bestimmt wird")
+    }
+
+    private func row(color: Color, title: String, value: Double, goal: Double) -> some View {
+        HStack(spacing: 6) {
+            Circle().fill(color).frame(width: 8, height: 8)
+            Text(title).foregroundStyle(.secondary)
+            Spacer(minLength: 8)
+            Text("\(Fmt.number(value)) / \(Fmt.kcal(goal))")
+        }
+        .frame(maxWidth: 240)
+    }
+}

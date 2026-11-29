@@ -37,3 +37,31 @@ struct HeartTests {
         #expect(SleepGoal.progress(asleep: 6 * 3600) == 0.75)
     }
 }
+
+@Suite("Aktivitätsziel & Pulsspitzen")
+struct ActivityGoalTests {
+    let calendar = TestCalendar.utc
+
+    @Test("Automatisch: Median der letzten 14 Tage, nicht getragene Tage zählen nicht")
+    func automaticGoal() {
+        var energy = (1...14).map { DailyEnergy(day: .at(-$0), basalKcal: 1800, activeKcal: 400 + Double($0 % 5) * 20) }
+        energy.append(DailyEnergy(day: .at(-2), basalKcal: 1800, activeKcal: 10))
+        energy.append(DailyEnergy(day: .at(0), basalKcal: 900, activeKcal: 2000)) // heute zählt nicht
+        #expect(ActivityGoal.automatic(energy: energy, today: .at(0), calendar: calendar) == 440)
+        #expect(ActivityGoal.goal(manual: 600, energy: energy, today: .at(0), calendar: calendar) == 600)
+        #expect(ActivityGoal.automatic(energy: Array(energy.prefix(2)), today: .at(0), calendar: calendar) == nil)
+        let low = (1...5).map { DailyEnergy(day: .at(-$0), basalKcal: 1800, activeKcal: 60) }
+        #expect(ActivityGoal.automatic(energy: low, today: .at(0), calendar: calendar) == 150)
+    }
+
+    @Test("Spitzen: deutlich über dem Tagesschnitt, höchste zuerst")
+    func peaks() {
+        let base = DayKey.at(0).startDate(in: calendar)
+        let hourly = [(70.0, 85.0), (75, 140), (68, 80), (90, 160), (72, 95)].enumerated().map {
+            HourlyHeartRate(hour: base.addingTimeInterval(Double($0.offset) * 3600), average: $0.element.0, max: $0.element.1)
+        }
+        let summary = HeartSummary(todayAverage: 75, todayHourly: hourly)
+        #expect(summary.peaks().map(\.max) == [160, 140, 95])
+        #expect(summary.peaks(limit: 1).count == 1)
+    }
+}

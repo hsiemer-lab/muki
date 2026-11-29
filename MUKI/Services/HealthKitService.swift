@@ -94,7 +94,9 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         async let hrv = dailyAverages(.heartRateVariabilitySDNN, unit: .secondUnit(with: .milli), from: start, to: end, calendar: calendar)
         async let todaySamples = quantitySamples(.heartRate, unit: Self.beatsPerMinute, from: today.startDate(in: calendar), to: end)
         async let recentWorkouts = workouts(from: today.adding(days: -14, calendar: calendar).startDate(in: calendar), to: end)
+        async let hourly = hourlyHeartRate(from: today.startDate(in: calendar), to: end)
         let (restingByDay, hrvByDay, pulse) = try await (resting, hrv, todaySamples)
+        let todayHourly = (try? await hourly) ?? []
         let lastWorkout = (try? await recentWorkouts)?.last { $0.averageHeartRate != nil }
         return HeartSummary(
             restingByDay: restingByDay,
@@ -102,8 +104,26 @@ final class HealthKitService: HealthService, @unchecked Sendable {
             todayMin: pulse.min(),
             todayAverage: pulse.isEmpty ? nil : pulse.reduce(0, +) / Double(pulse.count),
             todayMax: pulse.max(),
-            lastWorkoutAverage: lastWorkout?.averageHeartRate
+            lastWorkoutAverage: lastWorkout?.averageHeartRate,
+            todayHourly: todayHourly
         )
+    }
+
+    /// Puls je Stunde: Durchschnitt und Spitze.
+    private func hourlyHeartRate(from start: Date, to end: Date) async throws -> [HourlyHeartRate] {
+        let predicate = HKQuery.predicateForSamples(withStart: start, end: end)
+        let descriptor = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.heartRate), predicate: predicate),
+            options: [.discreteAverage, .discreteMax],
+            anchorDate: start,
+            intervalComponents: DateComponents(hour: 1)
+        )
+        let collection = try await descriptor.result(for: store)
+        return collection.statistics().compactMap { statistics in
+            guard let average = statistics.averageQuantity()?.doubleValue(for: Self.beatsPerMinute),
+                  let maximum = statistics.maximumQuantity()?.doubleValue(for: Self.beatsPerMinute) else { return nil }
+            return HourlyHeartRate(hour: statistics.startDate, average: average, max: maximum)
+        }
     }
 
     private func quantitySamples(_ identifier: HKQuantityTypeIdentifier, unit: HKUnit, from: Date, to: Date) async throws -> [Double] {

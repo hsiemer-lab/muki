@@ -171,7 +171,8 @@ struct TodayView: View {
             intake: IntakeHistory.records(from: start, through: yesterday, context: context, calendar: calendar),
             plannedExtras: IntakeHistory.plannedExtras(from: weekStart, context: context),
             weeklyBudget: weeklyBudget,
-            trainingWeekdays: AppSettings.trainingWeekdays
+            trainingWeekdays: AppSettings.trainingWeekdays,
+            manualActivityGoal: AppSettings.manualActivityGoal
         )
     }
 
@@ -194,7 +195,7 @@ struct TodayView: View {
             if balance.energyToday == nil && snapshot.latestWeight == nil {
                 MissingDataCard()
             }
-            budgetCard(balance)
+            budgetCard(balance, snapshot: snapshot)
             ForEach(Self.cardOrder, id: \.self) { kind in
                 switch kind {
                 case .sleep:
@@ -207,7 +208,7 @@ struct TodayView: View {
                 case .steps: stepsCard(snapshot)
                 case .energy: energyCard(snapshot)
                 case .supplements: if !supplements.isEmpty { supplementsCard }
-                case .smoking: if smokingEnabled && day == DayKey(.now, calendar: .current) { SmokingCard(now: .now) }
+                case .smoking: if smokingEnabled && day == DayKey(.now, calendar: .current) { SmokingCard() }
                 case .insights: InsightsCard(insights: insights(snapshot))
                 case .weight: weightCard(snapshot)
                 }
@@ -217,19 +218,22 @@ struct TodayView: View {
 
     // MARK: - Karten
 
-    private func budgetCard(_ balance: DailyBalance) -> some View {
+    private func budgetCard(_ balance: DailyBalance, snapshot: TodaySnapshot) -> some View {
         Card(action: { explanation = TodayExplanations.calorieTarget(balance) }) {
             VStack(alignment: .leading, spacing: Theme.spacing) {
                 CardHeader(title: String(localized: "Tagesbilanz"), systemImage: "flame", badge: tdeeBadge(balance.tdee))
                 if let todayTarget = balance.todayTargetKcal {
-                    CalorieRing(eaten: balance.eatenKcal, target: todayTarget)
-                        .frame(maxWidth: 230)
-                        .frame(maxWidth: .infinity)
-                    Text("Ziel heute \(Fmt.kcal(todayTarget)) · gegessen \(Fmt.kcal(balance.eatenKcal))")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                        .frame(maxWidth: .infinity)
+                    CalorieRing(
+                        eaten: balance.eatenKcal, target: todayTarget,
+                        activityProgress: activityProgress(snapshot)
+                    )
+                    .frame(maxWidth: 240)
+                    .frame(maxWidth: .infinity)
+                    RingLegend(
+                        eaten: balance.eatenKcal, target: todayTarget,
+                        active: snapshot.activeTodayKcal, activityGoal: snapshot.activityGoalKcal
+                    )
+                    .onTapGesture { explanation = TodayExplanations.activity(snapshot) }
                     if let plan = balance.weekPlan {
                         Button { explanation = TodayExplanations.week(balance) } label: {
                             WeekStrip(plan: plan, eatenToday: balance.eatenKcal)
@@ -379,6 +383,11 @@ struct TodayView: View {
         case .wearable, .formula:
             return StatusBadge(text: String(localized: "Schätzung"), kind: .estimate)
         }
+    }
+
+    private func activityProgress(_ snapshot: TodaySnapshot) -> Double? {
+        guard let goal = snapshot.activityGoalKcal, goal > 0 else { return nil }
+        return (snapshot.activeTodayKcal ?? 0) / goal
     }
 
     private var supplementsCard: some View {

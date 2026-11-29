@@ -25,6 +25,15 @@ struct TodaySnapshot: Sendable {
     let sleepEvaluation: SleepAnalysis.Evaluation?
     /// Herz-Werte (Ruhepuls, HRV, Puls heute) – leer, wenn der Tracker nichts liefert.
     let heart: HeartSummary
+    /// Aktivitätsziel (kcal aktiv) für den zweiten Ring; `nil`, solange es keinen Vergleichswert gibt.
+    let activityGoalKcal: Double?
+    /// Ob das Ziel automatisch bestimmt wurde.
+    let activityGoalIsAutomatic: Bool
+
+    /// Aktive kcal heute, mit dem Korrekturfaktor der Kalibrierung.
+    var activeTodayKcal: Double? {
+        balance.energyToday.map { $0.activeKcal * balance.wearableCorrectionFactor }
+    }
     let loadedAt: Date
 
     /// Bilanz mit dem erfassten Essen von heute (lokal, ohne neue Health-Abfrage).
@@ -44,6 +53,8 @@ struct LocalHistory: Sendable {
     var plannedExtras: [DayKey: Double]
     var weeklyBudget: Bool
     var trainingWeekdays: Set<Int> = []
+    /// Fest eingestelltes Aktivitätsziel (kcal), `nil` = automatisch.
+    var manualActivityGoal: Double?
 
     static let empty = LocalHistory(intake: [], plannedExtras: [:], weeklyBudget: false)
 }
@@ -203,6 +214,9 @@ final class TodayViewModel {
             sleepNights: sleepNights,
             sleepEvaluation: sleepEvaluation,
             heart: heart,
+            activityGoalKcal: ActivityGoal.goal(manual: local.manualActivityGoal, energy: energyDays, today: today, calendar: calendar)
+                .map { local.manualActivityGoal == nil ? $0 * balance.wearableCorrectionFactor : $0 },
+            activityGoalIsAutomatic: local.manualActivityGoal == nil,
             loadedAt: now
         )
     }

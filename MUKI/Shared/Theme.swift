@@ -11,6 +11,8 @@ enum Theme {
     /// Über dem Ziel: Orange statt Rot (weniger wertend, unterscheidbar von Grün bei Deuteranopie).
     static let over = Color.orange
     static let protein = Color.accentColor
+    /// Aktivitätsring (aktive Kalorien) – bewusst nicht Rot/Orange, um nicht wertend zu wirken.
+    static let activity = Color.cyan
     static let carbs = Color.blue
     static let fat = Color.yellow
     static let secondaryText = Color.secondary

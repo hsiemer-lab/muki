@@ -100,18 +100,19 @@ enum SmokingTexts {
 
 /// Karte auf „Heute“: je Art ein Zähler mit +1.
 struct SmokingCard: View {
-    let now: Date
     @Environment(\.modelContext) private var context
     @Query(sort: \SmokingEntry.date) private var entries: [SmokingEntry]
     @State private var showsDetail = false
     @State private var added = 0
 
-    private var summary: SmokingStats.Summary {
+    /// Immer mit der aktuellen Uhrzeit rechnen – sonst fallen gerade hinzugefügte Einträge
+    /// (Zeitpunkt nach dem letzten Aufbau der Ansicht) aus der Zählung.
+    private func summary(now: Date) -> SmokingStats.Summary {
         SmokingStats.summary(events: entries.map(\.event), trackingSince: SmokingSettings.trackingSince, now: now, calendar: .current)
     }
 
     var body: some View {
-        let summary = summary
+        let summary = summary(now: .now)
         Card {
             VStack(alignment: .leading, spacing: 12) {
                 Button { showsDetail = true } label: {
@@ -165,7 +166,7 @@ struct SmokingCard: View {
     }
 
     private func undoLast(_ kind: SmokingKind) {
-        let start = Calendar.current.startOfDay(for: now)
+        let start = Calendar.current.startOfDay(for: .now)
         guard let last = entries.last(where: { $0.kind == kind && $0.date >= start }) else { return }
         context.delete(last)
         try? context.save()

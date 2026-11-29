@@ -61,6 +61,7 @@ struct SettingsView: View {
                     Text("Jeder Tracker funktioniert, der Verbrauch und Trainings nach Apple Health schreibt (z. B. Polar, WHOOP, Apple Watch, Garmin). Die Auswahl ändert nur Texte und welches Gerät bevorzugt wird, wenn zwei dasselbe Training aufzeichnen.")
                 }
                 TrainingDaySettingsSection()
+                ActivityGoalSettingsSection()
                 Section {
                     Toggle("Wochenbudget", isOn: $weeklyBudget)
                     NavigationLink("Mahlzeiten-Zeiten") { MealWindowSettings() }
@@ -253,5 +254,25 @@ struct TrainingDaySettingsSection: View {
     private func symbol(_ day: Int) -> String {
         let index = day % 7
         return symbols.indices.contains(index) ? String(symbols[index].prefix(2)) : "\(day)"
+    }
+}
+
+
+/// Aktivitätsziel: automatisch oder fest.
+struct ActivityGoalSettingsSection: View {
+    @AppStorage(AppSettings.Key.activityGoal) private var goal: Double = 0
+
+    var body: some View {
+        Section {
+            Toggle("Automatisch", isOn: Binding(get: { goal <= 0 }, set: { goal = $0 ? 0 : 500 }))
+            if goal > 0 {
+                Stepper("Ziel: \(Fmt.kcal(goal))", value: $goal, in: 100...2000, step: 50)
+                    .monospacedDigit()
+            }
+        } header: {
+            Text("Aktivitätsziel")
+        } footer: {
+            Text("Innerer Ring in der Tagesbilanz: aktive Kalorien heute. Automatisch = dein üblicher Wert der letzten 14 Tage.")
+        }
     }
 }

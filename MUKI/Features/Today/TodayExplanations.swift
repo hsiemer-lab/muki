@@ -163,6 +163,32 @@ enum TodayExplanations {
         String(localized: "Der Faktor ändert sich höchstens um 0,02 pro Tag – dein Ziel bleibt dadurch ruhig."),
     ]
 
+    static func activity(_ snapshot: TodaySnapshot) -> Explanation {
+        guard let goal = snapshot.activityGoalKcal else {
+            return Explanation(
+                title: String(localized: "Aktivität"),
+                summary: String(localized: "Für den Aktivitätsring braucht MUKI mindestens 3 Tage mit aktivem Verbrauch von \(AppSettings.tracker.displayName) – oder ein festes Ziel in den Einstellungen.")
+            )
+        }
+        let active = snapshot.activeTodayKcal ?? 0
+        return Explanation(
+            title: String(localized: "Aktivität"),
+            summary: String(localized: "Der innere Ring zeigt deine aktiven Kalorien heute (Bewegung und Training, ohne Grundumsatz) im Verhältnis zu deinem Aktivitätsziel."),
+            rows: [
+                .init(label: String(localized: "Aktiv bisher"), value: Fmt.kcal(active), emphasized: true),
+                .init(label: snapshot.activityGoalIsAutomatic ? String(localized: "Ziel (automatisch)") : String(localized: "Ziel (fest)"), value: Fmt.kcal(goal)),
+                .init(label: String(localized: "Erreicht"), value: Fmt.percent(fraction: goal > 0 ? active / goal : 0, decimals: 0)),
+            ],
+            notes: [
+                snapshot.activityGoalIsAutomatic
+                    ? String(localized: "Automatisch: dein üblicher aktiver Verbrauch (Median der letzten 14 Tage), mit dem Korrekturfaktor der Kalibrierung. So ist das Ziel ein normaler Tag für dich – nicht mehr und nicht weniger.")
+                    : String(localized: "Fest eingestellt in den Einstellungen."),
+                String(localized: "Der Aktivitätsring ändert dein Kalorienziel nicht: Das basiert auf deinem geglätteten Tagesbedarf, damit es tagsüber nicht springt."),
+            ],
+            source: String(localized: "\(AppSettings.tracker.displayName) → Apple Health (aktive Energie)")
+        )
+    }
+
     static func protein(_ balance: DailyBalance) -> Explanation {
         guard let protein = balance.protein else {
             return Explanation(title: String(localized: "Eiweißziel"), summary: String(localized: "Für das Eiweißziel wird ein Gewicht aus Apple Health benötigt."))

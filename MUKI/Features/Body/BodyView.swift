@@ -116,7 +116,8 @@ struct BodyView: View {
             ),
             plannedExtras: IntakeHistory.plannedExtras(from: WeeklyBudget.weekStart(of: today, calendar: calendar), context: context),
             weeklyBudget: weeklyBudget,
-            trainingWeekdays: AppSettings.trainingWeekdays
+            trainingWeekdays: AppSettings.trainingWeekdays,
+            manualActivityGoal: AppSettings.manualActivityGoal
         )
         await model.load(profile: profile, local: local)
     }

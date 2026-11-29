@@ -23,6 +23,9 @@
         }
       }
     },
+    "%@ / %@": {
+      "shouldTranslate": false
+    },
     "%@ / %@ %@": {
       "shouldTranslate": false
     },
@@ -180,6 +183,16 @@
       }
     },
     "%@ → %@ → Apple Health": {},
+    "%@ → Apple Health (aktive Energie)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ → Apple Health (active energy)"
+          }
+        }
+      }
+    },
     "%@, %@": {
       "shouldTranslate": false
     },
@@ -518,6 +531,16 @@
         }
       }
     },
+    "Aktiv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
     "Aktiv bisher": {
       "localizations": {
         "en": {
@@ -528,12 +551,32 @@
         }
       }
     },
+    "Aktivität": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity"
+          }
+        }
+      }
+    },
     "Aktivitätsfaktor": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Activity factor"
+          }
+        }
+      }
+    },
+    "Aktivitätsziel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity goal"
           }
         }
       }
@@ -896,6 +939,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analyze"
+          }
+        }
+      }
+    },
+    "Automatisch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
+    "Automatisch: dein üblicher aktiver Verbrauch (Median der letzten 14 Tage), mit dem Korrekturfaktor der Kalibrierung. So ist das Ziel ein normaler Tag für dich – nicht mehr und nicht weniger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic: your usual active energy (median of the last 14 days), with the calibration's correction factor. So the goal is a normal day for you – no more, no less."
           }
         }
       }
@@ -1411,6 +1474,16 @@
         }
       }
     },
+    "Der Aktivitätsring ändert dein Kalorienziel nicht: Das basiert auf deinem geglätteten Tagesbedarf, damit es tagsüber nicht springt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The activity ring doesn't change your calorie target: that's based on your smoothed daily needs so it doesn't jump during the day."
+          }
+        }
+      }
+    },
     "Der Barcode ist ungültig.": {
       "localizations": {
         "en": {
@@ -1447,6 +1520,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The trend isn't heading toward your goal at the moment (%@ %@/week). That's normal, e.g. after holidays – the forecast returns once things get going again."
+          }
+        }
+      }
+    },
+    "Der innere Ring zeigt deine aktiven Kalorien heute (Bewegung und Training, ohne Grundumsatz) im Verhältnis zu deinem Aktivitätsziel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The inner ring shows your active calories today (movement and training, excluding BMR) relative to your activity goal."
           }
         }
       }
@@ -1557,6 +1640,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You're losing weight faster than necessary (%@ per week, recommended up to %@). Eating a bit more protects your muscles – and makes it more relaxed."
+          }
+        }
+      }
+    },
+    "Durchschnitt %@ Schläge pro Minute": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average %@ beats per minute"
           }
         }
       }
@@ -1941,6 +2034,16 @@
         }
       }
     },
+    "Erreicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached"
+          }
+        }
+      }
+    },
     "Erstes Mal: Wähle ein Gewicht, mit dem du %lld saubere Wiederholungen schaffst.": {
       "localizations": {
         "en": {
@@ -2078,6 +2181,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Fest eingestellt in den Einstellungen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set manually in Settings."
           }
         }
       }
@@ -2250,6 +2363,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The protein target needs a weight from Apple Health."
+          }
+        }
+      }
+    },
+    "Für den Aktivitätsring braucht MUKI mindestens 3 Tage mit aktivem Verbrauch von %@ – oder ein festes Ziel in den Einstellungen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For the activity ring, MUKI needs at least 3 days of active energy from %@ – or a fixed goal in Settings."
           }
         }
       }
@@ -2826,12 +2949,12 @@
         }
       }
     },
-    "Heute %@–%@": {
+    "Heute %@–%@ · Ø %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today %@–%@"
+            "value": "Today %@–%@ · avg. %@"
           }
         }
       }
@@ -3052,6 +3175,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ingredients, e.g. vitamin D3 2000 IU, K2 100 µg"
+          }
+        }
+      }
+    },
+    "Innerer Ring in der Tagesbilanz: aktive Kalorien heute. Automatisch = dein üblicher Wert der letzten 14 Tage.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inner ring in the daily balance: active calories today. Automatic = your usual value of the last 14 days."
           }
         }
       }
@@ -4715,6 +4848,16 @@
         }
       }
     },
+    "Puls heute": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate today"
+          }
+        }
+      }
+    },
     "Puls heute (min/Ø/max)": {
       "localizations": {
         "en": {
@@ -5217,6 +5360,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "Spitze %@ um %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peak %@ at %@"
           }
         }
       }
@@ -6568,6 +6721,16 @@
         }
       }
     },
+    "Zeigt, wie das Aktivitätsziel bestimmt wird": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows how the activity goal is determined"
+          }
+        }
+      }
+    },
     "Zeigt, wie das Eiweißziel berechnet wird": {
       "localizations": {
         "en": {
@@ -6658,6 +6821,26 @@
         }
       }
     },
+    "Ziel (automatisch)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal (automatic)"
+          }
+        }
+      }
+    },
+    "Ziel (fest)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal (fixed)"
+          }
+        }
+      }
+    },
     "Ziel heute": {
       "localizations": {
         "en": {
@@ -6668,22 +6851,22 @@
         }
       }
     },
-    "Ziel heute %@ · gegessen %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Target today %@ · eaten %@"
-          }
-        }
-      }
-    },
     "Ziel-Körperfett": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Target body fat"
+          }
+        }
+      }
+    },
+    "Ziel: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goal: %@"
           }
         }
       }
@@ -7078,6 +7261,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opens the supplement list"
+          }
+        }
+      }
+    },
+    "Ø %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. %@"
           }
         }
       }
