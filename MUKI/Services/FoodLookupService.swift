@@ -19,6 +19,8 @@ enum FoodLookupError: LocalizedError {
 protocol FoodLookupService: Sendable {
     /// `nil`, wenn das Produkt nicht in der Datenbank ist.
     func product(barcode: String) async throws -> FoodProductData?
+    /// Volltextsuche nach Produkten (z. B. „Skyr“, „Fromed Whey“).
+    func search(query: String) async throws -> [FoodProductData]
 }
 
 /// Open Food Facts (freie Datenbank, kein API-Key nötig).
@@ -28,9 +30,24 @@ struct OpenFoodFactsService: FoodLookupService {
 
     var session: URLSession = .shared
 
+    func search(query: String) async throws -> [FoodProductData] {
+        guard let url = OpenFoodFactsParser.searchURL(query: query) else { return [] }
+        let (data, status) = try await fetch(url, timeout: 15)
+        guard (200..<300).contains(status) else { throw FoodLookupError.server(status: status) }
+        return try OpenFoodFactsParser.parseSearch(data)
+    }
+
     func product(barcode: String) async throws -> FoodProductData? {
         guard let url = OpenFoodFactsParser.url(barcode: barcode) else { throw FoodLookupError.invalidBarcode }
-        var request = URLRequest(url: url, timeoutInterval: 10)
+        let (data, status) = try await fetch(url, timeout: 10)
+        // Bei unbekannten Produkten antwortet die API mit 404 und `status: 0`.
+        if status == 404 { return nil }
+        guard (200..<300).contains(status) else { throw FoodLookupError.server(status: status) }
+        return try OpenFoodFactsParser.parse(data, barcode: barcode)
+    }
+
+    private func fetch(_ url: URL, timeout: TimeInterval) async throws -> (Data, Int) {
+        var request = URLRequest(url: url, timeoutInterval: timeout)
         request.setValue(Self.userAgent, forHTTPHeaderField: "User-Agent")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
 
@@ -41,16 +58,23 @@ struct OpenFoodFactsService: FoodLookupService {
         } catch let error as URLError where [.notConnectedToInternet, .networkConnectionLost, .timedOut].contains(error.code) {
             throw FoodLookupError.offline
         }
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 200
-        // Bei unbekannten Produkten antwortet die API mit 404 und `status: 0`.
-        if status == 404 { return nil }
-        guard (200..<300).contains(status) else { throw FoodLookupError.server(status: status) }
-        return try OpenFoodFactsParser.parse(data, barcode: barcode)
+        return (data, (response as? HTTPURLResponse)?.statusCode ?? 200)
     }
 }
 
 /// Für Previews und Simulator.
 struct MockFoodLookupService: FoodLookupService {
+    func search(query: String) async throws -> [FoodProductData] {
+        try await Task.sleep(for: .milliseconds(400))
+        return [
+            FoodProductData(
+                barcode: "4000000000017", name: "\(query) (Beispielprodukt)", brand: "Beispielmarke",
+                per100g: Nutrients(kcal: 60, proteinGrams: 0.8, carbsGrams: 13, fatGrams: 0.3),
+                servingGrams: nil, servingLabel: nil
+            ),
+        ]
+    }
+
     func product(barcode: String) async throws -> FoodProductData? {
         try await Task.sleep(for: .milliseconds(400))
         if barcode.hasSuffix("0000") { return nil }

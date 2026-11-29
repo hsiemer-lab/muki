@@ -56,7 +56,12 @@ struct PortionView: View {
                 }
                 Button("Nährwerte bearbeiten") { editingItem = true }
             } footer: {
-                Text("Pro 100 g: \(Fmt.kcal(item.kcalPer100g)) · Quelle: \(item.source == .openFoodFacts ? "Open Food Facts" : "selbst eingegeben")")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Pro 100 g: \(Fmt.kcal(item.kcalPer100g)) · Quelle: \(item.sourceDescription)")
+                    if item.isAlcoholic, let alcohol = item.alcoholPer100g {
+                        Text("Enthält etwa \(Fmt.grams(alcohol * grams / 100)) Alkohol – die Kalorien daraus sind schon eingerechnet.")
+                    }
+                }
             }
         }
         .navigationTitle("Menge")

@@ -275,3 +275,13 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 - **Verknüpfung mit Tracker-Workout:** Überlappung ≥ 50 % der kürzeren Dauer, Workouts < 5 Min. ignoriert.
 - **Supersätze:** zwei (oder mehr) aufeinanderfolgende Übungen gruppiert, abwechselnd, Pause nach der Runde.
 - **Barcode nicht gefunden:** manuell anlegen, mit Barcode lokal gespeichert.
+
+## 13. Entscheidungen (Stand Phase 3)
+
+- **Haltung „Genuss ohne Zeigefinger“:** Die App feiert, was gut läuft, und zeigt Trends statt Tagesurteilen. Es gibt kein Rot und keine Wörter wie „Fehltag“, „Sünde“ oder „überschritten“. Alkohol wird neutral erfasst, ohne Kommentar und ohne Ermunterung. Die Zahlen bleiben ehrlich. Sicherheitsgrenzen bleiben bestehen, werden aber als freundliche Tipps formuliert.
+- **Wochenbudget** (Standard an, abschaltbar): Die Woche läuft Mo–So, das Budget ist 7 × Grund-Tagesziel. Abweichungen und geplante Genuss-Tage verteilen sich auf die restlichen Tage, höchstens ± 200 kcal pro Tag und nie unter die Mindestzufuhr. Heute zählt erst ab morgen mit. Was sich nicht ausgleichen lässt, fließt in den Trend.
+- **KI = Apple Foundation Models auf dem Gerät** (kein API-Key, keine Kosten, keine Cloud). Text funktioniert ab iOS 26, Fotos direkt ab iOS 27 (Xcode 27 nötig). Ohne Apple Intelligence gibt es Fallbacks: Vision-Bilderkennung mit Basisliste und Etikett-Texterkennung. Fotos werden nicht gespeichert.
+- **Lebensmittelsuche:** Reihenfolge eigene Lebensmittel → Basisliste (Richtwerte, offline) → Open Food Facts (Volltext, beim Abschicken) → KI-Schätzung (gekennzeichnet).
+- **Energiedichte:** Forbes/Hall aus der Fettmasse (Waage, sonst BMI-Schätzung). Steigung per wiederholtem Median über die Wiegungen, siehe RESEARCH.md §3.
+- **Supplements:** selbst pflegbar (Name, Marke/Shop z. B. Fromed, Form, Menge, Inhaltsstoffe als Text, Plan, Tageszeit, Vorrat). Auf Wunsch zählt ein Supplement zum Essen, z. B. Proteinpulver. Es gibt keine fest hinterlegten Shop-Daten.
+- **Mehrsprachig:** Entwicklungssprache bleibt Deutsch. Texte werden lokalisierbar geschrieben und Zahlen/Datumsformate folgen der iPhone-Region. Der String-Katalog und die Übersetzungen folgen nach dem ersten Xcode-Build (Xcode extrahiert die Texte).

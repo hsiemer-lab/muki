@@ -6,6 +6,12 @@ import SwiftData
 enum FoodItemSource: String, Codable, CaseIterable {
     case openFoodFacts
     case manual
+    /// Aus der eingebauten Basisliste (Richtwerte).
+    case catalog
+    /// Von der On-Device-KI geschätzt.
+    case aiEstimate
+    /// Supplement mit Nährwerten (z. B. Proteinpulver).
+    case supplement
 }
 
 /// Wie ein Eintrag erfasst wurde.
@@ -20,6 +26,8 @@ enum FoodEntrySource: String, Codable, CaseIterable {
     case repeated
     /// Eigene Mahlzeit.
     case template
+    /// Abgehaktes Supplement mit Nährwerten.
+    case supplement
 }
 
 /// Ein Lebensmittel mit Nährwerten pro 100 g (lokaler Katalog und Cache für Open Food Facts).
@@ -34,6 +42,10 @@ final class FoodItem {
     var carbsPer100g: Double = 0
     var fatPer100g: Double = 0
     var fiberPer100g: Double?
+    /// Alkohol in g pro 100 g (bei Getränken pro 100 ml) – in den kcal enthalten.
+    var alcoholPer100g: Double?
+    /// ID in der eingebauten Basisliste (`CatalogFood.id`), damit sie nicht doppelt angelegt wird.
+    var catalogID: String?
     var servingGrams: Double?
     var servingLabel: String?
     var sourceRaw: String = FoodItemSource.manual.rawValue
@@ -68,7 +80,10 @@ final class FoodItem {
 
     var per100g: Nutrients {
         get {
-            Nutrients(kcal: kcalPer100g, proteinGrams: proteinPer100g, carbsGrams: carbsPer100g, fatGrams: fatPer100g, fiberGrams: fiberPer100g)
+            Nutrients(
+                kcal: kcalPer100g, proteinGrams: proteinPer100g, carbsGrams: carbsPer100g, fatGrams: fatPer100g,
+                fiberGrams: fiberPer100g, alcoholGrams: alcoholPer100g
+            )
         }
         set {
             kcalPer100g = newValue.kcal
@@ -76,10 +91,24 @@ final class FoodItem {
             carbsPer100g = newValue.carbsGrams
             fatPer100g = newValue.fatGrams
             fiberPer100g = newValue.fiberGrams
+            alcoholPer100g = newValue.alcoholGrams
         }
     }
 
     var plausibility: NutritionPlausibility.Result { NutritionPlausibility.check(per100g: per100g) }
+
+    var isAlcoholic: Bool { (alcoholPer100g ?? 0) >= 0.5 }
+
+    /// Lesbare Herkunft der Nährwerte.
+    var sourceDescription: String {
+        switch source {
+        case .openFoodFacts: String(localized: "Open Food Facts")
+        case .manual: String(localized: "selbst eingegeben")
+        case .catalog: String(localized: "MUKI-Basisliste (Richtwerte)")
+        case .aiEstimate: String(localized: "KI-Schätzung auf dem iPhone – bitte prüfen")
+        case .supplement: String(localized: "Supplement")
+        }
+    }
 
     /// Anzeigename inkl. Marke.
     var displayName: String {
@@ -102,6 +131,7 @@ final class FoodEntry {
     var carbsPer100g: Double = 0
     var fatPer100g: Double = 0
     var fiberPer100g: Double?
+    var alcoholPer100g: Double?
     var mealRaw: String = MealType.snack.rawValue
     var date: Date = Date.now
     var sourceRaw: String = FoodEntrySource.manual.rawValue
@@ -143,7 +173,10 @@ final class FoodEntry {
 
     var per100g: Nutrients {
         get {
-            Nutrients(kcal: kcalPer100g, proteinGrams: proteinPer100g, carbsGrams: carbsPer100g, fatGrams: fatPer100g, fiberGrams: fiberPer100g)
+            Nutrients(
+                kcal: kcalPer100g, proteinGrams: proteinPer100g, carbsGrams: carbsPer100g, fatGrams: fatPer100g,
+                fiberGrams: fiberPer100g, alcoholGrams: alcoholPer100g
+            )
         }
         set {
             kcalPer100g = newValue.kcal
@@ -151,12 +184,15 @@ final class FoodEntry {
             carbsPer100g = newValue.carbsGrams
             fatPer100g = newValue.fatGrams
             fiberPer100g = newValue.fiberGrams
+            alcoholPer100g = newValue.alcoholGrams
         }
     }
 
     var nutrients: Nutrients { PortionCalculator.nutrients(per100g: per100g, grams: grams) }
 
     var intakeItem: IntakeItem { IntakeItem(date: date, meal: meal, grams: grams, per100g: per100g) }
+
+    var isAlcoholic: Bool { (alcoholPer100g ?? 0) >= 0.5 }
 }
 
 /// Eigene Mahlzeit: Kombination mehrerer Lebensmittel mit festen Mengen.

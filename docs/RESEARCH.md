@@ -24,11 +24,28 @@ Die Evidenz ist an mehreren Stellen dünn oder widersprüchlich. Das steht dann 
 - **Folge:** Der Korrekturfaktor k (0,75–1,25) aus der Spezifikation ist gut begründet (Phase 3). Bis dahin zeigt MUKI den Polar-Wert als „Schätzung“ an und weist in der Erklärung auf eine typische Abweichung von 10–25 % hin.
 - **Phase 1:** Unvollständige Tage (Uhr nicht getragen) verfälschen das Mittel. Deshalb zählt ein Tag nur bei Gesamtverbrauch ≥ 80 % des Formel-Grundumsatzes. Heute wird nie mitgerechnet.
 
-## 3. Energiedichte des Gewichtsverlusts – Hinweis für Phase 3
+## 3. Energiedichte des Gewichtsverlusts (umgesetzt in Phase 3)
 
 - Die starre 7700-kcal/kg-Regel überschätzt den Gewichtsverlust. In CALERIE lag die Energiedichte der Gewichtsänderung bei ca. 4858 kcal/kg nach 4 Wochen und bei ca. 6569 kcal/kg nach 24 Wochen. Sie hängt vom Körperfett und vom Anteil der Magermasse am Verlust ab ([Hall 2008](https://pubmed.ncbi.nlm.nih.gov/17848938/), [PMC4035446](https://pmc.ncbi.nlm.nih.gov/articles/PMC4035446), [Hall & Chow 2013](https://www.nature.com/articles/ijo2013112.pdf)).
-- Fett hat ca. 9400 kcal/kg (39,5 MJ), Magermasse ca. 1800 kcal/kg (7,6 MJ).
-- **Vorschlag für Phase 3 (noch nicht umgesetzt, braucht dein OK):** Wenn Körperfett-Trends vorhanden sind, berechnet MUKI die Energiedichte aus ΔFettmasse und ΔMagermasse, sonst nimmt es 7700 kcal/kg. Bei Rekomposition (Fett runter, Muskeln rauf) ist das deutlich genauer.
+- Fett hat ca. 9440 kcal/kg (39,5 MJ), Magermasse ca. 1816 kcal/kg (7,6 MJ) ([Hall 2008, PMC2376744](https://pmc.ncbi.nlm.nih.gov/articles/PMC2376744)).
+- Welcher Anteil einer Gewichtsänderung Magermasse ist, hängt von der vorhandenen Fettmasse ab. Das beschreibt die Forbes-Beziehung mit der Konstante 10,4 kg ([Hall 2007, „Forbes's theory revisited“](https://pubmed.ncbi.nlm.nih.gov/17367567/)). Laut Hall 2008 passt die Faustregel ungefähr bei mehr als 30 kg Fettmasse und überschätzt das nötige Defizit darunter.
+
+**Entscheidung (Phase 3):**
+
+- Anteil Magermasse `p = 10,4 / (10,4 + Fettmasse_kg)`.
+- Energiedichte `ρ = p · 1816 + (1 − p) · 9440` kcal/kg. Beispiel: 20 kg Fett → ≈ 6830 kcal/kg, 30 kg → ≈ 7480, 40 kg → ≈ 7870.
+- Die Fettmasse stammt aus dem **Körperfett-Trend** der Waage, also aus dem Niveau und nicht aus der Änderung (siehe §7). Ohne Waagen-Körperfett schätzt MUKI sie aus dem BMI nach Deurenberg et al. 1991: `KF % = 1,2 · BMI + 0,23 · Alter − 10,8 · (♂ = 1) − 5,4`.
+- Die frühere Idee, ρ aus ΔFettmasse und ΔMagermasse zu berechnen, ist **verworfen**. BIA-Änderungen über 3 Wochen sind kleiner als das Messrauschen.
+- Grenzen: Forbes beschreibt Menschen ohne gezieltes Krafttraining. Mit Krafttraining und viel Eiweiß verliert man wahrscheinlich weniger Magermasse, die echte Dichte liegt dann etwas höher. Die Kalibrierung gleicht das zum Teil aus, weil sie mit dem tatsächlichen Gewichtsverlauf arbeitet. In den ersten 1–2 Wochen einer Diät fallen zusätzlich Glykogen und Wasser weg. Deshalb rechnet MUKI erst ab 14 Tagen.
+
+### 3a. Adaptiver TDEE – Umsetzung
+
+- Fenster: die 21 Tage vor heute, mindestens 14 Tage Vorlauf, ≥ 10 vollständig erfasste Tage, ≥ 8 Wiegungen.
+- **Gewichtssteigung:** wiederholter Median nach Siegel über die Tagesmessungen statt der Differenz zweier EMA-Werte. Der EMA (α = 0,1) läuft rund 10 Tage hinterher und unterschätzt deshalb am Anfang den Verlust. Der wiederholte Median hat keine Verzögerung und hält bis zu 50 % Ausreißer aus.
+- **Zufuhr-Ausreißer:** Tage über 3 × Median gelten als Eingabefehler (z. B. 1000 g statt 100 g). Echte Genuss-Tage zählen ehrlich mit.
+- **Korrekturfaktor k** wie in der Spezifikation: 0,75–1,25, höchstens ± 0,02 pro Tag. MUKI rechnet ihn Tag für Tag aus der Historie nach, deshalb braucht es keinen gespeicherten Zustand.
+- Ohne Wearable folgt der TDEE dem beobachteten Wert mit höchstens ± 40 kcal pro Tag.
+- **Synthetische Tests:** Bei konstantem Defizit liegt ein einzelnes Fenster innerhalb ± 3 %. Mit zwei Waagen-Ausreißern bleibt ein einzelnes Fenster innerhalb ± 5 %, die laufende Kalibrierung über Wochen innerhalb ± 3 %. Ehrlich gesagt: Ein einzelnes 21-Tage-Fenster mit realistischem Rauschen (± 0,4 kg) erreicht ± 3 % nicht immer. Erst die langsame Anpassung von k glättet das.
 
 ## 4. Grundumsatz-Formel
 
@@ -55,14 +72,15 @@ Die Evidenz ist an mehreren Stellen dünn oder widersprüchlich. Das steht dann 
 - Die Werte schwanken stark mit dem Wasserhaushalt, und die Algorithmen der Hersteller sind nicht offengelegt. Einzelwerte können gegenüber DXA um mehrere Prozentpunkte abweichen ([PMC8122302](https://pmc.ncbi.nlm.nih.gov/articles/PMC8122302/), [Eur J Clin Nutr 2025](https://link.springer.com/10.1038/s41430-025-01664-4)).
 - **Folge:** MUKI zeigt beim Körperfett nur den Trend (EMA) als Hauptwert. Pro Tag zählt die früheste Messung, also die standardisierte Morgenmessung. Die Erklärung weist ausdrücklich auf die Schwankungen hin.
 
-## 8. KI-Fotoerkennung – Hinweis für Phase 3
+## 8. KI-Fotoerkennung
 
 - GPT-4o, Claude 3.5 Sonnet und Gemini 1.5 Pro unterschätzen systematisch, und zwar umso stärker, je größer die Portion ist ([Curr Dev Nutr 2025, PMC12513282](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12513282/)). Mit Kontextangaben zu Zutaten und Zubereitung wird es deutlich genauer ([Nutrients 2025, PMC12655113](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12655113/)). Kommerzielle Apps lagen bei Kalorien und Fett um rund ein Drittel zu niedrig ([ScienceDaily 07/2026](https://sciencedaily.com/releases/2026/07/260726015237.htm)).
-- **Vorschlag für Phase 3:**
-  1. Optional ein Feld für Kontext wie „mit Öl gebraten“ oder „Soße dabei“.
-  2. Eine Referenz im Bild (Teller, Hand) nutzen.
-  3. Bei großen Portionen deutlich auf die Unsicherheit hinweisen.
-  4. Wenn die Mahlzeit nachgewogen wird, daraus lernen.
+- **Umgesetzt (Phase 3):**
+  1. Optionales Feld für Kontext wie „mit Öl gebraten“ oder „Soße dabei“.
+  2. Ab 400 g Hinweis, dass große Portionen oft unterschätzt werden. Unter 60 % Konfidenz wird der Eintrag gelb markiert.
+  3. Die Nährwerte kommen bevorzugt aus deinen eigenen Lebensmitteln, dann aus der Basisliste. Die KI-Schätzung ist der letzte Ausweg. Die KI schätzt also vor allem die Mengen.
+  4. Passt die Energie grob nicht zu den Makros (Atwater, > 25 %), rechnet MUKI sie aus den Makros neu.
+- Offen: aus nachgewogenen Mahlzeiten lernen, eine Referenz im Bild nutzen.
 
 ## 9. Was Nutzer an anderen Apps bemängeln
 
@@ -78,3 +96,41 @@ Die Quellen sind überwiegend Vergleichsseiten von Konkurrenten und Bewertungspo
 | Allgemein | Kalorienziel springt mit dem Live-Verbrauch; Zahlen nicht nachvollziehbar | Ziel basiert auf dem geglätteten TDEE. Jede Zahl ist antippbar und zeigt „So berechnet“ (umgesetzt ab Phase 1). |
 
 **Empfehlung für spätere Phasen:** Eine Reddit-Recherche (r/MacroFactor, r/loseit, r/Fitness) wäre die beste unabhängige Quelle. In dieser Sitzung habe ich dort nichts direkt gefunden.
+
+## 10. KI auf dem iPhone (Phase 3)
+
+- **Apple Foundation Models** (Apple Intelligence, auf dem Gerät): kostenlos, kein API-Key, kein Internet, nichts verlässt das iPhone. Voraussetzung ist ein iPhone mit Apple Intelligence (ab iPhone 15 Pro), bei dem Apple Intelligence eingeschaltet ist.
+- **Text:** ab iOS 26 mit strukturierter Ausgabe (`@Generable`). **Fotos direkt:** erst ab iOS 27, über `Attachment` im Prompt ([Apple-Doku](https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting)).
+- **Fallback:**
+  - iOS 26: Die Bilderkennung (Vision `ClassifyImageRequest`) liefert Begriffe, das Sprachmodell schätzt daraus die Mengen.
+  - Ohne Apple Intelligence: Die Bild-Begriffe werden mit der Basisliste und typischen Portionen abgeglichen.
+- **Einschränkung:** Das Modell auf dem Gerät ist klein (ca. 3 Mrd. Parameter, 4K Kontext) und rechnet ungenauer als große Cloud-Modelle. Deshalb ist jede KI-Antwort nur ein Vorschlag und wird geprüft (§8).
+- **Nährwerttabelle per Foto:** Die Texterkennung (Vision) läuft ohne Apple Intelligence auf jedem iPhone. Ein eigener Leser übernimmt die Spalte „pro 100 g“ (DE/EN) und überspringt „davon …“-Zeilen.
+
+## 11. Lebensmittel finden („Mandarine“ eintippen)
+
+Reihenfolge der Quellen, von verlässlich nach geschätzt:
+
+1. **Eigene Lebensmittel:** schon einmal erfasst oder gescannt.
+2. **MUKI-Basisliste:** ca. 90 häufige unverpackte Lebensmittel, Gerichte und 16 Getränke. Richtwerte, gerundet, angelehnt an USDA FoodData Central (gemeinfrei) bzw. typische Angaben auf deutschen Etiketten. Kohlenhydrate stehen ohne Ballaststoffe, wie auf EU-Etiketten. Ein Unit-Test prüft alle Einträge mit Atwater (inkl. 7 kcal/g Alkohol). **Grenze:** Ich habe die Werte nicht einzeln gegen eine amtliche Tabelle (z. B. BLS) geprüft. Der BLS ist lizenzpflichtig. Gerichte wie Döner oder Pizza schwanken stark.
+3. **Open Food Facts:** Volltextsuche für Markenprodukte. Sie startet erst beim Abschicken, weil die API nur wenige Suchen pro Minute erlaubt.
+4. **KI-Schätzung pro 100 g:** wird als „KI-Schätzung – bitte prüfen“ gekennzeichnet.
+
+## 12. Genuss ohne Zeigefinger – Wochenbudget
+
+- **Flexible statt rigide Kontrolle:** Rigide Kontrolle (Alles-oder-nichts) geht häufiger mit Kontrollverlust und schlechterem Halten des Gewichts einher als flexible ([Westenhoefer, Stunkard & Pudel 1999](https://pubmed.ncbi.nlm.nih.gov/?term=Westenhoefer+1999+flexible+rigid+control), [2013: mehr Verlust und besseres Halten bei flexibler Kontrolle](https://pubmed.ncbi.nlm.nih.gov/23265405/)).
+- Ein RCT mit Kraftsportlern fand beim Abnehmen **keinen Unterschied** zwischen flexibler und rigider Diät ([Conlin et al. 2021, JISSN](https://link.springer.com/article/10.1186/s12970-021-00452-2)). Flexibel ist also nicht schlechter fürs Ergebnis und wahrscheinlich leichter durchzuhalten. Mehr verspricht MUKI nicht.
+- **Umsetzung:**
+  - Woche Mo–So, Budget = 7 × Grund-Tagesziel.
+  - Abweichungen vergangener Tage und geplante Genuss-Tage verteilen sich auf die restlichen Tage, höchstens ± 200 kcal pro Tag und nie unter die Mindestzufuhr. Ein „Vorsparen“ durch Hungertage ist also nicht möglich.
+  - Was sich nicht ausgleichen lässt, zeigt sich ehrlich im Trend. Die neue Woche beginnt frisch.
+- **Ton:**
+  - Kein Rot, „Mehr gegönnt“ statt „überschritten“.
+  - Erfolge stehen vor den Tipps.
+  - Alkohol wird neutral erfasst: realistische Kalorien inkl. Alkohol, keine Kommentare, keine Ermunterung.
+  - Sicherheitsgrenzen (Mindestzufuhr, zu schneller Verlust) bleiben, aber als freundlicher Tipp.
+- **Getränke-Richtwerte:**
+  - Glühwein ≈ 95 kcal/100 ml (ca. 10 % vol. + Zucker)
+  - Rotwein ≈ 83
+  - Pils ≈ 41
+  - Gin Tonic ≈ 69

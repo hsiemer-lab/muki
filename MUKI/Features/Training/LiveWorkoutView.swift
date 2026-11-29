@@ -296,15 +296,11 @@ private struct ExerciseCard: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(block.name).font(.title3.weight(.semibold))
-            HStack(spacing: 6) {
-                Text("Ziel \(block.targetSets) × \(block.repRange.lower)–\(block.repRange.upper) Wdh.")
-                if let machine = block.machine {
-                    Text("·")
-                    Text(machine.displayName).lineLimit(1)
-                }
-            }
-            .font(.subheadline)
-            .foregroundStyle(.secondary)
+            // Ein Text statt HStack: bricht bei langen Gerätenamen um, statt die Karte zu verbreitern.
+            Text(goalLine)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             if let partner = supersetPartner {
                 Label("Supersatz mit \(partner): abwechselnd je 1 Satz, Pause nach der Runde", systemImage: "arrow.left.arrow.right")
                     .font(.caption)
@@ -323,6 +319,12 @@ private struct ExerciseCard: View {
                 }
             }
         }
+    }
+
+    private var goalLine: String {
+        let goal = String(localized: "Ziel \(block.targetSets) × \(block.repRange.lower)–\(block.repRange.upper) Wdh.")
+        guard let machine = block.machine else { return goal }
+        return "\(goal) · \(machine.displayName)"
     }
 
     private func addSet() {
@@ -383,36 +385,27 @@ private struct SetRow: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 10) {
-                Text("\(number)")
-                    .font(.headline)
-                    .frame(width: 28, height: 28)
-                    .background(isNext ? Theme.accent.opacity(0.2) : .clear, in: .circle)
-                    .accessibilityLabel("Satz \(number)")
-                stepper(
-                    value: Fmt.weight(set.weightKg),
-                    caption: isBodyweight ? "Zusatz" : "Gewicht",
-                    minus: { set.weightKg = max(0, set.weightKg - stepKg) },
-                    plus: { set.weightKg += stepKg },
-                    minusLabel: "\(Fmt.weight(stepKg)) weniger",
-                    plusLabel: "\(Fmt.weight(stepKg)) mehr"
-                )
-                stepper(
-                    value: "\(set.reps)",
-                    caption: "Wdh.",
-                    minus: { set.reps = max(0, set.reps - 1) },
-                    plus: { set.reps += 1 },
-                    minusLabel: "1 Wiederholung weniger",
-                    plusLabel: "1 Wiederholung mehr"
-                )
-                Spacer(minLength: 0)
-                Button(action: onComplete) {
-                    Image(systemName: set.isCompleted ? "checkmark.circle.fill" : "circle")
-                        .font(.system(size: 40))
-                        .foregroundStyle(set.isCompleted ? Theme.accent : .secondary)
+            // Breite Anordnung in einer Zeile, wenn sie passt (große iPhones, kleine Schrift);
+            // sonst zwei Zeilen. So wird die Karte nie breiter als der Bildschirm.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    numberBadge
+                    weightStepper
+                    repsStepper
+                    Spacer(minLength: 0)
+                    checkButton
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(set.isCompleted ? "Satz \(number) erledigt, tippen zum Rückgängigmachen" : "Satz \(number) abhaken")
+                VStack(spacing: 8) {
+                    HStack {
+                        numberBadge
+                        Spacer(minLength: 0)
+                        checkButton
+                    }
+                    HStack(spacing: 8) {
+                        weightStepper.frame(maxWidth: .infinity)
+                        repsStepper.frame(maxWidth: .infinity)
+                    }
+                }
             }
             if showRIR {
                 Picker("Reserve", selection: Binding(get: { set.rir ?? -1 }, set: { set.rir = $0 < 0 ? nil : $0 })) {
@@ -431,20 +424,61 @@ private struct SetRow: View {
         .opacity(set.isCompleted ? 0.75 : 1)
     }
 
+    private var numberBadge: some View {
+        Text("\(number)")
+            .font(.headline)
+            .frame(width: 28, height: 28)
+            .background(isNext ? Theme.accent.opacity(0.2) : .clear, in: .circle)
+            .accessibilityLabel("Satz \(number)")
+    }
+
+    private var checkButton: some View {
+        Button(action: onComplete) {
+            Image(systemName: set.isCompleted ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 40))
+                .foregroundStyle(set.isCompleted ? Theme.accent : .secondary)
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(set.isCompleted ? "Satz \(number) erledigt, tippen zum Rückgängigmachen" : "Satz \(number) abhaken")
+    }
+
+    private var weightStepper: some View {
+        stepper(
+            value: Fmt.weight(set.weightKg),
+            caption: isBodyweight ? String(localized: "Zusatz") : String(localized: "Gewicht"),
+            minus: { set.weightKg = max(0, set.weightKg - stepKg) },
+            plus: { set.weightKg += stepKg },
+            minusLabel: String(localized: "\(Fmt.weight(stepKg)) weniger"),
+            plusLabel: String(localized: "\(Fmt.weight(stepKg)) mehr")
+        )
+    }
+
+    private var repsStepper: some View {
+        stepper(
+            value: "\(set.reps)",
+            caption: String(localized: "Wdh."),
+            minus: { set.reps = max(0, set.reps - 1) },
+            plus: { set.reps += 1 },
+            minusLabel: String(localized: "1 Wiederholung weniger"),
+            plusLabel: String(localized: "1 Wiederholung mehr")
+        )
+    }
+
     private func stepper(
         value: String, caption: String, minus: @escaping () -> Void, plus: @escaping () -> Void,
         minusLabel: String, plusLabel: String
     ) -> some View {
         HStack(spacing: 4) {
-            Button(action: minus) { Image(systemName: "minus").frame(width: 30, height: 36) }
+            Button(action: minus) { Image(systemName: "minus").frame(width: 28, height: 36) }
                 .buttonStyle(.bordered)
                 .accessibilityLabel(minusLabel)
             VStack(spacing: 0) {
-                Text(value).font(.headline).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
-                Text(caption).font(.caption2).foregroundStyle(.secondary)
+                Text(value).font(.headline).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                Text(caption).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             }
-            .frame(minWidth: 58)
-            Button(action: plus) { Image(systemName: "plus").frame(width: 30, height: 36) }
+            .frame(minWidth: 52)
+            Button(action: plus) { Image(systemName: "plus").frame(width: 28, height: 36) }
                 .buttonStyle(.bordered)
                 .accessibilityLabel(plusLabel)
         }
@@ -462,21 +496,32 @@ private struct RestTimerBar: View {
         if let timer = session.restTimer {
             TimelineView(.periodic(from: .now, by: 0.5)) { context in
                 let remaining = timer.remaining(at: context.date)
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 0) {
+                // Zwei Zeilen: Zeit oben, Bedienung unten – passt auch auf kleine iPhones und mit großer Schrift.
+                VStack(spacing: 8) {
+                    HStack(alignment: .firstTextBaseline) {
                         Text(remaining > 0 ? "Pause" : "Pause vorbei – weiter geht’s!")
                             .font(.subheadline).foregroundStyle(.secondary)
+                            .lineLimit(2)
+                        Spacer(minLength: 8)
                         Text(Fmt.clock(remaining))
                             .font(.system(.title, design: .rounded, weight: .bold))
                             .monospacedDigit()
                             .contentTransition(.numericText(countsDown: true))
                     }
-                    Spacer()
-                    Button("−15 s") { adjust(-15) }.buttonStyle(.bordered)
-                    Button("+15 s") { adjust(15) }.buttonStyle(.bordered)
-                    Button(remaining > 0 ? "Überspringen" : "OK", action: onSkip).buttonStyle(.borderedProminent)
+                    HStack(spacing: 8) {
+                        Button("−15 s") { adjust(-15) }.buttonStyle(.bordered)
+                        Button("+15 s") { adjust(15) }.buttonStyle(.bordered)
+                        Button(action: onSkip) {
+                            Text(remaining > 0 ? "Überspringen" : "OK")
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
                 }
-                .padding()
+                .padding(.horizontal)
+                .padding(.vertical, 10)
                 .background(.bar)
                 .accessibilityElement(children: .contain)
                 .accessibilityLabel("Pause, noch \(Int(remaining)) Sekunden")

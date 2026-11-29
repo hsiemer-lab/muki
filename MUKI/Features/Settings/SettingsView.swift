@@ -15,6 +15,9 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.writeStrengthWorkouts) private var writeStrength = false
     @AppStorage(AppSettings.Key.defaultRestSeconds) private var restSeconds = 90
     @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
+    @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
+    @Environment(\.foodAI) private var ai
+    @State private var aiAvailability: FoodAIAvailability?
 
     private var record: ProfileRecord? { records.first }
 
@@ -56,12 +59,26 @@ struct SettingsView: View {
                     Text("Jeder Tracker funktioniert, der Verbrauch und Trainings nach Apple Health schreibt (z. B. Polar, WHOOP, Apple Watch, Garmin). Die Auswahl ändert nur Texte und welches Gerät bevorzugt wird, wenn zwei dasselbe Training aufzeichnen.")
                 }
                 Section {
+                    Toggle("Wochenbudget", isOn: $weeklyBudget)
                     NavigationLink("Mahlzeiten-Zeiten") { MealWindowSettings() }
                     Toggle("Essen in Apple Health speichern", isOn: $writeNutrition)
+                    NavigationLink("Meine Supplements") { SupplementListView() }
                 } header: {
                     Text("Essen")
                 } footer: {
-                    Text("MUKI ordnet neue Einträge nach der Uhrzeit einer Mahlzeit zu. Du kannst sie jederzeit ändern.")
+                    Text("Wochenbudget: Ein Genuss-Abend verteilt sich sanft auf die restliche Woche (höchstens ± 200 kcal pro Tag), statt ein Tagesziel zu „reißen“. MUKI ordnet neue Einträge nach der Uhrzeit einer Mahlzeit zu.")
+                }
+                Section {
+                    if let aiAvailability {
+                        Label(aiAvailability.explanation, systemImage: aiAvailability.isAvailable ? "checkmark.seal" : "info.circle")
+                            .font(.callout)
+                    } else {
+                        ProgressView()
+                    }
+                } header: {
+                    Text("KI auf dem iPhone")
+                } footer: {
+                    Text("MUKI nutzt Apple Intelligence direkt auf dem Gerät: kein API-Key, keine Kosten, keine Cloud. Fotos werden nicht gespeichert. KI-Werte sind immer Vorschläge, die du bestätigst.")
                 }
                 Section {
                     Stepper("Pause: \(Fmt.clock(Double(restSeconds)))", value: $restSeconds, in: 15...600, step: 15)
@@ -86,6 +103,7 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .task { aiAvailability = await ai.availability() }
             .navigationTitle("Einstellungen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

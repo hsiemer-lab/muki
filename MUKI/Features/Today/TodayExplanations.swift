@@ -19,17 +19,25 @@ enum TodayExplanations {
             notes.append("Das rechnerische Ziel lag unter \(Fmt.kcal(target.minimumKcal)) und wurde auf diese Untergrenze angehoben.")
         }
         notes.append(tdeeConfidenceNote(tdee))
+        var rows: [Explanation.Row] = [
+            .init(label: "Tagesbedarf (TDEE)", value: Fmt.kcal(tdee.kcal)),
+            .init(label: "Zielanpassung (\(balance.mode.displayName))", value: Fmt.signedKcal(target.goalAdjustmentKcal)),
+            .init(label: "Grund-Tagesziel", value: Fmt.kcal(target.targetKcal), emphasized: balance.weekPlan == nil),
+        ]
+        if let plan = balance.weekPlan, let shift = plan.todayShiftKcal {
+            rows.append(.init(label: "Ausgleich Woche / Genuss", value: Fmt.signedKcal(shift)))
+            rows.append(.init(label: "Ziel heute", value: Fmt.kcal(balance.todayTargetKcal ?? target.targetKcal), emphasized: true))
+            notes.append("Wochenbudget: Mehr oder weniger an anderen Tagen verteilt sich sanft auf die restliche Woche (höchstens ± 200 kcal pro Tag). Tippe auf die Wochenleiste für Details.")
+        }
+        rows.append(.init(label: "Gegessen", value: Fmt.kcal(balance.eatenKcal)))
+        rows.append(.init(label: "Rest", value: Fmt.kcal(balance.remainingKcal ?? 0), emphasized: true))
         return Explanation(
             title: "Kalorienziel",
-            summary: "Restbudget = Kalorienziel − gegessen.",
-            rows: [
-                .init(label: "Tagesbedarf (TDEE)", value: Fmt.kcal(tdee.kcal)),
-                .init(label: "Zielanpassung (\(balance.mode.displayName))", value: Fmt.signedKcal(target.goalAdjustmentKcal)),
-                .init(label: "Kalorienziel", value: Fmt.kcal(target.targetKcal), emphasized: true),
-                .init(label: "Gegessen", value: Fmt.kcal(balance.eatenKcal)),
-                .init(label: "Restbudget", value: Fmt.kcal(balance.remainingKcal ?? 0), emphasized: true),
-            ],
-            formula: "Ziel = TDEE + Zielanpassung\nRest = Ziel − gegessen",
+            summary: "Rest = Ziel heute − gegessen.",
+            rows: rows,
+            formula: balance.weekPlan == nil
+                ? "Ziel = TDEE + Zielanpassung\nRest = Ziel − gegessen"
+                : "Grundziel = TDEE + Zielanpassung\nZiel heute = Grundziel + Wochenausgleich\nRest = Ziel heute − gegessen",
             notes: notes,
             source: tdeeSource(tdee)
         )
@@ -47,7 +55,7 @@ enum TodayExplanations {
             var notes = [
                 "Heute zählt nicht mit, weil der Tag noch nicht vorbei ist.",
                 "Ein Tag gilt als vollständig, wenn der Gesamtverbrauch mindestens 80 % des Formel-Grundumsatzes erreicht (sonst wurde das Gerät vermutlich nicht durchgehend getragen).",
-                "Wearables schätzen den Verbrauch je nach Aktivität oft mit 10–25 % Abweichung. Ab Phase 3 kalibriert MUKI den Wert anhand deiner tatsächlichen Gewichtsentwicklung.",
+                "Wearables schätzen den Verbrauch je nach Aktivität oft mit 10–25 % Abweichung. Sobald 14 Tage Essen und Gewicht vorliegen (mind. 10 Tage Essen, 8 Wiegungen), kalibriert MUKI den Wert mit deiner tatsächlichen Gewichtsentwicklung.",
             ]
             if !tdee.excludedDays.isEmpty {
                 notes.insert("\(tdee.excludedDays.count) unvollständige(r) Tag(e) wurde(n) ausgeschlossen.", at: 1)
@@ -80,8 +88,73 @@ enum TodayExplanations {
                 ],
                 source: "Mifflin MD et al., Am J Clin Nutr 1990"
             )
+        case let .calibrated(wearable, factor, days):
+            return Explanation(
+                title: "Tagesbedarf",
+                summary: "Kalibriert: der Durchschnitt von \(AppSettings.tracker.displayName), korrigiert mit dem, was dein Gewicht tatsächlich macht.",
+                rows: [
+                    .init(label: "Ø \(AppSettings.tracker.displayName) (7 Tage)", value: Fmt.kcal(wearable)),
+                    .init(label: "Korrekturfaktor", value: Fmt.number(factor, decimals: 2)),
+                    .init(label: "Tagesbedarf", value: Fmt.kcal(tdee.kcal), emphasized: true),
+                    .init(label: "Kalibriert seit", value: "\(days) Tagen"),
+                ],
+                formula: "Beobachtet = Ø Zufuhr − Gewichtsänderung/Tag × Energiedichte\nk = Beobachtet ÷ Ø Tracker (0,75–1,25, max. ± 0,02/Tag)\nTDEE = Ø Tracker × k",
+                notes: calibrationNotes,
+                source: "Energiedichte: Forbes 1987, Hall 2007/2008 · eigene Daten aus Apple Health und MUKI"
+            )
+        case let .observed(days):
+            return Explanation(
+                title: "Tagesbedarf",
+                summary: "Kalibriert aus deiner Zufuhr und deinem Gewichtsverlauf (ohne Tracker-Daten).",
+                rows: [
+                    .init(label: "Tagesbedarf (geglättet)", value: Fmt.kcal(tdee.kcal), emphasized: true),
+                    .init(label: "Kalibriert seit", value: "\(days) Tagen"),
+                ],
+                formula: "Beobachtet = Ø Zufuhr − Gewichtsänderung/Tag × Energiedichte\nTDEE folgt langsam (max. ± 40 kcal/Tag)",
+                notes: calibrationNotes,
+                source: "Energiedichte: Forbes 1987, Hall 2007/2008"
+            )
         }
     }
+
+    /// Erklärung des Wochenbudgets.
+    static func week(_ balance: DailyBalance) -> Explanation {
+        guard let plan = balance.weekPlan else {
+            return Explanation(title: "Wochenbudget", summary: "Das Wochenbudget ist ausgeschaltet (Einstellungen → Essen).")
+        }
+        var rows: [Explanation.Row] = [
+            .init(label: "Grund-Tagesziel", value: Fmt.kcal(plan.baseTargetKcal)),
+            .init(label: "Budget Mo–So", value: Fmt.kcal(plan.weeklyBudgetKcal)),
+            .init(label: "Bisher verbraucht (bis gestern)", value: Fmt.kcal(plan.usedBeforeTodayKcal)),
+            .init(label: "Ziel heute", value: Fmt.kcal(plan.todayTargetKcal ?? plan.baseTargetKcal), emphasized: true),
+        ]
+        let extras = plan.days.filter { $0.plannedExtraKcal > 0 }
+        for day in extras {
+            rows.append(.init(label: "Genuss \(Fmt.weekday(day.day.startDate(in: .current)))", value: "+\(Fmt.kcal(day.plannedExtraKcal))"))
+        }
+        var notes = [
+            "Ein Abend mit Wein oder Pizza ist kein Fehltag, sondern Teil der Woche. Die restlichen Tage gleichen sanft aus – höchstens 200 kcal weniger pro Tag, nie unter die Mindestzufuhr.",
+            "Heute zählt erst morgen mit. Dein Ziel springt also nicht, während du isst.",
+            "Tage ohne vollständige Erfassung zählen so, als hättest du nach Plan gegessen.",
+        ]
+        if plan.unabsorbedKcal > 50 {
+            notes.append("\(Fmt.kcal(plan.unabsorbedKcal)) lassen sich diese Woche nicht sanft ausgleichen – kein Problem: Das zeigt sich einfach ein bisschen im Trend, und die neue Woche startet frisch.")
+        }
+        return Explanation(
+            title: "Wochenbudget",
+            summary: "Statt jeden Tag ein starres Limit zu treffen, zählt die Woche.",
+            rows: rows,
+            formula: "Rest der Woche = 7 × Grundziel − bisher gegessen − Genuss-Tage\nZiel heute = Rest ÷ verbleibende Tage (± 200 kcal)",
+            notes: notes
+        )
+    }
+
+    static let calibrationNotes = [
+        "Gewichtsänderung: robuste Steigung aus deinen Wiegungen der letzten 21 Tage – einzelne Ausreißer (Wasser, Salz) kippen sie nicht.",
+        "Energiedichte: Wie viel kcal 1 kg Gewichtsänderung entspricht, hängt von deinem Körperfett ab (Forbes/Hall). Mit Waagen-Körperfett genauer, sonst aus BMI geschätzt. Die alte Faustregel 7700 kcal/kg stimmt erst bei viel Körperfett.",
+        "Tage, die als „nicht vollständig“ markiert sind oder unter 800 kcal liegen, zählen nicht.",
+        "Der Faktor ändert sich höchstens um 0,02 pro Tag – dein Ziel bleibt dadurch ruhig.",
+    ]
 
     static func protein(_ balance: DailyBalance) -> Explanation {
         guard let protein = balance.protein else {
@@ -122,7 +195,11 @@ enum TodayExplanations {
                 .init(label: "Verbrauch bisher", value: Fmt.kcal(snapshot.balance.energyTodayCorrectedKcal ?? 0), emphasized: true),
             ],
             formula: "Verbrauch = (Grundumsatz + aktiv) × Korrekturfaktor",
-            notes: ["Der Korrekturfaktor ist bis zur Kalibrierung (Phase 3) 1,00."],
+            notes: [
+                snapshot.balance.tdee?.source.isCalibrated == true
+                    ? "Der Korrekturfaktor stammt aus der Kalibrierung mit deiner Zufuhr und deinem Gewichtsverlauf."
+                    : "Der Korrekturfaktor bleibt 1,00, bis genug eigene Daten für die Kalibrierung vorliegen (14 Tage).",
+            ],
             source: "\(AppSettings.tracker.displayName) → \(AppSettings.tracker.companionApp) → Apple Health"
         )
     }
@@ -172,8 +249,9 @@ enum TodayExplanations {
 
     static func tdeeConfidenceNote(_ tdee: TDEEEstimate) -> String {
         switch tdee.source {
-        case .wearable: "Status: Schätzung aus den Daten von \(AppSettings.tracker.displayName). Die Kalibrierung anhand deiner Gewichtsentwicklung folgt, sobald genug Daten vorliegen."
+        case .wearable: "Status: Schätzung aus den Daten von \(AppSettings.tracker.displayName). Die Kalibrierung anhand deiner Gewichtsentwicklung folgt, sobald genug Daten vorliegen (14 Tage)."
         case .formula: "Status: Schätzung per Formel, bis 3 vollständige Tage mit \(AppSettings.tracker.displayName)-Daten vorliegen."
+        case .calibrated(_, _, let days), .observed(let days): "Status: kalibriert seit \(days) Tagen mit deiner echten Zufuhr und Gewichtsentwicklung."
         }
     }
 
@@ -181,6 +259,8 @@ enum TodayExplanations {
         switch tdee.source {
         case .wearable(let days): "\(AppSettings.tracker.displayName) (Ø \(days) Tage) über Apple Health"
         case .formula: "Mifflin-St-Jeor × Aktivitätsfaktor"
+        case .calibrated: "\(AppSettings.tracker.displayName) × Korrekturfaktor aus deinen Daten"
+        case .observed: "Deine Zufuhr und dein Gewichtsverlauf"
         }
     }
 }

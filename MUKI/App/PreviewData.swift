@@ -31,6 +31,7 @@ enum PreviewData {
             insertFood(into: context)
             ExerciseLibrary.seedIfNeeded(in: context)
             insertTraining(into: context)
+            insertLifestyle(into: context)
             try context.save()
             return container
         } catch {
@@ -67,6 +68,34 @@ enum PreviewData {
                 entry.healthSyncPending = false
                 context.insert(entry)
             }
+        }
+    }
+
+    private static func insertLifestyle(into context: ModelContext) {
+        let vitaminD = Supplement(name: "Vitamin D3 + K2", brand: "Fromed", form: .drops)
+        vitaminD.servingAmount = 2
+        vitaminD.servingUnit = "Tropfen"
+        vitaminD.ingredients = "Vitamin D3 2000 IE, Vitamin K2 100 µg"
+        vitaminD.stockServings = 5
+        let whey = Supplement(name: "Whey Protein", brand: "Fromed", form: .powder)
+        whey.servingAmount = 30
+        whey.scheduleKind = .trainingDays
+        whey.time = .afterTraining
+        whey.countsAsFood = true
+        whey.servingGrams = 30
+        whey.kcalPerServing = 118
+        whey.proteinPerServing = 24
+        whey.carbsPerServing = 2
+        whey.fatPerServing = 1.5
+        whey.position = 1
+        context.insert(vitaminD)
+        context.insert(whey)
+
+        let calendar = Calendar.current
+        let today = DayKey(.now, calendar: calendar)
+        let saturday = WeeklyBudget.weekStart(of: today, calendar: calendar).adding(days: 5, calendar: calendar)
+        if saturday >= today {
+            context.insert(PlannedTreat(day: saturday, extraKcal: 800, note: "Weihnachtsmarkt"))
         }
     }
 

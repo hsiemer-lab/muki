@@ -12,7 +12,13 @@ struct TodayView: View {
     @State private var showsSettings = false
     @State private var showsAddFood = false
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.modelContext) private var context
+    @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
+    @State private var showsTreatPlanner = false
+    @State private var showsSupplements = false
     @Query private var entries: [FoodEntry]
+    @Query(filter: #Predicate<Supplement> { !$0.isArchived }) private var supplements: [Supplement]
+    @Query private var supplementIntakes: [SupplementIntake]
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @Query(filter: #Predicate<WorkoutPlan> { !$0.isArchived }, sort: \WorkoutPlan.position) private var plans: [WorkoutPlan]
 
@@ -50,15 +56,43 @@ struct TodayView: View {
                     Button("Einstellungen", systemImage: "gearshape") { showsSettings = true }
                 }
             }
-            .refreshable { await model.load(profile: profile) }
+            .refreshable { await reload() }
             .sheet(item: $explanation) { ExplanationSheet(explanation: $0) }
             .sheet(isPresented: $showsSettings) { SettingsView() }
         }
-        .task(id: profile) { await model.load(profile: profile) }
-        .task(id: profile) { await model.observeHealthChanges(profile: profile) }
+        .task(id: profile) { await reload() }
+        .task(id: profile) { await model.observeHealthChanges(profile: profile, local: localHistory) }
+        .onAppear { Task { await reload() } }
+        .onChange(of: weeklyBudget) { _, _ in Task { await reload() } }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await model.load(profile: profile) } }
+            if phase == .active { Task { await reload() } }
         }
+        .sheet(isPresented: $showsTreatPlanner, onDismiss: { Task { await reload() } }) {
+            TreatPlannerSheet(today: day)
+        }
+        .sheet(isPresented: $showsSupplements) {
+            NavigationStack {
+                SupplementCheckList(day: day)
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fertig") { showsSupplements = false } } }
+            }
+        }
+    }
+
+    private func reload() async {
+        await model.load(profile: profile, local: localHistory())
+    }
+
+    /// Zufuhr der letzten 120 Tage (ohne heute), Genuss-Plan, Wochenbudget an/aus.
+    private func localHistory() -> LocalHistory {
+        let calendar = Calendar.current
+        let start = day.adding(days: -TodayViewModel.bodyHistoryDays, calendar: calendar)
+        let yesterday = day.adding(days: -1, calendar: calendar)
+        let weekStart = WeeklyBudget.weekStart(of: day, calendar: calendar)
+        return LocalHistory(
+            intake: IntakeHistory.records(from: start, through: yesterday, context: context, calendar: calendar),
+            plannedExtras: IntakeHistory.plannedExtras(from: weekStart, context: context),
+            weeklyBudget: weeklyBudget
+        )
     }
 
     @ViewBuilder
@@ -81,6 +115,7 @@ struct TodayView: View {
                 MissingDataCard()
             }
             budgetCard(balance)
+            InsightsCard(insights: insights(snapshot))
             ForEach(Self.cardOrder(for: balance.mode), id: \.self) { kind in
                 switch kind {
                 case .weight: weightCard(snapshot)
@@ -89,6 +124,7 @@ struct TodayView: View {
                 case .training: trainingCard
                 }
             }
+            if !supplements.isEmpty { supplementsCard }
         }
     }
 
@@ -98,15 +134,29 @@ struct TodayView: View {
         Card(action: { explanation = TodayExplanations.calorieTarget(balance) }) {
             VStack(alignment: .leading, spacing: Theme.spacing) {
                 CardHeader(title: "Tagesbilanz", systemImage: "flame", badge: tdeeBadge(balance.tdee))
-                if let target = balance.calorieTarget {
-                    CalorieRing(eaten: balance.eatenKcal, target: target.targetKcal)
+                if let todayTarget = balance.todayTargetKcal {
+                    CalorieRing(eaten: balance.eatenKcal, target: todayTarget)
                         .frame(maxWidth: 230)
                         .frame(maxWidth: .infinity)
-                    Text("Ziel \(Fmt.kcal(target.targetKcal)) · gegessen \(Fmt.kcal(balance.eatenKcal))")
+                    Text("Ziel heute \(Fmt.kcal(todayTarget)) · gegessen \(Fmt.kcal(balance.eatenKcal))")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
                         .frame(maxWidth: .infinity)
+                    if let plan = balance.weekPlan {
+                        Button { explanation = TodayExplanations.week(balance) } label: {
+                            WeekStrip(plan: plan, eatenToday: balance.eatenKcal)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("Zeigt, wie das Wochenbudget funktioniert")
+                        Button {
+                            showsTreatPlanner = true
+                        } label: {
+                            Label("Genuss einplanen", systemImage: "wineglass")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                    }
                 } else {
                     Text(balance.mode == .overview ? "Kein Kalorienziel (Nur Überblick)" : "Noch nicht genug Daten für ein Kalorienziel")
                         .foregroundStyle(.secondary)
@@ -235,9 +285,65 @@ struct TodayView: View {
     }
 
     private func tdeeBadge(_ tdee: TDEEEstimate?) -> StatusBadge? {
-        guard tdee != nil else { return nil }
-        // Kalibrierung („Kalibriert seit X Tagen“, grün) folgt in Phase 3.
-        return StatusBadge(text: "Schätzung", kind: .estimate)
+        guard let tdee else { return nil }
+        switch tdee.source {
+        case .calibrated(_, _, let days), .observed(let days):
+            return StatusBadge(text: String(localized: "Kalibriert seit \(days) Tagen"), kind: .calibrated)
+        case .wearable, .formula:
+            return StatusBadge(text: String(localized: "Schätzung"), kind: .estimate)
+        }
+    }
+
+    private var supplementsCard: some View {
+        let calendar = Calendar.current
+        let hasTraining = sessions.contains { DayKey($0.startedAt, calendar: calendar) == day }
+        let due = supplements.filter { $0.schedule.isDue(on: day, hasTraining: hasTraining, calendar: calendar) }
+        let key = day.description
+        let takenIDs = Set(supplementIntakes.filter { $0.dayKey == key }.compactMap { $0.supplement?.id })
+        let taken = due.filter { takenIDs.contains($0.id) }.count
+        return Card(action: { showsSupplements = true }) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Label("Supplements", systemImage: "pills")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+                }
+                if due.isEmpty {
+                    Text("Heute nichts fällig").foregroundStyle(.secondary)
+                } else {
+                    BigValue(
+                        value: "\(taken) / \(due.count)",
+                        caption: taken == due.count ? String(localized: "Alles genommen") : String(localized: "Tippen zum Abhaken")
+                    )
+                }
+            }
+        }
+        .accessibilityHint("Öffnet die Supplement-Liste")
+    }
+
+    private func insights(_ snapshot: TodaySnapshot) -> [Insight] {
+        let calendar = Calendar.current
+        let weekStart = WeeklyBudget.weekStart(of: day, calendar: calendar)
+        let trainings = sessions.filter { !$0.isRunning && DayKey($0.startedAt, calendar: calendar) >= weekStart }.count
+        let recent = localRecentIntake()
+        return InsightCalculator.insights(InsightCalculator.Input(
+            mode: snapshot.balance.mode,
+            weightTrend: snapshot.weightTrend,
+            recentIntake: recent,
+            proteinTargetGrams: snapshot.balance.protein?.grams,
+            trainingsThisWeek: trainings
+        ))
+    }
+
+    /// Letzte 7 Tage (ohne heute) für Eiweiß-Hinweise.
+    private func localRecentIntake() -> [DailyIntakeRecord] {
+        let calendar = Calendar.current
+        return IntakeHistory.records(
+            from: day.adding(days: -7, calendar: calendar), through: day.adding(days: -1, calendar: calendar),
+            context: context, calendar: calendar
+        )
     }
 
     enum CardKind: Hashable { case weight, energy, steps, training }

@@ -16,6 +16,9 @@ enum MUKISchema {
         PlannedExercise.self,
         WorkoutSession.self,
         SetEntry.self,
+        PlannedTreat.self,
+        Supplement.self,
+        SupplementIntake.self,
     ]
 
     static var schema: Schema { Schema(models) }

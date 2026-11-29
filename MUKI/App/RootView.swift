@@ -46,7 +46,7 @@ struct MainTabView: View {
                 TrainingView()
             }
             Tab("Körper", systemImage: "figure", value: AppTab.body) {
-                ComingLaterView(title: "Körper", systemImage: "figure", phase: "Phase 3")
+                BodyView(profile: profile, health: health)
             }
         }
         .task {

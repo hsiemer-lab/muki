@@ -6,6 +6,7 @@ import SwiftUI
 struct MUKIApp: App {
     private let health: any HealthService
     private let foodLookup: any FoodLookupService = OpenFoodFactsService()
+    private let foodAI: any FoodAIService
     private let container: ModelContainer
 
     init() {
@@ -13,8 +14,11 @@ struct MUKIApp: App {
         #if targetEnvironment(simulator)
         // Im Simulator gibt es keine Polar-/Withings-Daten → synthetische Werte.
         health = MockHealthService()
+        // Apple Intelligence läuft im Simulator nur auf Macs mit Apple Intelligence – Mock ist verlässlicher.
+        foodAI = MockFoodAIService()
         #else
         health = HealthKitService()
+        foodAI = OnDeviceFoodAI()
         #endif
         do {
             container = try ModelContainer(for: MUKISchema.schema)
@@ -28,6 +32,7 @@ struct MUKIApp: App {
             RootView()
                 .environment(\.healthService, health)
                 .environment(\.foodLookup, foodLookup)
+                .environment(\.foodAI, foodAI)
         }
         .modelContainer(container)
     }
@@ -36,4 +41,5 @@ struct MUKIApp: App {
 extension EnvironmentValues {
     @Entry var healthService: any HealthService = MockHealthService()
     @Entry var foodLookup: any FoodLookupService = MockFoodLookupService()
+    @Entry var foodAI: any FoodAIService = MockFoodAIService()
 }

@@ -24,10 +24,13 @@ struct FoodItemEditor: View {
     @State private var fiber: Double?
     @State private var servingGrams: Double?
     @State private var loaded = false
+    @State private var scanning = false
+    @State private var scanMessage: String?
+    @State private var alcohol: Double?
 
     private var nutrients: Nutrients? {
         guard let kcal, let protein, let carbs, let fat else { return nil }
-        return Nutrients(kcal: kcal, proteinGrams: protein, carbsGrams: carbs, fatGrams: fat, fiberGrams: fiber)
+        return Nutrients(kcal: kcal, proteinGrams: protein, carbsGrams: carbs, fatGrams: fat, fiberGrams: fiber, alcoholGrams: alcohol)
     }
 
     private var canSave: Bool {
@@ -40,6 +43,20 @@ struct FoodItemEditor: View {
                 TextField("Name, z. B. Magerquark", text: $name)
                     .textInputAutocapitalization(.sentences)
                 TextField("Marke (optional)", text: $brand)
+            }
+            Section {
+                PhotoSourceButtons { image in readLabel(image) }
+                    .listRowBackground(Color.clear)
+                if scanning {
+                    ProgressView("Lese Nährwerttabelle …")
+                }
+                if let scanMessage {
+                    Text(scanMessage).font(.footnote).foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("Nährwerttabelle fotografieren")
+            } footer: {
+                Text("MUKI liest die Spalte „pro 100 g“ direkt auf dem iPhone aus. Bitte danach kurz prüfen.")
             }
             Section {
                 numberRow("Kalorien", unit: "kcal", value: $kcal)
@@ -101,6 +118,7 @@ struct FoodItemEditor: View {
             carbs = item.carbsPer100g
             fat = item.fatPer100g
             fiber = item.fiberPer100g
+            alcohol = item.alcoholPer100g
             servingGrams = item.servingGrams
         } else if let prefill {
             name = prefill.name == "Unbekanntes Produkt" ? "" : prefill.name
@@ -113,6 +131,33 @@ struct FoodItemEditor: View {
             servingGrams = prefill.servingGrams
         } else {
             name = initialName
+        }
+    }
+
+    private func readLabel(_ image: UIImage) {
+        guard let cgImage = image.preparedCGImage(maxSide: 2048) else { return }
+        scanning = true
+        scanMessage = nil
+        Task {
+            defer { scanning = false }
+            do {
+                let text = try await TextRecognition.lines(in: cgImage)
+                let result = NutritionLabelParser.parse(text)
+                if let value = result.kcal { kcal = (value * 10).rounded() / 10 }
+                if let value = result.proteinGrams { protein = value }
+                if let value = result.carbsGrams { carbs = value }
+                if let value = result.fatGrams { fat = value }
+                if let value = result.fiberGrams { fiber = value }
+                switch result.foundCount {
+                case 0: scanMessage = String(localized: "Keine Nährwerte erkannt. Versuch es näher und gerade von vorn, ohne Spiegelung.")
+                case 1...3: scanMessage = String(localized: "\(result.foundCount) von 5 Werten erkannt – den Rest bitte eintragen.")
+                default: scanMessage = result.energyFromKJ
+                    ? String(localized: "Erkannt. Kalorien wurden aus Kilojoule umgerechnet.")
+                    : String(localized: "Erkannt – bitte kurz prüfen.")
+                }
+            } catch {
+                scanMessage = error.localizedDescription
+            }
         }
     }
 

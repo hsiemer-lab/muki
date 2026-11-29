@@ -20,9 +20,9 @@ enum Theme {
     static let spacing: CGFloat = 16
 }
 
-/// Einheitliche deutsche Zahlenformate.
+/// Einheitliche Zahlenformate in der Sprache und Region des iPhones.
 enum Fmt {
-    static let locale = Locale(identifier: "de_DE")
+    static var locale: Locale { .autoupdatingCurrent }
 
     static func kcal(_ value: Double) -> String {
         "\(value.formatted(.number.precision(.fractionLength(0)).locale(locale))) kcal"

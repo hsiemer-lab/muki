@@ -89,7 +89,8 @@ struct BigValue: View {
     }
 }
 
-/// Kalorienring: gegessen vs. Ziel. Über dem Ziel wird der Überschuss orange dargestellt.
+/// Kalorienring: gegessen vs. Ziel. Mehr als geplant wird orange dargestellt – ohne Wertung,
+/// das Wochenbudget gleicht es sanft aus.
 struct CalorieRing: View {
     let eaten: Double
     let target: Double
@@ -113,7 +114,7 @@ struct CalorieRing: View {
                     .rotationEffect(.degrees(-90))
             }
             VStack(spacing: 2) {
-                Text(remaining >= 0 ? "Noch" : "Darüber")
+                Text(remaining >= 0 ? "Noch" : "Mehr gegönnt")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Text(Fmt.number(abs(remaining)))
@@ -133,7 +134,7 @@ struct CalorieRing: View {
         .accessibilityValue(
             remaining >= 0
                 ? "Noch \(Fmt.number(remaining)) Kilokalorien von \(Fmt.number(target))"
-                : "\(Fmt.number(-remaining)) Kilokalorien über dem Ziel von \(Fmt.number(target))"
+                : "\(Fmt.number(-remaining)) Kilokalorien mehr als das heutige Ziel von \(Fmt.number(target))"
         )
     }
 }

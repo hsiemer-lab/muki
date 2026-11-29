@@ -16,6 +16,10 @@ struct TodaySnapshot: Sendable {
     let weightChange7Days: Double?
     let bodyFatTrend: Double?
     let leanMassTrend: Double?
+    /// Energiedichte der Gewichtsänderung (Forbes/Hall), für Erklärungen.
+    let energyDensity: EnergyDensity.Estimate?
+    /// Kalibrierung inkl. Verlauf (Körper-Tab).
+    let calibration: Calibration?
     let loadedAt: Date
 
     /// Bilanz mit dem erfassten Essen von heute (lokal, ohne neue Health-Abfrage).
@@ -27,6 +31,15 @@ struct TodaySnapshot: Sendable {
         copy.balance = DailyBalanceCalculator.compute(input, calendar: calendar)
         return copy
     }
+}
+
+/// Was nur lokal (SwiftData) liegt und in die Berechnung einfließt.
+struct LocalHistory: Sendable {
+    var intake: [DailyIntakeRecord]
+    var plannedExtras: [DayKey: Double]
+    var weeklyBudget: Bool
+
+    static let empty = LocalHistory(intake: [], plannedExtras: [:], weeklyBudget: false)
 }
 
 @MainActor
@@ -56,10 +69,10 @@ final class TodayViewModel {
         self.now = now
     }
 
-    func load(profile: UserProfile) async {
+    func load(profile: UserProfile, local: LocalHistory = .empty) async {
         if snapshot == nil { state = .loading }
         do {
-            snapshot = try await Self.makeSnapshot(profile: profile, health: health, calendar: calendar, now: now())
+            snapshot = try await Self.makeSnapshot(profile: profile, health: health, local: local, calendar: calendar, now: now())
             state = .loaded
         } catch {
             state = .failed(error.localizedDescription)
@@ -67,9 +80,9 @@ final class TodayViewModel {
     }
 
     /// Lädt neu, sobald Apple Health neue Daten meldet (z. B. verspätete Withings-Synchronisierung).
-    func observeHealthChanges(profile: UserProfile) async {
+    func observeHealthChanges(profile: UserProfile, local: @MainActor () -> LocalHistory) async {
         for await _ in health.changes() {
-            await load(profile: profile)
+            await load(profile: profile, local: local())
         }
     }
 
@@ -78,11 +91,13 @@ final class TodayViewModel {
     nonisolated static func makeSnapshot(
         profile: UserProfile,
         health: any HealthService,
+        local: LocalHistory = .empty,
         calendar: Calendar,
         now: Date
     ) async throws -> TodaySnapshot {
         let today = DayKey(now, calendar: calendar)
-        let energyStart = today.adding(days: -StartTDEE.windowDays, calendar: calendar)
+        // Für die Kalibrierung: so weit zurück wie die Körperwerte.
+        let energyStart = today.adding(days: -bodyHistoryDays, calendar: calendar)
         let bodyStart = today.adding(days: -bodyHistoryDays, calendar: calendar).startDate(in: calendar)
 
         async let energy = health.dailyEnergy(from: energyStart, to: today, calendar: calendar)
@@ -106,13 +121,53 @@ final class TodayViewModel {
         }
         let leanTrend = TrendCalculator.exponentialTrend(daily: leanDaily, through: today, calendar: calendar)
 
-        // Gegessenes wird in der View aus SwiftData eingesetzt (siehe `withIntake`).
+        // Adaptiver TDEE: Zufuhr (SwiftData) + Gewicht (Apple Health) + Energiedichte nach Forbes/Hall.
+        var calibration: Calibration?
+        var density: EnergyDensity.Estimate?
+        if let currentWeight = weightTrend.last?.trend {
+            let age = profile.age(in: today.year)
+            let estimate = EnergyDensity.estimate(
+                weightKg: currentWeight, bodyFatFraction: fatTrend.last?.trend,
+                heightCm: profile.heightCm, ageYears: age, sex: profile.sex
+            )
+            density = estimate
+            let bmr = BMRFormula.mifflinStJeor(weightKg: currentWeight, heightCm: profile.heightCm, ageYears: age, sex: profile.sex)
+            let pastIntake = local.intake.filter { $0.day < today }
+            calibration = CalibrationCalculator.calibrate(
+                CalibrationCalculator.Input(
+                    today: today,
+                    historyStart: energyStart,
+                    intake: pastIntake,
+                    energy: energyDays,
+                    weights: dailyWeights,
+                    energyDensityKcalPerKg: estimate.kcalPerKg,
+                    formulaTDEEKcal: bmr * ActivityFactor.forTrainingDays(profile.trainingDaysPerWeek),
+                    minimumWearableDayKcal: bmr * StartTDEE.minimumFractionOfBMR
+                ),
+                calendar: calendar
+            )
+        }
+
+        // Wochenbudget: Zufuhr der vergangenen Tage dieser Woche.
+        var weekIntake: [DayKey: DailyIntakeRecord]?
+        if local.weeklyBudget {
+            let weekStart = WeeklyBudget.weekStart(of: today, calendar: calendar)
+            weekIntake = Dictionary(
+                local.intake.filter { $0.day >= weekStart && $0.day < today }.map { ($0.day, $0) },
+                uniquingKeysWith: { first, _ in first }
+            )
+        }
+
+        // Gegessenes von heute wird in der View aus SwiftData eingesetzt (siehe `withIntake`).
         let input = DailyBalanceInput(
             profile: profile,
             today: today,
             energy: energyDays,
             weightTrend: weightTrend,
-            leanMassKg: leanTrend.last?.trend
+            leanMassKg: leanTrend.last?.trend,
+            calibration: calibration,
+            weekIntake: weekIntake,
+            plannedExtras: local.plannedExtras
         )
         let balance = DailyBalanceCalculator.compute(input, calendar: calendar)
 
@@ -126,6 +181,8 @@ final class TodayViewModel {
             weightChange7Days: TrendCalculator.change(of: weightTrend, overDays: 7),
             bodyFatTrend: fatTrend.last?.trend,
             leanMassTrend: leanTrend.last?.trend,
+            energyDensity: density,
+            calibration: calibration,
             loadedAt: now
         )
     }

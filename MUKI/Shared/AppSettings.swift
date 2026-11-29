@@ -15,6 +15,8 @@ enum AppSettings {
         static let defaultRestSeconds = "training.defaultRestSeconds"
         static let showRIR = "training.showRIR"
         static let tracker = "device.tracker"
+        /// Wochenbudget statt starrem Tagesziel.
+        static let weeklyBudget = "budget.weekly"
     }
 
     static func register(in defaults: UserDefaults = .standard) {
@@ -31,6 +33,7 @@ enum AppSettings {
             Key.defaultRestSeconds: 90,
             Key.showRIR: false,
             Key.tracker: FitnessTracker.polar.rawValue,
+            Key.weeklyBudget: true,
         ])
     }
 

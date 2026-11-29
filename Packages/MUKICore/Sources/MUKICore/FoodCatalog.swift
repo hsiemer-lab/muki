@@ -172,7 +172,7 @@ public enum FoodCatalog {
     }
 
     /// Kleinbuchstaben, ohne Akzente/Umlaute-Unterschiede („Brötchen“ = „brotchen“).
-    static func normalize(_ text: String) -> String {
+    public static func normalize(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "de_DE"))
             .trimmingCharacters(in: .whitespacesAndNewlines)
     }
