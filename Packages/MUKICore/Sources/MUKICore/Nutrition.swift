@@ -102,6 +102,20 @@ public struct MealTimeWindows: Sendable, Equatable, Codable {
         return .snack
     }
 
+    /// Hauptmahlzeit für „+“: nie Snack, sondern die Mahlzeit, deren Zeit zuletzt begonnen hat.
+    /// Nachmittags (nach dem Mittag) → Mittag, abends und nachts (vor dem Frühstück) → Abend.
+    public func mainMeal(atMinute minute: MinuteOfDay) -> MealType {
+        if minute < breakfast.lowerBound { return .dinner }
+        if minute < lunch.lowerBound { return .breakfast }
+        if minute < dinner.lowerBound { return .lunch }
+        return .dinner
+    }
+
+    public func mainMeal(at date: Date, calendar: Calendar) -> MealType {
+        let components = calendar.dateComponents([.hour, .minute], from: date)
+        return mainMeal(atMinute: (components.hour ?? 0) * 60 + (components.minute ?? 0))
+    }
+
     public func meal(at date: Date, calendar: Calendar) -> MealType {
         let components = calendar.dateComponents([.hour, .minute], from: date)
         return meal(atMinute: (components.hour ?? 0) * 60 + (components.minute ?? 0))

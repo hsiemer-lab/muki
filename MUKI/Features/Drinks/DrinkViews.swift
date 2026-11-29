@@ -91,7 +91,7 @@ struct DrinkCounter {
 
     func add(_ drink: TrackedDrink, now: Date = .now) {
         let item = foodItem(for: drink)
-        let meal = AppSettings.mealWindows().meal(at: now, calendar: calendar)
+        let meal = AppSettings.mealWindows().mainMeal(at: now, calendar: calendar)
         FoodJournal(context: context, health: health, calendar: calendar)
             .log(item: item, grams: drink.servingMl, meal: meal, date: now, source: .drink)
     }
@@ -270,7 +270,7 @@ struct DrinkSettingsView: View {
         .navigationTitle("Getränkezähler")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } }
+            ToolbarItem(placement: .confirmationAction) { Button("Fertig", systemImage: "checkmark") { dismiss() }.labelStyle(.iconOnly) }
             ToolbarItem(placement: .topBarLeading) { EditButton() }
         }
         .sheet(item: $editingDrink) { drink in

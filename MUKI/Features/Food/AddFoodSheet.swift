@@ -36,10 +36,10 @@ struct AddFoodSheet: View {
 
     /// - Parameters:
     ///   - day: Tag, für den erfasst wird.
-    ///   - meal: vorgewählte Mahlzeit; ohne Angabe nach Uhrzeit.
+    ///   - meal: vorgewählte Mahlzeit; ohne Angabe die Hauptmahlzeit nach Uhrzeit (Früh/Mittag/Abend, nie Snack).
     init(day: DayKey, meal: MealType? = nil) {
         self.day = day
-        _meal = State(initialValue: meal ?? AppSettings.mealWindows().meal(at: .now, calendar: .current))
+        _meal = State(initialValue: meal ?? AppSettings.mealWindows().mainMeal(at: .now, calendar: .current))
     }
 
     private var calendar: Calendar { .current }

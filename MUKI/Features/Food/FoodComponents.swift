@@ -77,7 +77,7 @@ struct GramsInput: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button("Fertig") { focused = false }
+                Button("Fertig", systemImage: "checkmark") { focused = false }.labelStyle(.iconOnly)
             }
         }
     }

@@ -239,7 +239,7 @@ struct SmokingDetailView: View {
         .navigationTitle("Rauch-Zähler")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) { Button("Fertig") { dismiss() } }
+            ToolbarItem(placement: .confirmationAction) { Button("Fertig", systemImage: "checkmark") { dismiss() }.labelStyle(.iconOnly) }
         }
     }
 }

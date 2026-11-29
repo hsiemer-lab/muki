@@ -106,7 +106,7 @@ struct TodayView: View {
         .sheet(isPresented: $showsSupplements) {
             NavigationStack {
                 SupplementCheckList(day: day)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fertig") { showsSupplements = false } } }
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Fertig", systemImage: "checkmark") { showsSupplements = false }.labelStyle(.iconOnly) } }
             }
         }
     }

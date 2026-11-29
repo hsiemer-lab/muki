@@ -63,7 +63,7 @@ struct ExplanationSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fertig") { dismiss() }
+                    Button("Fertig", systemImage: "checkmark") { dismiss() }.labelStyle(.iconOnly)
                 }
             }
         }

@@ -5,8 +5,14 @@ import SwiftUI
 /// Essen-Tab: Tagebuch nach Mahlzeiten, Tag wechseln per Wischen oder Pfeilen.
 struct FoodDiaryView: View {
     @State private var day = DayKey(.now, calendar: .current)
-    @State private var addingMeal: MealType?
-    @State private var showsAdd = false
+    /// Eigenes Objekt je Öffnen: `sheet(item:)` übergibt die gewählte Mahlzeit zuverlässig
+    /// (bei `sheet(isPresented:)` kam manchmal noch der alte Wert an → „Snacks“).
+    @State private var addRequest: AddRequest?
+
+    struct AddRequest: Identifiable {
+        let id = UUID()
+        let meal: MealType?
+    }
 
     private var calendar: Calendar { .current }
     private var today: DayKey { DayKey(.now, calendar: calendar) }
@@ -14,22 +20,20 @@ struct FoodDiaryView: View {
     var body: some View {
         NavigationStack {
             DayJournal(day: day, onAdd: { meal in
-                addingMeal = meal
-                showsAdd = true
+                addRequest = AddRequest(meal: meal)
             })
             .id(day)
             .safeAreaInset(edge: .top, spacing: 0) { dayBar }
             .overlay(alignment: .bottomTrailing) {
                 AddFoodButton {
-                    addingMeal = nil
-                    showsAdd = true
+                    addRequest = AddRequest(meal: nil)
                 }
                 .padding()
             }
             .navigationTitle("Essen")
             .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showsAdd) {
-                AddFoodSheet(day: day, meal: addingMeal)
+            .sheet(item: $addRequest) { request in
+                AddFoodSheet(day: day, meal: request.meal)
             }
         }
     }

@@ -207,7 +207,7 @@ struct SupplementListView: View {
         }
         .navigationTitle("Meine Supplements")
         .toolbar {
-            ToolbarItem(placement: .cancellationAction) { Button("Fertig") { dismiss() } }
+            ToolbarItem(placement: .cancellationAction) { Button("Fertig", systemImage: "checkmark") { dismiss() }.labelStyle(.iconOnly) }
             ToolbarItem(placement: .primaryAction) {
                 Button("Neu", systemImage: "plus") { creating = true }
             }

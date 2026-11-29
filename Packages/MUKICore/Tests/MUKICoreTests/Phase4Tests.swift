@@ -111,3 +111,18 @@ struct GymCheckInTests {
         #expect(!GymCheckIn.shouldNotify(now: now, lastNotified: nil, hasWorkoutToday: true, calendar: calendar))
     }
 }
+
+@Suite("Mahlzeit nach Tageszeit (Plus-Button)")
+struct MainMealTests {
+    @Test("Nie Snack: Nachmittag → Mittag, spät abends und nachts → Abend")
+    func mainMeal() {
+        let windows = MealTimeWindows.standard
+        #expect(windows.mainMeal(atMinute: 7 * 60) == .breakfast)
+        #expect(windows.mainMeal(atMinute: 12 * 60) == .lunch)
+        #expect(windows.mainMeal(atMinute: 15 * 60 + 30) == .lunch)
+        #expect(windows.mainMeal(atMinute: 19 * 60) == .dinner)
+        #expect(windows.mainMeal(atMinute: 22 * 60 + 30) == .dinner)
+        #expect(windows.mainMeal(atMinute: 2 * 60) == .dinner)
+        #expect(windows.meal(atMinute: 22 * 60 + 30) == .snack) // Zuordnung nachgetragener Einträge bleibt
+    }
+}
