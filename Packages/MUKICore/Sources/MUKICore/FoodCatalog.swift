@@ -141,11 +141,21 @@ public enum FoodCatalog {
         .init(id: "Aperol Spritz", de: "Aperol Spritz", en: "Aperol spritz", category: .drink, per100g: Nutrients(kcal: 72.0, proteinGrams: 0.0, carbsGrams: 6.8, fatGrams: 0.0, alcoholGrams: 6.5), portion: .init(de: "1 Glas (0,2 l)", en: "1 glass (0.2 l)", grams: 200.0), synonyms: ["Spritz"]),
         .init(id: "Gin Tonic", de: "Gin Tonic", en: "Gin and tonic", category: .drink, per100g: Nutrients(kcal: 69.0, proteinGrams: 0.0, carbsGrams: 6.8, fatGrams: 0.0, alcoholGrams: 5.9), portion: .init(de: "1 Glas (0,2 l)", en: "1 glass (0.2 l)", grams: 200.0), synonyms: []),
         .init(id: "Schnaps (40 %)", de: "Schnaps (40 %)", en: "Spirits (40 %)", category: .drink, per100g: Nutrients(kcal: 221.0, proteinGrams: 0.0, carbsGrams: 0.0, fatGrams: 0.0, alcoholGrams: 31.6), portion: .init(de: "1 Glas (2 cl)", en: "1 shot (2 cl)", grams: 20.0), synonyms: ["Schnaps", "Wodka", "Korn"]),
-        .init(id: "Cola", de: "Cola", en: "Cola", category: .drink, per100g: Nutrients(kcal: 42.0, proteinGrams: 0.0, carbsGrams: 10.6, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,33 l)", en: "1 can (0.33 l)", grams: 330.0), synonyms: []),
-        .init(id: "Cola Zero", de: "Cola Zero", en: "Cola zero", category: .drink, per100g: Nutrients(kcal: 0.3, proteinGrams: 0.0, carbsGrams: 0.0, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,33 l)", en: "1 can (0.33 l)", grams: 330.0), synonyms: ["Cola light"]),
+        .init(id: "Cola", de: "Cola", en: "Cola", category: .drink, per100g: Nutrients(kcal: 42.0, proteinGrams: 0.0, carbsGrams: 10.6, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,33 l)", en: "1 can (0.33 l)", grams: 330.0), synonyms: ["Coca-Cola", "Pepsi"]),
+        .init(id: "Cola Zero", de: "Cola Zero", en: "Cola zero", category: .drink, per100g: Nutrients(kcal: 0.3, proteinGrams: 0.0, carbsGrams: 0.0, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,33 l)", en: "1 can (0.33 l)", grams: 330.0), synonyms: ["Cola light", "Coke Zero", "Coca-Cola Zero", "Pepsi Max"]),
         .init(id: "Orangensaft", de: "Orangensaft", en: "Orange juice", category: .drink, per100g: Nutrients(kcal: 42.0, proteinGrams: 0.7, carbsGrams: 9.8, fatGrams: 0.2, alcoholGrams: nil), portion: .init(de: "1 Glas (0,2 l)", en: "1 glass (0.2 l)", grams: 200.0), synonyms: ["O-Saft"]),
         .init(id: "Apfelschorle", de: "Apfelschorle", en: "Apple spritzer", category: .drink, per100g: Nutrients(kcal: 24.0, proteinGrams: 0.1, carbsGrams: 5.6, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Glas (0,3 l)", en: "1 glass (0.3 l)", grams: 300.0), synonyms: ["Schorle"]),
         .init(id: "Cappuccino", de: "Cappuccino", en: "Cappuccino", category: .drink, per100g: Nutrients(kcal: 33.0, proteinGrams: 1.9, carbsGrams: 2.6, fatGrams: 1.6, alcoholGrams: nil), portion: .init(de: "1 Tasse", en: "1 cup", grams: 200.0), synonyms: []),
+        .init(id: "Wasser", de: "Wasser", en: "Water", category: .drink, per100g: Nutrients(kcal: 0.0, proteinGrams: 0.0, carbsGrams: 0.0, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Glas (0,25 l)", en: "1 glass (0.25 l)", grams: 250.0), synonyms: ["Mineralwasser", "Sprudel", "Leitungswasser"]),
+        .init(id: "Kaffee (schwarz)", de: "Kaffee (schwarz)", en: "Coffee (black)", category: .drink, per100g: Nutrients(kcal: 2.0, proteinGrams: 0.3, carbsGrams: 0.0, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Tasse (0,2 l)", en: "1 cup (0.2 l)", grams: 200.0), synonyms: ["Kaffee", "Filterkaffee", "Americano", "Espresso"]),
+        .init(id: "Tee (ungesüßt)", de: "Tee (ungesüßt)", en: "Tea (unsweetened)", category: .drink, per100g: Nutrients(kcal: 1.0, proteinGrams: 0.0, carbsGrams: 0.2, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Tasse (0,25 l)", en: "1 cup (0.25 l)", grams: 250.0), synonyms: ["Tee", "Grüner Tee", "Kräutertee"]),
+        .init(id: "Latte Macchiato", de: "Latte Macchiato", en: "Latte macchiato", category: .drink, per100g: Nutrients(kcal: 34.0, proteinGrams: 2.5, carbsGrams: 3.6, fatGrams: 1.1, alcoholGrams: nil), portion: .init(de: "1 Glas (0,3 l)", en: "1 glass (0.3 l)", grams: 300.0), synonyms: ["Latte", "Milchkaffee"]),
+        .init(id: "Energy Drink", de: "Energy Drink", en: "Energy drink", category: .drink, per100g: Nutrients(kcal: 45.0, proteinGrams: 0.0, carbsGrams: 11.0, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,25 l)", en: "1 can (0.25 l)", grams: 250.0), synonyms: ["Red Bull", "Monster"]),
+        .init(id: "Energy Drink zuckerfrei", de: "Energy Drink zuckerfrei", en: "Energy drink sugar-free", category: .drink, per100g: Nutrients(kcal: 3.0, proteinGrams: 0.0, carbsGrams: 0.0, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,25 l)", en: "1 can (0.25 l)", grams: 250.0), synonyms: ["Red Bull Zero", "Monster Ultra"]),
+        .init(id: "Eistee", de: "Eistee", en: "Iced tea", category: .drink, per100g: Nutrients(kcal: 27.0, proteinGrams: 0.0, carbsGrams: 6.8, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Flasche (0,5 l)", en: "1 bottle (0.5 l)", grams: 500.0), synonyms: ["Ice Tea", "Eistee Pfirsich"]),
+        .init(id: "Limonade", de: "Limonade", en: "Lemonade / soda", category: .drink, per100g: Nutrients(kcal: 38.0, proteinGrams: 0.0, carbsGrams: 9.4, fatGrams: 0.0, alcoholGrams: nil), portion: .init(de: "1 Dose (0,33 l)", en: "1 can (0.33 l)", grams: 330.0), synonyms: ["Fanta", "Sprite", "Spezi", "Limo"]),
+        .init(id: "Kokoswasser", de: "Kokoswasser", en: "Coconut water", category: .drink, per100g: Nutrients(kcal: 19.0, proteinGrams: 0.7, carbsGrams: 3.7, fatGrams: 0.2, alcoholGrams: nil), portion: .init(de: "1 Packung (0,33 l)", en: "1 carton (0.33 l)", grams: 330.0), synonyms: []),
+        .init(id: "Haferdrink", de: "Haferdrink", en: "Oat drink", category: .drink, per100g: Nutrients(kcal: 46.0, proteinGrams: 1.0, carbsGrams: 6.6, fatGrams: 1.5, alcoholGrams: nil), portion: .init(de: "1 Glas (0,2 l)", en: "1 glass (0.2 l)", grams: 200.0), synonyms: ["Hafermilch", "Oatly"]),
     ]
 
     public static var all: [CatalogFood] { foods + drinks }
@@ -169,6 +179,13 @@ public enum FoodCatalog {
             return best.map { (food, $0) }
         }
         return scored.sorted { ($0.1, $0.0.de) < ($1.1, $1.0.de) }.prefix(limit).map(\.0)
+    }
+
+    /// Suche für Getränke: Getränke zuerst, dann übrige Treffer (z. B. Milch).
+    public static func drinkSearch(_ query: String, limit: Int = 6) -> [CatalogFood] {
+        let results = search(query, limit: 40)
+        let drinksFirst = results.filter { $0.category == .drink } + results.filter { $0.category != .drink }
+        return Array(drinksFirst.prefix(limit))
     }
 
     /// Kleinbuchstaben, ohne Akzente/Umlaute-Unterschiede („Brötchen“ = „brotchen“).

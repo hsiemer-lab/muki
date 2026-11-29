@@ -337,3 +337,15 @@ struct TrainingDayTests {
         #expect(balance.trainingDayAdjustmentKcal == 150)
     }
 }
+
+@Suite("Getränkesuche")
+struct DrinkSearchTests {
+    @Test("Getränke zuerst, Synonyme wie Coke Zero")
+    func search() {
+        #expect(FoodCatalog.drinkSearch("Coke Zero").first?.de == "Cola Zero")
+        #expect(FoodCatalog.drinkSearch("Wasser").first?.de == "Wasser")
+        #expect(FoodCatalog.drinkSearch("Kaffee").first?.de == "Kaffee (schwarz)")
+        #expect(FoodCatalog.drinkSearch("Milch").allSatisfy { !$0.de.isEmpty })
+        #expect(FoodCatalog.drinkSearch("Latte").first?.de == "Latte Macchiato")
+    }
+}

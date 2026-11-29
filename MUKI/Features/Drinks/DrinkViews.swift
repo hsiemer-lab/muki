@@ -296,11 +296,47 @@ struct DrinkEditor: View {
     @State private var countsAsFluid = true
     @State private var symbol: DrinkSymbol = .water
     @State private var loaded = false
+    @Environment(\.foodLookup) private var lookup
+    @Environment(\.foodAI) private var ai
+    @Query(sort: \FoodItem.name) private var myFoods: [FoodItem]
+    /// Gewählte Nährwerte pro 100 ml – damit sich die Werte mit der Portion mitrechnen.
+    @State private var per100: Nutrients?
+    @State private var valueSource: String?
+    /// Name, zu dem zuletzt Werte übernommen wurden (dann keine Vorschläge mehr, bis der Name geändert wird).
+    @State private var pickedName: String?
+    @State private var onlineResults: [FoodProductData] = []
+    @State private var searching = false
+    @State private var searchMessage: String?
+
+    private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
+    private var showsSuggestions: Bool { trimmedName.count >= 2 && trimmedName != pickedName }
+
+    private var catalogMatches: [CatalogFood] { FoodCatalog.drinkSearch(trimmedName) }
+
+    private var ownMatches: [FoodItem] {
+        myFoods.filter { $0.name.localizedCaseInsensitiveContains(trimmedName) && $0.source != .drink }.prefix(3).map { $0 }
+    }
 
     var body: some View {
         Form {
             Section {
                 TextField("Name, z. B. Wasser", text: $name)
+                    .onChange(of: name) { _, newValue in
+                        if newValue.trimmingCharacters(in: .whitespaces) != pickedName {
+                            onlineResults = []
+                            searchMessage = nil
+                        }
+                    }
+                if let valueSource, !showsSuggestions {
+                    Label(valueSource, systemImage: "checkmark.circle.fill")
+                        .font(.caption)
+                        .foregroundStyle(Theme.accent)
+                }
+            }
+            if showsSuggestions {
+                suggestionSection
+            }
+            Section {
                 Picker("Symbol", selection: $symbol) {
                     ForEach(DrinkSymbol.allCases) { item in
                         Image(systemName: item.systemImage).foregroundStyle(item.color).tag(item)
@@ -308,6 +344,7 @@ struct DrinkEditor: View {
                 }
                 .pickerStyle(.segmented)
                 numberRow("Portion", unit: "ml", value: $servingMl)
+                    .onChange(of: servingMl) { _, _ in applyPer100() }
                 Toggle("Zählt zur Trinkmenge", isOn: $countsAsFluid)
             } footer: {
                 Text("Portion = ein Glas, eine Tasse oder eine Dose. Alkoholische Getränke am besten nicht zur Trinkmenge zählen.")
@@ -320,7 +357,7 @@ struct DrinkEditor: View {
             } header: {
                 Text("Pro Portion")
             } footer: {
-                Text("Wasser: alles 0. Kaffee schwarz: ca. 4 kcal. Mit Milch oder Zucker entsprechend mehr – steht auf der Packung oder in der Suche („Cappuccino“).")
+                Text("Werden automatisch ausgefüllt, wenn du oben ein Getränk aus den Vorschlägen wählst, und rechnen sich mit der Portion mit. Du kannst sie jederzeit selbst ändern.")
             }
         }
         .navigationTitle(drink == nil ? String(localized: "Neues Getränk") : String(localized: "Getränk"))
@@ -333,6 +370,115 @@ struct DrinkEditor: View {
             }
         }
         .onAppear(perform: load)
+    }
+
+    // MARK: - Vorschläge
+
+    @ViewBuilder
+    private var suggestionSection: some View {
+        Section {
+            ForEach(catalogMatches) { food in
+                Button { pick(name: food.name(languageCode: FoodSources.languageCode), per100: food.per100g, portion: food.portion?.grams, alcoholic: food.isAlcoholic, source: String(localized: "Werte aus der MUKI-Basisliste")) } label: {
+                    CatalogFoodRow(food: food)
+                }
+                .buttonStyle(.plain)
+            }
+            ForEach(ownMatches) { item in
+                Button { pick(name: item.name, per100: item.per100g, portion: item.servingGrams, alcoholic: item.isAlcoholic, source: String(localized: "Werte aus deinen Lebensmitteln")) } label: {
+                    FoodItemRow(item: item)
+                }
+                .buttonStyle(.plain)
+            }
+            ForEach(onlineResults, id: \.barcode) { product in
+                Button {
+                    if let per100 = product.per100g {
+                        pick(name: product.brand.map { "\(product.name) (\($0))" } ?? product.name, per100: per100, portion: product.servingGrams, alcoholic: false, source: String(localized: "Werte von Open Food Facts"))
+                    }
+                } label: { ProductRow(product: product) }
+                .buttonStyle(.plain)
+            }
+            Button(action: searchOnline) {
+                HStack {
+                    Label("Markenprodukte online suchen", systemImage: "magnifyingglass")
+                    if searching { Spacer(); ProgressView() }
+                }
+            }
+            .disabled(searching)
+            Button(action: estimateWithAI) {
+                Label("Mit KI schätzen", systemImage: "sparkles")
+            }
+            .disabled(searching)
+            if let searchMessage {
+                Text(searchMessage).font(.footnote).foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Nährwerte automatisch übernehmen")
+        } footer: {
+            Text("Tippe auf ein Getränk – Kalorien und Nährwerte werden für deine Portion ausgefüllt.")
+        }
+    }
+
+    private func pick(name pickedTitle: String, per100 values: Nutrients, portion: Double?, alcoholic: Bool, source: String) {
+        name = pickedTitle
+        pickedName = pickedTitle.trimmingCharacters(in: .whitespaces)
+        per100 = values
+        valueSource = source
+        if let portion, portion > 0 { servingMl = portion }
+        countsAsFluid = !alcoholic
+        symbol = Self.guessSymbol(for: pickedTitle, alcoholic: alcoholic)
+        applyPer100()
+    }
+
+    /// Werte pro Portion aus den Werten pro 100 ml.
+    private func applyPer100() {
+        guard let per100, servingMl > 0 else { return }
+        let portion = per100.scaled(by: servingMl / 100)
+        kcal = (portion.kcal * 10).rounded() / 10
+        protein = (portion.proteinGrams * 10).rounded() / 10
+        carbs = (portion.carbsGrams * 10).rounded() / 10
+        fat = (portion.fatGrams * 10).rounded() / 10
+    }
+
+    private func searchOnline() {
+        let query = trimmedName
+        searching = true
+        searchMessage = nil
+        Task {
+            defer { searching = false }
+            do {
+                onlineResults = Array(try await lookup.search(query: query).prefix(6))
+                if onlineResults.isEmpty { searchMessage = String(localized: "Keine Produkte mit vollständigen Nährwerten gefunden.") }
+            } catch {
+                searchMessage = error.localizedDescription
+            }
+        }
+    }
+
+    private func estimateWithAI() {
+        let query = trimmedName
+        searching = true
+        searchMessage = nil
+        Task {
+            defer { searching = false }
+            do {
+                let estimate = try await ai.estimatePer100g(food: query)
+                let (values, _) = SuggestionReview.sanitize(per100g: estimate.portion)
+                pick(name: query, per100: values, portion: nil, alcoholic: false, source: String(localized: "KI-Schätzung – bitte prüfen"))
+            } catch {
+                searchMessage = error.localizedDescription
+            }
+        }
+    }
+
+    static func guessSymbol(for name: String, alcoholic: Bool) -> DrinkSymbol {
+        let text = name.lowercased()
+        if alcoholic { return .glass }
+        if text.contains("wasser") || text.contains("water") { return .water }
+        if ["kaffee", "coffee", "latte", "cappuccino", "espresso"].contains { text.contains($0) } { return .coffee }
+        if text.contains("tee") || text.contains("tea") { return .tea }
+        if ["saft", "juice", "schorle"].contains { text.contains($0) } { return .juice }
+        if ["cola", "coke", "limo", "fanta", "sprite", "energy", "pepsi", "spezi"].contains { text.contains($0) } { return .can }
+        return .bottle
     }
 
     private func numberRow(_ title: String, unit: String, value: Binding<Double>) -> some View {
@@ -353,6 +499,7 @@ struct DrinkEditor: View {
         loaded = true
         guard let drink else { return }
         name = drink.name
+        pickedName = drink.name
         servingMl = drink.servingMl
         kcal = drink.kcalPerServing
         protein = drink.proteinPerServing

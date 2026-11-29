@@ -3969,6 +3969,16 @@
         }
       }
     },
+    "KI-Schätzung – bitte prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI estimate – please check"
+          }
+        }
+      }
+    },
     "KI-Vorschlag – bitte prüfen": {
       "localizations": {
         "en": {
@@ -4671,6 +4681,16 @@
         }
       }
     },
+    "Markenprodukte online suchen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search branded products online"
+          }
+        }
+      }
+    },
     "Maximalpuls geschätzt nach Tanaka (208 − 0,7 × Alter). Krafttraining zählt hier nur, soweit der Puls steigt – die WHO empfiehlt es zusätzlich an 2 Tagen pro Woche.": {
       "localizations": {
         "en": {
@@ -4858,6 +4878,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minutes over the last 7 days in which your heart rate was in the moderate or vigorous range – from all heart rate readings, not just workouts."
+          }
+        }
+      }
+    },
+    "Mit KI schätzen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimate with AI"
           }
         }
       }
@@ -5469,6 +5499,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nutrition"
+          }
+        }
+      }
+    },
+    "Nährwerte automatisch übernehmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in nutrition automatically"
           }
         }
       }
@@ -7019,6 +7059,16 @@
         }
       }
     },
+    "Tippe auf ein Getränk – Kalorien und Nährwerte werden für deine Portion ausgefüllt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a drink – calories and nutrients are filled in for your serving."
+          }
+        }
+      }
+    },
     "Tippe unten auf „Übung hinzufügen“.": {
       "localizations": {
         "en": {
@@ -7723,16 +7773,6 @@
         }
       }
     },
-    "Wasser: alles 0. Kaffee schwarz: ca. 4 kcal. Mit Milch oder Zucker entsprechend mehr – steht auf der Packung oder in der Suche („Cappuccino“).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Water: all 0. Black coffee: about 4 kcal. With milk or sugar correspondingly more – it's on the package or in the search (“Cappuccino”)."
-          }
-        }
-      }
-    },
     "Watson et al. 2015 (AASM/SRS) · Hirshkowitz et al. 2015 (NSF) · Phillips et al. 2017 · Windred et al. 2024": {},
     "Wdh.": {
       "localizations": {
@@ -7794,6 +7834,16 @@
         }
       }
     },
+    "Werden automatisch ausgefüllt, wenn du oben ein Getränk aus den Vorschlägen wählst, und rechnen sich mit der Portion mit. Du kannst sie jederzeit selbst ändern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filled in automatically when you choose a drink from the suggestions above, and updated with the serving size. You can change them anytime."
+          }
+        }
+      }
+    },
     "Werte": {
       "localizations": {
         "en": {
@@ -7814,6 +7864,26 @@
         }
       }
     },
+    "Werte aus deinen Lebensmitteln": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Values from your foods"
+          }
+        }
+      }
+    },
+    "Werte aus der MUKI-Basisliste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Values from the MUKI basic list"
+          }
+        }
+      }
+    },
     "Werte bitte prüfen": {
       "localizations": {
         "en": {
@@ -7830,6 +7900,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Values from different machines are shown separately because they aren't comparable."
+          }
+        }
+      }
+    },
+    "Werte von Open Food Facts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Values from Open Food Facts"
           }
         }
       }
