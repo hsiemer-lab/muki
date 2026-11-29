@@ -10,13 +10,16 @@ public struct Nutrients: Sendable, Equatable, Codable, Hashable {
     public var fatGrams: Double
     /// Ballaststoffe; optional, weil viele Datenbankeinträge sie nicht angeben.
     public var fiberGrams: Double?
+    /// Alkohol (7 kcal/g) – in `kcal` bereits enthalten, aber kein Makronährstoff.
+    public var alcoholGrams: Double?
 
-    public init(kcal: Double, proteinGrams: Double, carbsGrams: Double, fatGrams: Double, fiberGrams: Double? = nil) {
+    public init(kcal: Double, proteinGrams: Double, carbsGrams: Double, fatGrams: Double, fiberGrams: Double? = nil, alcoholGrams: Double? = nil) {
         self.kcal = kcal
         self.proteinGrams = proteinGrams
         self.carbsGrams = carbsGrams
         self.fatGrams = fatGrams
         self.fiberGrams = fiberGrams
+        self.alcoholGrams = alcoholGrams
     }
 
     public static let zero = Nutrients(kcal: 0, proteinGrams: 0, carbsGrams: 0, fatGrams: 0)
@@ -28,7 +31,8 @@ public struct Nutrients: Sendable, Equatable, Codable, Hashable {
             proteinGrams: proteinGrams * factor,
             carbsGrams: carbsGrams * factor,
             fatGrams: fatGrams * factor,
-            fiberGrams: fiberGrams.map { $0 * factor }
+            fiberGrams: fiberGrams.map { $0 * factor },
+            alcoholGrams: alcoholGrams.map { $0 * factor }
         )
     }
 
@@ -37,12 +41,17 @@ public struct Nutrients: Sendable, Equatable, Codable, Hashable {
         case (nil, nil): nil
         case let (left, right): (left ?? 0) + (right ?? 0)
         }
+        let alcohol: Double? = switch (lhs.alcoholGrams, rhs.alcoholGrams) {
+        case (nil, nil): nil
+        case let (left, right): (left ?? 0) + (right ?? 0)
+        }
         return Nutrients(
             kcal: lhs.kcal + rhs.kcal,
             proteinGrams: lhs.proteinGrams + rhs.proteinGrams,
             carbsGrams: lhs.carbsGrams + rhs.carbsGrams,
             fatGrams: lhs.fatGrams + rhs.fatGrams,
-            fiberGrams: fiber
+            fiberGrams: fiber,
+            alcoholGrams: alcohol
         )
     }
 }
@@ -121,11 +130,11 @@ public struct MealTimeWindows: Sendable, Equatable, Codable {
 
 /// Prüft Nährwertangaben (z. B. aus Open Food Facts) mit den Atwater-Faktoren.
 ///
-/// Erwartete Energie = 4·Eiweiß + 4·Kohlenhydrate + 9·Fett (+ 2·Ballaststoffe, EU-Kennzeichnung).
+/// Erwartete Energie = 4·Eiweiß + 4·Kohlenhydrate + 9·Fett (+ 2·Ballaststoffe, EU-Kennzeichnung, + 7·Alkohol).
 /// Weicht die angegebene Energie um mehr als 15 % ab, wird der Eintrag markiert.
 /// Kleine absolute Abweichungen (≤ 15 kcal/100 g) gelten immer als plausibel, damit
 /// sehr energiearme Lebensmittel (Gemüse, Getränke) nicht ständig auffallen.
-/// Alkohol (7 kcal/g) und Zuckeralkohole fehlen in den Daten – entsprechende Produkte können auffallen.
+/// Alkohol wird mitgerechnet, wenn er angegeben ist; Zuckeralkohole fehlen in den Daten – solche Produkte können auffallen.
 public enum NutritionPlausibility {
     public static let relativeTolerance = 0.15
     public static let absoluteToleranceKcal = 15.0
@@ -150,15 +159,17 @@ public enum NutritionPlausibility {
 
     public static func expectedKcal(_ nutrients: Nutrients) -> Double {
         4 * nutrients.proteinGrams + 4 * nutrients.carbsGrams + 9 * nutrients.fatGrams + 2 * (nutrients.fiberGrams ?? 0)
+            + 7 * (nutrients.alcoholGrams ?? 0)
     }
 
     /// Prüft Werte **pro 100 g**.
     public static func check(per100g nutrients: Nutrients) -> Result {
         var issues: [Issue] = []
-        let values = [nutrients.kcal, nutrients.proteinGrams, nutrients.carbsGrams, nutrients.fatGrams, nutrients.fiberGrams ?? 0]
+        let values: [Double] = [nutrients.kcal, nutrients.proteinGrams, nutrients.carbsGrams, nutrients.fatGrams, nutrients.fiberGrams ?? 0, nutrients.alcoholGrams ?? 0]
         if values.contains(where: { $0 < 0 }) { issues.append(.negativeValue) }
 
         let macroGrams = nutrients.proteinGrams + nutrients.carbsGrams + nutrients.fatGrams + (nutrients.fiberGrams ?? 0)
+            + (nutrients.alcoholGrams ?? 0)
         // Kleine Toleranz für Rundungen auf Etiketten.
         if macroGrams > 102 { issues.append(.macrosExceedWeight(totalGrams: macroGrams)) }
 

@@ -68,6 +68,37 @@ public enum OpenFoodFactsParser {
         return (10 - sum % 10) % 10 == check
     }
 
+    /// Volltextsuche (z. B. „Mandarine“, „Skyr“). Open Food Facts erlaubt nur wenige Suchanfragen
+    /// pro Minute – deshalb sucht MUKI erst, wenn du die Suche abschickst.
+    public static func searchURL(query: String, pageSize: Int = 20) -> URL? {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.count >= 2 else { return nil }
+        var components = URLComponents(string: "https://world.openfoodfacts.org/cgi/search.pl")
+        components?.queryItems = [
+            URLQueryItem(name: "search_terms", value: trimmed),
+            URLQueryItem(name: "search_simple", value: "1"),
+            URLQueryItem(name: "action", value: "process"),
+            URLQueryItem(name: "json", value: "1"),
+            URLQueryItem(name: "lc", value: "de"),
+            URLQueryItem(name: "page_size", value: String(pageSize)),
+            URLQueryItem(name: "fields", value: requestedFields.joined(separator: ",")),
+        ]
+        return components?.url
+    }
+
+    /// Treffer einer Suche – nur Produkte mit vollständigen Nährwerten und Barcode.
+    public static func parseSearch(_ data: Data) throws -> [FoodProductData] {
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            throw ParseError.invalidJSON
+        }
+        let products = root["products"] as? [[String: Any]] ?? []
+        return products.compactMap { product in
+            guard let code = product["code"] as? String, !code.isEmpty else { return nil }
+            let parsed = parseProduct(product, fallbackBarcode: code)
+            return parsed.per100g == nil ? nil : parsed
+        }
+    }
+
     /// `nil`, wenn das Produkt nicht gefunden wurde (`status` 0).
     public static func parse(_ data: Data, barcode: String) throws -> FoodProductData? {
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
@@ -75,6 +106,10 @@ public enum OpenFoodFactsParser {
         }
         if let status = number(root["status"]), status == 0 { return nil }
         guard let product = root["product"] as? [String: Any] else { return nil }
+        return parseProduct(product, fallbackBarcode: (root["code"] as? String) ?? barcode)
+    }
+
+    static func parseProduct(_ product: [String: Any], fallbackBarcode barcode: String) -> FoodProductData {
 
         let name = [product["product_name_de"], product["product_name"], product["generic_name_de"]]
             .compactMap { ($0 as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -106,7 +141,7 @@ public enum OpenFoodFactsParser {
         let servingLabel = (product["serving_size"] as? String).flatMap { $0.isEmpty ? nil : $0 }
 
         return FoodProductData(
-            barcode: (product["code"] as? String) ?? (root["code"] as? String) ?? barcode,
+            barcode: (product["code"] as? String) ?? barcode,
             name: name,
             brand: brand,
             per100g: per100g,
