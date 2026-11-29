@@ -17,7 +17,7 @@ struct PortionView: View {
     @State private var saved = false
 
     init(item: FoodItem, meal: Binding<MealType>, date: Date, source: FoodEntrySource, onSaved: @escaping () -> Void) {
-        self.item = item
+        _item = Bindable(item)
         self._meal = meal
         self.date = date
         self.source = source
@@ -96,7 +96,7 @@ struct EntryEditView: View {
     @State private var confirmDelete = false
 
     init(entry: FoodEntry) {
-        self.entry = entry
+        _entry = Bindable(entry)
         _grams = State(initialValue: entry.grams)
         _meal = State(initialValue: entry.meal)
         _date = State(initialValue: entry.date)

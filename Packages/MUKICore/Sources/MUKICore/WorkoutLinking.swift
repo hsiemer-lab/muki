@@ -1,6 +1,6 @@
 import Foundation
 
-/// Ein Workout aus Apple Health (z. B. von Polar), reduziert auf das, was die Verknüpfung braucht.
+/// Ein Workout aus Apple Health (von einem beliebigen Tracker: Polar, Whoop, Apple Watch, Garmin …), reduziert auf das, was die Verknüpfung braucht.
 public struct ExternalWorkout: Sendable, Equatable, Identifiable {
     public let id: UUID
     public let start: Date
@@ -8,7 +8,7 @@ public struct ExternalWorkout: Sendable, Equatable, Identifiable {
     /// Aktiver Verbrauch laut Gerät.
     public let activeKcal: Double?
     public let averageHeartRate: Double?
-    /// Name der Quelle (z. B. „Polar Flow“).
+    /// Name der Quelle (z. B. „Polar Flow“, „WHOOP“).
     public let sourceName: String
     /// `true`, wenn das Workout von MUKI selbst geschrieben wurde.
     public let isFromThisApp: Bool
@@ -32,9 +32,11 @@ public struct ExternalWorkout: Sendable, Equatable, Identifiable {
 /// Verknüpft ein MUKI-Trainingsprotokoll mit einem Workout aus Apple Health.
 ///
 /// Regel: Die zeitliche Überschneidung muss mindestens 50 % der **kürzeren** der beiden Dauern betragen.
-/// So passt es auch, wenn die Polar-Aufzeichnung etwas später startet oder früher endet als das Protokoll.
+/// So passt es auch, wenn die Tracker-Aufzeichnung etwas später startet oder früher endet als das Protokoll.
 /// Workouts unter 5 Minuten werden ignoriert (z. B. versehentlich gestartete Aufzeichnungen).
-/// Bei mehreren Kandidaten gewinnt die größte Überschneidung.
+/// Bei mehreren Kandidaten gewinnt die bevorzugte Quelle (z. B. „Whoop“, wenn mehrere Tracker
+/// dasselbe Training aufzeichnen), danach die größte Überschneidung.
+/// Die Quelle ist beliebig: alles, was Workouts nach Apple Health schreibt (Polar, Whoop, Apple Watch, Garmin …).
 public enum WorkoutMatcher {
     public static let minimumOverlapFraction = 0.5
     public static let minimumWorkoutDuration: TimeInterval = 5 * 60
@@ -49,23 +51,28 @@ public enum WorkoutMatcher {
         return overlap(log, workout) / shorter
     }
 
-    public static func bestMatch(logStart: Date, logEnd: Date, candidates: [ExternalWorkout]) -> ExternalWorkout? {
+    /// - Parameter preferredSource: Teil des Quellennamens (ohne Groß-/Kleinschreibung), z. B. „whoop“; `nil` = egal.
+    public static func bestMatch(
+        logStart: Date, logEnd: Date, candidates: [ExternalWorkout], preferredSource: String? = nil
+    ) -> ExternalWorkout? {
         guard logEnd > logStart else { return nil }
         let log = DateInterval(start: logStart, end: logEnd)
-        return candidates
+        let matching = candidates
             .filter { !$0.isFromThisApp && $0.duration >= minimumWorkoutDuration }
-            .map { ($0, overlapFraction(log: log, workout: DateInterval(start: $0.start, end: $0.end))) }
-            .filter { $0.1 >= minimumOverlapFraction }
-            .max { lhs, rhs in
-                overlap(log, DateInterval(start: lhs.0.start, end: lhs.0.end))
-                    < overlap(log, DateInterval(start: rhs.0.start, end: rhs.0.end))
-            }?.0
+            .filter { overlapFraction(log: log, workout: DateInterval(start: $0.start, end: $0.end)) >= minimumOverlapFraction }
+        let preferred = preferredSource.map { keyword in
+            matching.filter { $0.sourceName.localizedCaseInsensitiveContains(keyword) }
+        } ?? []
+        let pool = preferred.isEmpty ? matching : preferred
+        return pool.max { lhs, rhs in
+            overlap(log, DateInterval(start: lhs.start, end: lhs.end)) < overlap(log, DateInterval(start: rhs.start, end: rhs.end))
+        }
     }
 }
 
 /// Ob MUKI ein eigenes Krafttraining nach Apple Health schreiben soll.
 ///
-/// Polar überträgt Workouts oft erst später. Damit keine Duplikate entstehen, wartet MUKI nach
+/// Tracker-Apps übertragen Workouts oft erst später. Damit keine Duplikate entstehen, wartet MUKI nach
 /// Trainingsende eine Frist ab und schreibt nur, wenn bis dahin kein überlappendes Workout existiert.
 public enum StrengthWorkoutExport {
     public static let waitAfterEnd: TimeInterval = 2 * 3600
@@ -86,9 +93,12 @@ public enum StrengthWorkoutExport {
         logStart: Date,
         logEnd: Date,
         now: Date,
-        candidates: [ExternalWorkout]
+        candidates: [ExternalWorkout],
+        preferredSource: String? = nil
     ) -> Decision {
-        if let match = WorkoutMatcher.bestMatch(logStart: logStart, logEnd: logEnd, candidates: candidates) {
+        if let match = WorkoutMatcher.bestMatch(
+            logStart: logStart, logEnd: logEnd, candidates: candidates, preferredSource: preferredSource
+        ) {
             return alreadyHandled ? .nothing : .link(match)
         }
         guard enabled, !alreadyHandled else { return .nothing }

@@ -82,6 +82,6 @@ struct ExplanationSheet: View {
         ],
         formula: "Ziel = TDEE + Zielanpassung",
         notes: ["Schätzung, bis genug eigene Daten vorliegen."],
-        source: "Polar Loop 2 über Apple Health"
+        source: "Tracker über Apple Health"
     ))
 }

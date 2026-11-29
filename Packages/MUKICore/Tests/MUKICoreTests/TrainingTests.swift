@@ -308,3 +308,19 @@ struct MachineLoadTests {
         #expect(LoadIncrement.round(41, toStep: nil) == 41)
     }
 }
+
+@Suite("Tracker-unabhängige Verknüpfung")
+struct TrackerPreferenceTests {
+    let logStart = DayKey.at(0).date(hour: 18)
+
+    @Test("Bevorzugte Quelle gewinnt, auch bei kleinerer Überlappung")
+    func preferred() {
+        let end = logStart.addingTimeInterval(3600)
+        let watch = ExternalWorkout(id: UUID(), start: logStart, end: end, sourceName: "Apple Watch von Max")
+        let whoop = ExternalWorkout(id: UUID(), start: logStart.addingTimeInterval(600), end: end, sourceName: "WHOOP")
+        #expect(WorkoutMatcher.bestMatch(logStart: logStart, logEnd: end, candidates: [watch, whoop], preferredSource: "whoop") == whoop)
+        #expect(WorkoutMatcher.bestMatch(logStart: logStart, logEnd: end, candidates: [watch, whoop]) == watch)
+        // Bevorzugte Quelle nicht vorhanden → beste andere
+        #expect(WorkoutMatcher.bestMatch(logStart: logStart, logEnd: end, candidates: [watch], preferredSource: "garmin") == watch)
+    }
+}

@@ -262,3 +262,16 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 - **Zielkombination:** Mehrfachauswahl; „Nur Überblick“ und „Gewicht halten“ schließen Abnehmen/Muskelaufbau aus; Abnehmen + Muskelaufbau = Rekomposition.
 - **Akzentfarbe:** Grün (#0B7F45 hell, #3DD68C dunkel; Kontrast 5,1 : 1 bzw. 9 : 1). Über dem Ziel: Orange statt Rot. Zustände nie nur über Farbe.
 - **Einheit Energiedichte (Phase 3):** 7700 kcal/kg nicht starr verwenden, siehe RESEARCH.md §3.
+
+## 12. Entscheidungen (Stand Phase 2)
+
+- **Tracker offen:** Nicht nur Polar. Jedes Gerät, das Verbrauch und Workouts nach Apple Health schreibt (Polar, WHOOP, Apple Watch, Garmin, Fitbit, Oura …), funktioniert. Auswahl „Mein Fitness-Tracker“ in Onboarding/Einstellungen steuert Texte und welche Quelle bei doppelt aufgezeichneten Trainings bevorzugt wird. Weiterhin keine direkten Hersteller-APIs.
+- **Geräte im Studio:** Hersteller (Liste: Matrix, Technogym, Life Fitness, Hammer Strength, gym80, eGym …) + eigener Gerätename + Bauart (Steckgewicht, Scheiben, Kabelzug, Multipresse). Kabelzug mit Übersetzung 1:1 / 2:1 / 4:1, optional Gewichtsstufe und Leergewicht. Keine fest hinterlegten Modell-Kataloge.
+- **Verlauf & Progression je Übung + Gerät** (Gewichte verschiedener Geräte sind nicht vergleichbar). Protokolliert wird immer das angezeigte Gewicht. Steigerungsschritt richtet sich nach der Gerätestufe.
+- **Geräte-Einstellungen** (Sitz, Polster …) je Übung und Gerät, im Live-Training sichtbar.
+- **Bedienung für Einsteiger:** wenige Pflichtfelder, Standardwerte, Alltagssprache; RIR heißt „Reserve“ und ist standardmäßig aus.
+- **Mahlzeiten-Zeitfenster:** Frühstück 4:00–10:30, Mittag 10:30–14:30, Abend 17:00–21:30, sonst Snack (einstellbar).
+- **Krafttraining nach Apple Health schreiben:** standardmäßig aus; wenn an, erst 2 h nach Trainingsende und nur ohne überlappendes Tracker-Workout.
+- **Verknüpfung mit Tracker-Workout:** Überlappung ≥ 50 % der kürzeren Dauer, Workouts < 5 Min. ignoriert.
+- **Supersätze:** zwei (oder mehr) aufeinanderfolgende Übungen gruppiert, abwechselnd, Pause nach der Runde.
+- **Barcode nicht gefunden:** manuell anlegen, mit Barcode lokal gespeichert.

@@ -140,7 +140,7 @@ struct TodayView: View {
                 if let kcal = snapshot.balance.energyTodayCorrectedKcal {
                     BigValue(value: Fmt.kcal(kcal), caption: "bisher, Stand \(Fmt.time(snapshot.loadedAt))")
                 } else {
-                    Text("Noch keine Polar-Daten für heute").foregroundStyle(.secondary)
+                    Text("Noch keine Daten von \(AppSettings.tracker.displayName) für heute").foregroundStyle(.secondary)
                 }
                 if let tdee = snapshot.balance.tdee {
                     Button { explanation = TodayExplanations.tdee(snapshot.balance) } label: {
@@ -262,7 +262,7 @@ private struct MissingDataCard: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Noch keine Daten aus Apple Health", systemImage: "heart.text.square")
                     .font(.headline)
-                Text("Prüfe, ob Polar Flow und Withings mit Apple Health verbunden sind und MUKI Lesezugriff hat (Health-App → Profil → Apps → MUKI).")
+                Text("Prüfe, ob \(AppSettings.tracker.companionApp) und Withings mit Apple Health verbunden sind und MUKI Lesezugriff hat (Health-App → Profil → Apps → MUKI).")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                 Button("Health-App öffnen") {
