@@ -12,6 +12,8 @@ enum FoodItemSource: String, Codable, CaseIterable {
     case aiEstimate
     /// Supplement mit Nährwerten (z. B. Proteinpulver).
     case supplement
+    /// Getränk aus dem Getränkezähler.
+    case drink
 }
 
 /// Wie ein Eintrag erfasst wurde.
@@ -28,6 +30,8 @@ enum FoodEntrySource: String, Codable, CaseIterable {
     case template
     /// Abgehaktes Supplement mit Nährwerten.
     case supplement
+    /// Portion aus dem Getränkezähler.
+    case drink
 }
 
 /// Ein Lebensmittel mit Nährwerten pro 100 g (lokaler Katalog und Cache für Open Food Facts).
@@ -107,6 +111,7 @@ final class FoodItem {
         case .catalog: String(localized: "MUKI-Basisliste (Richtwerte)")
         case .aiEstimate: String(localized: "KI-Schätzung auf dem iPhone – bitte prüfen")
         case .supplement: String(localized: "Supplement")
+        case .drink: String(localized: "Getränkezähler")
         }
     }
 

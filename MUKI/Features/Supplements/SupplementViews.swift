@@ -362,7 +362,7 @@ struct SupplementEditor: View {
     }
 
     private func numberRow(_ title: String, unit: String, value: Binding<Double?>) -> some View {
-        LabeledContent(title) {
+        LabeledContent(LocalizedStringKey(title)) {
             HStack(spacing: 4) {
                 TextField("0", value: value, format: .number.precision(.fractionLength(0...1)).locale(Fmt.locale))
                     .keyboardType(.decimalPad)

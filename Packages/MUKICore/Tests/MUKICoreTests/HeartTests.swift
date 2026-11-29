@@ -65,3 +65,16 @@ struct ActivityGoalTests {
         #expect(summary.peaks(limit: 1).count == 1)
     }
 }
+
+@Suite("Trinkmenge")
+struct HydrationTests {
+    @Test("Summe in Litern, nicht zählende Getränke bleiben außen vor")
+    func summary() {
+        let result = Hydration.summary(portions: [(250, true), (250, true), (330, true), (200, false), (500, true)])
+        #expect(result.totalMilliliters == 1330)
+        #expect(result.liters == 1.33)
+        #expect(!result.reachedReference)
+        #expect(abs(result.progress - 1330.0 / 1500) < 1e-9)
+        #expect(Hydration.summary(portions: [(1600, true)]).reachedReference)
+    }
+}

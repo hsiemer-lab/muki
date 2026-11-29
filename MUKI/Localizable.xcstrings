@@ -103,6 +103,8 @@
         }
       }
     },
+    "%@ ml": {},
+    "%@ ml · %@": {},
     "%@ von %@ %@": {
       "localizations": {
         "en": {
@@ -317,6 +319,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 year"
+          }
+        }
+      }
+    },
+    "1 Portion (%@ ml)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 serving (%@ ml)"
           }
         }
       }
@@ -963,6 +975,16 @@
         }
       }
     },
+    "Ballaststoffe (optional)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiber (optional)"
+          }
+        }
+      }
+    },
     "Barcode": {},
     "Barcode scannen": {
       "localizations": {
@@ -1134,6 +1156,16 @@
         }
       }
     },
+    "Bis zu 3 Getränke für den Zähler auf „Heute“. Kalorien und Nährwerte pro Portion zählen gleich in deine Tagesbilanz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 3 drinks for the counter on “Today”. Calories and nutrients per serving count straight into your daily balance."
+          }
+        }
+      }
+    },
     "Bisher verbraucht (bis gestern)": {
       "localizations": {
         "en": {
@@ -1190,6 +1222,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Budget Mon–Sun"
+          }
+        }
+      }
+    },
+    "Cola Zero": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coke Zero"
           }
         }
       }
@@ -1784,6 +1826,16 @@
         }
       }
     },
+    "Eine Portion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One serving"
+          }
+        }
+      }
+    },
     "Einplanen": {
       "localizations": {
         "en": {
@@ -2191,6 +2243,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set manually in Settings."
+          }
+        }
+      }
+    },
+    "Fett": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fat"
           }
         }
       }
@@ -2617,12 +2679,42 @@
         }
       }
     },
+    "Getränk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink"
+          }
+        }
+      }
+    },
+    "Getränk hinzufügen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add drink"
+          }
+        }
+      }
+    },
     "Getränke": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Drinks"
+          }
+        }
+      }
+    },
+    "Getränkezähler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink counter"
           }
         }
       }
@@ -2915,6 +3007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
+          }
+        }
+      }
+    },
+    "Heute %@ l getrunken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ l drunk today"
           }
         }
       }
@@ -3259,6 +3361,16 @@
         }
       }
     },
+    "Kaffee": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coffee"
+          }
+        }
+      }
+    },
     "Kalibriert aus deiner Zufuhr und deinem Gewichtsverlauf (ohne Tracker-Daten).": {
       "localizations": {
         "en": {
@@ -3405,6 +3517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No medical advice – MUKI is a tool for self-tracking."
+          }
+        }
+      }
+    },
+    "Kohlenhydrate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carbohydrates"
           }
         }
       }
@@ -3655,6 +3777,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last night"
+          }
+        }
+      }
+    },
+    "Letzte Portion löschen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete last serving"
           }
         }
       }
@@ -4182,6 +4314,16 @@
         }
       }
     },
+    "Name, z. B. Wasser": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, e.g. water"
+          }
+        }
+      }
+    },
     "Neu": {
       "localizations": {
         "en": {
@@ -4218,6 +4360,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create new machine"
+          }
+        }
+      }
+    },
+    "Neues Getränk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New drink"
           }
         }
       }
@@ -4656,6 +4808,16 @@
         }
       }
     },
+    "Orientierung: rund 1,5 l am Tag (DGE), bei Sport und Hitze mehr.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide: around 1.5 l a day (DGE), more with exercise and heat."
+          }
+        }
+      }
+    },
     "Oura-App": {
       "localizations": {
         "en": {
@@ -4768,6 +4930,26 @@
         }
       }
     },
+    "Portion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serving"
+          }
+        }
+      }
+    },
+    "Portion = ein Glas, eine Tasse oder eine Dose. Alkoholische Getränke am besten nicht zur Trinkmenge zählen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serving = a glass, a cup or a can. Best not to count alcoholic drinks toward fluid intake."
+          }
+        }
+      }
+    },
     "Pro 100 g: %@ · Quelle: %@": {
       "localizations": {
         "en": {
@@ -4779,6 +4961,16 @@
       }
     },
     "Pro Einnahme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per serving"
+          }
+        }
+      }
+    },
+    "Pro Portion": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -5008,6 +5200,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest of the week = 7 × base target − eaten so far − treat days\nToday's target = rest ÷ remaining days (± 200 kcal)"
+          }
+        }
+      }
+    },
+    "Richtwert von ca. 1,5 l erreicht – gut gemacht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide value of about 1.5 l reached – well done."
           }
         }
       }
@@ -5547,6 +5749,7 @@
         }
       }
     },
+    "Symbol": {},
     "Sätze": {
       "localizations": {
         "en": {
@@ -5763,6 +5966,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap “Add exercise” below."
+          }
+        }
+      }
+    },
+    "Tippen fügt eine Portion hinzu. Lange drücken zum Rückgängigmachen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to add a serving. Long-press to undo."
           }
         }
       }
@@ -6320,6 +6533,16 @@
         }
       }
     },
+    "Vorrat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stock"
+          }
+        }
+      }
+    },
     "WHOOP-App": {
       "localizations": {
         "en": {
@@ -6386,6 +6609,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "What did you eat?"
+          }
+        }
+      }
+    },
+    "Wasser": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water"
+          }
+        }
+      }
+    },
+    "Wasser: alles 0. Kaffee schwarz: ca. 4 kcal. Mit Milch oder Zucker entsprechend mehr – steht auf der Packung oder in der Suche („Cappuccino“).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water: all 0. Black coffee: about 4 kcal. With milk or sugar correspondingly more – it's on the package or in the search (“Cappuccino”)."
           }
         }
       }
@@ -7067,6 +7310,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Counts as food: %@, %@ protein"
+          }
+        }
+      }
+    },
+    "Zählt zur Trinkmenge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts toward fluid intake"
           }
         }
       }

@@ -67,6 +67,7 @@ struct SettingsView: View {
                     NavigationLink("Mahlzeiten-Zeiten") { MealWindowSettings() }
                     Toggle("Essen in Apple Health speichern", isOn: $writeNutrition)
                     NavigationLink("Meine Supplements") { SupplementListView() }
+                    NavigationLink("Getränkezähler") { DrinkSettingsView() }
                 } header: {
                     Text("Essen")
                 } footer: {
