@@ -4,20 +4,28 @@ import Testing
 
 @Suite("Ziele")
 struct GoalResolverTests {
-    @Test("Zielkombinationen", arguments: [
-        (Set<GoalOption>([.loseFat, .buildMuscle]), GoalMode.recomposition),
-        ([.loseFat, .buildMuscle, .endurance], .recomposition),
-        ([.loseFat], .loseWeight),
-        ([.loseFat, .endurance], .loseWeight),
-        ([.buildMuscle], .buildMuscle),
-        ([.buildMuscle, .maintain], .buildMuscle),
-        ([.endurance], .endurance),
-        ([.maintain], .maintain),
-        ([], .maintain),
-        ([.overviewOnly, .loseFat], .overview),
-    ])
-    func resolve(goals: Set<GoalOption>, expected: GoalMode) {
-        #expect(GoalResolver.resolve(goals) == expected)
+    struct Case: Sendable, CustomTestStringConvertible {
+        let goals: Set<GoalOption>
+        let expected: GoalMode
+        var testDescription: String { "\(goals.map(\.rawValue).sorted()) → \(expected.rawValue)" }
+    }
+
+    static let cases: [Case] = [
+        Case(goals: [.loseFat, .buildMuscle], expected: .recomposition),
+        Case(goals: [.loseFat, .buildMuscle, .endurance], expected: .recomposition),
+        Case(goals: [.loseFat], expected: .loseWeight),
+        Case(goals: [.loseFat, .endurance], expected: .loseWeight),
+        Case(goals: [.buildMuscle], expected: .buildMuscle),
+        Case(goals: [.buildMuscle, .maintain], expected: .buildMuscle),
+        Case(goals: [.endurance], expected: .endurance),
+        Case(goals: [.maintain], expected: .maintain),
+        Case(goals: [], expected: .maintain),
+        Case(goals: [.overviewOnly, .loseFat], expected: .overview),
+    ]
+
+    @Test("Zielkombinationen", arguments: cases)
+    func resolve(_ testCase: Case) {
+        #expect(GoalResolver.resolve(testCase.goals) == testCase.expected)
     }
 }
 
