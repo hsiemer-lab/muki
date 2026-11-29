@@ -63,6 +63,20 @@ enum ExerciseLibrary {
         Seed(key: "ab_crunch_machine", name: "Bauchmaschine", primary: .abs, secondary: [], region: .core, equipment: .machine),
         Seed(key: "cable_crunch", name: "Crunch am Kabelzug", primary: .abs, secondary: [], region: .core, equipment: .cable),
         Seed(key: "hanging_leg_raise", name: "Beinheben hängend", primary: .abs, secondary: [], region: .core, equipment: .bodyweight),
+        // Athletik & Verletzungsprävention (für die Sportarten-Pläne)
+        Seed(key: "cmj", name: "Strecksprung", primary: .quads, secondary: [.glutes, .calves], region: .lower, equipment: .bodyweight),
+        Seed(key: "box_jump", name: "Box Jump", primary: .quads, secondary: [.glutes, .calves], region: .lower, equipment: .bodyweight),
+        Seed(key: "lateral_bound", name: "Seitsprünge (Skater Jumps)", primary: .glutes, secondary: [.quads, .calves], region: .lower, equipment: .bodyweight),
+        Seed(key: "nordic_curl", name: "Nordic Hamstring Curl", primary: .hamstrings, secondary: [], region: .lower, equipment: .bodyweight),
+        Seed(key: "copenhagen", name: "Copenhagen Adduktion (Seitstütz)", primary: .quads, secondary: [.abs], region: .lower, equipment: .bodyweight),
+        Seed(key: "single_leg_rdl", name: "Einbeiniges Kreuzheben (Kurzhantel)", primary: .hamstrings, secondary: [.glutes], region: .lower, equipment: .dumbbell),
+        Seed(key: "bulgarian_split_squat", name: "Bulgarische Kniebeuge (Kurzhantel)", primary: .quads, secondary: [.glutes], region: .lower, equipment: .dumbbell),
+        Seed(key: "step_up", name: "Step-ups (Kurzhantel)", primary: .quads, secondary: [.glutes], region: .lower, equipment: .dumbbell),
+        Seed(key: "calf_raise_single", name: "Wadenheben einbeinig", primary: .calves, secondary: [], region: .lower, equipment: .bodyweight),
+        Seed(key: "pallof_press", name: "Pallof Press (Kabelzug)", primary: .abs, secondary: [], region: .core, equipment: .cable),
+        Seed(key: "cable_woodchop", name: "Holzhacker am Kabelzug", primary: .abs, secondary: [.shoulders], region: .core, equipment: .cable),
+        Seed(key: "med_ball_rot_throw", name: "Rotationswurf mit Medizinball", primary: .abs, secondary: [.shoulders, .glutes], region: .core, equipment: .other),
+        Seed(key: "external_rotation", name: "Außenrotation am Kabelzug", primary: .shoulders, secondary: [], region: .upper, equipment: .cable),
     ]
 
     /// Startpläne: Ganzkörper A/B (überwiegend Geräte, einsteigerfreundlich).

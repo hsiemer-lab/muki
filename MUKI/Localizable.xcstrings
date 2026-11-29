@@ -92,6 +92,26 @@
     "%@ = %@": {
       "shouldTranslate": false
     },
+    "%@ A – Kraft & Basis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ A – Strength & base"
+          }
+        }
+      }
+    },
+    "%@ B – Schnellkraft & Stabilität": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ B – Power & stability"
+          }
+        }
+      }
+    },
     "%@ Eiweiß": {
       "localizations": {
         "en": {
@@ -240,6 +260,9 @@
           }
         }
       }
+    },
+    "%@ × %@–%@": {
+      "shouldTranslate": false
     },
     "%@ × %lld": {
       "shouldTranslate": false
@@ -773,6 +796,16 @@
         }
       }
     },
+    "Allgemeine Trainingswissenschaft (Exzentrik, einbeinige Kraft)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General training science (eccentric work, single-leg strength)"
+          }
+        }
+      }
+    },
     "Als Krafttraining in Apple Health gespeichert": {
       "localizations": {
         "en": {
@@ -1145,6 +1178,16 @@
         }
       }
     },
+    "Balsalobre-Fernández et al. 2016 (Krafttraining und Laufökonomie, Meta-Analyse)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balsalobre-Fernández et al. 2016 (strength training and running economy, meta-analysis)"
+          }
+        }
+      }
+    },
     "Barcode": {},
     "Barcode scannen": {
       "localizations": {
@@ -1166,6 +1209,7 @@
         }
       }
     },
+    "Basketball": {},
     "Bauch": {
       "localizations": {
         "en": {
@@ -1497,6 +1541,16 @@
       }
     },
     "Cole C. R. et al., NEJM 1999": {},
+    "Crowley et al. 2017 (Trockentraining im Schwimmen, Review)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crowley et al. 2017 (dryland training in swimming, review)"
+          }
+        }
+      }
+    },
     "Danach kannst du die ganze Mahlzeit mit einem Tipp erneut eintragen.": {
       "localizations": {
         "en": {
@@ -1907,6 +1961,16 @@
         }
       }
     },
+    "Die Pläne ergänzen dein Sporttraining, sie ersetzen kein Techniktraining. Starte mit Gewichten, bei denen du 2–3 Wiederholungen „in Reserve“ hast, und steigere langsam. Sprünge erst, wenn die Grundübungen sauber sitzen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The plans complement your sport training, they don't replace technique work. Start with weights that leave 2–3 reps “in reserve” and progress slowly. Add jumps once the basic lifts are solid."
+          }
+        }
+      }
+    },
     "Die Uhr schätzt den Wert aus Puls und Tempo beim Gehen, Laufen oder Wandern draußen – kein Labortest, aber gut für den Verlauf.": {
       "localizations": {
         "en": {
@@ -2054,6 +2118,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Any time"
+          }
+        }
+      }
+    },
+    "Ehlert 2020 (Krafttraining und Golfleistung, systematisches Review)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehlert 2020 (strength training and golf performance, systematic review)"
           }
         }
       }
@@ -2659,6 +2733,16 @@
         }
       }
     },
+    "Fitness & Muskelaufbau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitness & muscle building"
+          }
+        }
+      }
+    },
     "Fitness-Tracker": {
       "localizations": {
         "en": {
@@ -2771,12 +2855,32 @@
         }
       }
     },
+    "Fußball": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Football (soccer)"
+          }
+        }
+      }
+    },
     "Für %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "For %@"
+          }
+        }
+      }
+    },
+    "Für Muskelaufbau zählen vor allem genug Sätze: etwa 10 oder mehr pro Muskel und Woche, jeder Muskel zweimal pro Woche. Ganzkörper A/B deckt das mit zwei Einheiten ab.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For muscle gain, enough sets matter most: about 10 or more per muscle per week, each muscle twice a week. Full body A/B covers that in two sessions."
           }
         }
       }
@@ -2847,6 +2951,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pretty decent sleep."
+          }
+        }
+      }
+    },
+    "Ganzkörper %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full body %@"
           }
         }
       }
@@ -3201,6 +3315,7 @@
         }
       }
     },
+    "Golf": {},
     "Große Portion – Schätzungen liegen hier oft zu niedrig": {
       "localizations": {
         "en": {
@@ -3624,6 +3739,16 @@
         }
       }
     },
+    "Hydren et al. 2013 (Athletiktraining im alpinen Skisport, Review)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hydren et al. 2013 (strength and conditioning for alpine skiing, review)"
+          }
+        }
+      }
+    },
     "Ich konnte darin kein Essen erkennen. Versuch es mit einer kurzen Beschreibung, z. B. „200 g Magerquark, eine Banane“.": {
       "localizations": {
         "en": {
@@ -4015,6 +4140,16 @@
         }
       }
     },
+    "Kraft- und Schnellkrafttraining erhöht die Schlägerkopf-Geschwindigkeit und damit die Schlagweite. Wichtig sind Beine und Hüfte (Kraftübertragung), Rotationskraft und Rumpfstabilität. Außenrotation schützt die Schulter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strength and power training increases clubhead speed and therefore distance. Key are legs and hips (force transfer), rotational power and core stability. External rotation protects the shoulder."
+          }
+        }
+      }
+    },
     "Krafttraining in Apple Health speichern": {
       "localizations": {
         "en": {
@@ -4151,6 +4286,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Barbell on a guided track."
+          }
+        }
+      }
+    },
+    "Laufen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
           }
         }
       }
@@ -4566,12 +4711,32 @@
         }
       }
     },
+    "Mehrfachauswahl möglich. MUKI schlägt dir je Sportart zwei Krafteinheiten pro Woche vor, zusätzlich zu deinem Sport.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multiple choice possible. For each sport, MUKI suggests two strength sessions per week in addition to your sport."
+          }
+        }
+      }
+    },
     "Mein Fitness-Tracker": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "My fitness tracker"
+          }
+        }
+      }
+    },
+    "Mein Sport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My sport"
           }
         }
       }
@@ -5423,6 +5588,16 @@
       }
     },
     "Party": {},
+    "Passende Kraft- und Athletikpläne ansehen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View matching strength and conditioning plans"
+          }
+        }
+      }
+    },
     "Passt nicht in die anderen Gruppen.": {
       "localizations": {
         "en": {
@@ -5725,6 +5900,26 @@
       }
     },
     "REM": {},
+    "Radfahren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cycling"
+          }
+        }
+      }
+    },
+    "Ramirez-Campillo et al. 2020 (Plyometrie im Basketball, Meta-Analyse) · van Dyk et al. 2019 (Nordic Hamstring)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ramirez-Campillo et al. 2020 (plyometrics in basketball, meta-analysis) · van Dyk et al. 2019 (Nordic hamstring)"
+          }
+        }
+      }
+    },
     "Rauch-Zähler": {
       "localizations": {
         "en": {
@@ -5858,6 +6053,16 @@
         }
       }
     },
+    "Rotationskraft für Schläge, schnelle Seitwärtsbewegungen und einbeinige Stabilität. Außenrotatoren und Face Pulls halten die Schulter belastbar – Überkopf-Sportarten belasten sie stark.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotational power for strokes, quick lateral movement and single-leg stability. External rotators and face pulls keep the shoulder resilient – overhead sports load it heavily."
+          }
+        }
+      }
+    },
     "Ruhepuls": {
       "localizations": {
         "en": {
@@ -5944,6 +6149,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Core"
+          }
+        }
+      }
+    },
+    "Rønnestad & Mujika 2014 (Krafttraining im Radsport, Review)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rønnestad & Mujika 2014 (strength training in cycling, review)"
           }
         }
       }
@@ -6088,6 +6303,16 @@
         }
       }
     },
+    "Schoenfeld et al. 2016/2017 (Trainingsvolumen und -frequenz)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schoenfeld et al. 2016/2017 (training volume and frequency)"
+          }
+        }
+      }
+    },
     "Schon gewogen? Kurz die Withings-App öffnen, dann hat MUKI den Wert.": {
       "localizations": {
         "en": {
@@ -6138,12 +6363,42 @@
         }
       }
     },
+    "Schweres Beintraining (wenige Wiederholungen, hohe Last) verbessert Tritt-Ökonomie und Leistung, ohne nennenswert Gewicht aufzubauen. Rumpf und Rücken halten die Position auf dem Rad.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heavy leg training (few reps, high load) improves pedaling economy and performance without adding much body weight. Core and back hold your position on the bike."
+          }
+        }
+      }
+    },
+    "Schweres Krafttraining und Sprünge verbessern die Laufökonomie – du läufst bei gleichem Tempo mit weniger Energie. Kräftige Waden und Hüften machen belastbarer. Wenige Wiederholungen, schwer, lange Pausen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heavy strength training and jumps improve running economy – you run the same pace using less energy. Strong calves and hips make you more resilient. Few reps, heavy, long rests."
+          }
+        }
+      }
+    },
     "Schwerstes Gewicht": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Heaviest weight"
+          }
+        }
+      }
+    },
+    "Schwimmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swimming"
           }
         }
       }
@@ -6198,6 +6453,26 @@
         }
       }
     },
+    "Ski alpin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alpine skiing"
+          }
+        }
+      }
+    },
+    "Skifahren verlangt vor allem exzentrische Beinkraft (Bremsen gegen die Last) und einbeinige Stabilität. Seitsprünge trainieren die Kantenwechsel, Nordic Curls und Copenhagen schützen Oberschenkel und Leiste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skiing mainly demands eccentric leg strength (braking against the load) and single-leg stability. Lateral jumps train edge changes; Nordic curls and Copenhagen protect hamstrings and groin."
+          }
+        }
+      }
+    },
     "Snack": {},
     "Snacks": {},
     "Sonstige": {
@@ -6236,6 +6511,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Peak %@ at %@"
+          }
+        }
+      }
+    },
+    "Sportart wählen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a sport"
+          }
+        }
+      }
+    },
+    "Sprungtraining (Plyometrie) verbessert Sprunghöhe und Sprint deutlich, schwere Beinkraft legt die Basis. Nordic Hamstring Curls senken Oberschenkelverletzungen um etwa die Hälfte, einbeinige Übungen verbessern die Landung.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jump training (plyometrics) clearly improves jump height and sprint; heavy leg strength lays the foundation. Nordic hamstring curls cut hamstring injuries by about half, single-leg exercises improve landing."
           }
         }
       }
@@ -6346,6 +6641,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "It improves best with endurance training, including short high-intensity intervals."
+          }
+        }
+      }
+    },
+    "Step-ups für bergauf, langsames Absenken für bergab (dabei werden die Oberschenkel exzentrisch belastet), kräftige Waden und ein stabiler Rumpf für den Rucksack. Hier gibt es weniger spezifische Studien – die Auswahl folgt allgemeinen trainingswissenschaftlichen Prinzipien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step-ups for uphill, slow lowering for downhill (loading the thighs eccentrically), strong calves and a stable core for the backpack. There are fewer sport-specific studies here – the selection follows general training principles."
           }
         }
       }
@@ -6600,6 +6905,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pace"
+          }
+        }
+      }
+    },
+    "Tennis & Padel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tennis & padel"
           }
         }
       }
@@ -7298,6 +7613,16 @@
         }
       }
     },
+    "Wandern & Bergsport": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiking & mountain sports"
+          }
+        }
+      }
+    },
     "Wann": {
       "localizations": {
         "en": {
@@ -7314,6 +7639,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What did you eat?"
+          }
+        }
+      }
+    },
+    "Was machst du für Sport?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What sport do you do?"
           }
         }
       }
@@ -7970,6 +8305,16 @@
         }
       }
     },
+    "Zugkraft (Latzug, Klimmzug) überträgt sich auf den Armzug, Sprünge auf Start und Wende. Außenrotation und Face Pulls beugen der typischen Schwimmer-Schulter vor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulling strength (lat pulldown, pull-ups) transfers to the arm stroke, jumps to starts and turns. External rotation and face pulls prevent the typical swimmer's shoulder."
+          }
+        }
+      }
+    },
     "Zugriff erlauben": {
       "localizations": {
         "en": {
@@ -8056,6 +8401,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extra info"
+          }
+        }
+      }
+    },
+    "Zwei Übungen mit sehr guter Evidenz: Nordic Hamstring Curls (rund 50 % weniger Oberschenkelverletzungen) und die Copenhagen-Adduktion (rund 40 % weniger Leistenprobleme). Dazu Schnellkraft für Antritt und Sprung. Ergänzend: Aufwärmprogramm FIFA 11+ vor dem Training.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two exercises with very good evidence: Nordic hamstring curls (about 50 % fewer hamstring injuries) and the Copenhagen adduction (about 40 % fewer groin problems). Plus power for acceleration and jumping. In addition: the FIFA 11+ warm-up before training."
           }
         }
       }
@@ -8234,6 +8589,7 @@
         }
       }
     },
+    "van Dyk et al. 2019 · Harøy et al. 2019 (Copenhagen) · Sadigursky et al. 2017 (FIFA 11+)": {},
     "von %@ h": {
       "localizations": {
         "en": {
@@ -8250,6 +8606,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "e.g. 200 g low-fat quark, a banana and a coffee with milk"
+          }
+        }
+      }
+    },
+    "z. B. Golf oder Basketball – MUKI schlägt dir passende Kraftpläne nach Studienlage vor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. golf or basketball – MUKI suggests matching strength plans based on research."
           }
         }
       }
@@ -8435,12 +8801,32 @@
         }
       }
     },
+    "Übernehmen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adopt"
+          }
+        }
+      }
+    },
     "Übernehmen (%@)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Add (%@)"
+          }
+        }
+      }
+    },
+    "Übernommen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added"
           }
         }
       }
@@ -8461,6 +8847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ratio %@:1 – at the handle you feel about %@ %% of the displayed weight."
+          }
+        }
+      }
+    },
+    "Übersichtsarbeiten zur Tennis-Athletik; Evidenz überwiegend aus kleineren Studien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews on tennis conditioning; evidence mostly from smaller studies"
           }
         }
       }

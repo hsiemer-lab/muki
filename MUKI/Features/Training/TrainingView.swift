@@ -9,6 +9,7 @@ struct TrainingView: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @State private var activeSession: WorkoutSession?
     @State private var chosenPlanID: UUID?
+    @AppStorage(AppSettings.sportsKey) private var sportsRaw = ""
 
     private var running: WorkoutSession? { sessions.first { $0.isRunning } }
     private var finished: [WorkoutSession] { sessions.filter { !$0.isRunning } }
@@ -24,6 +25,11 @@ struct TrainingView: View {
         NavigationStack {
             List {
                 Section { startCard }
+                Section {
+                    NavigationLink { SportProgramsView() } label: { sportSummary }
+                } header: {
+                    Text("Mein Sport")
+                }
                 Section {
                     NavigationLink { WeeklyVolumeView() } label: { weekSummary }
                 } header: {
@@ -48,6 +54,27 @@ struct TrainingView: View {
                 LiveWorkoutView(session: session)
             }
         }
+    }
+
+    private var sportSummary: some View {
+        let selected = AppSettings.parseSports(sportsRaw)
+        let sports = Sport.allCases.filter { selected.contains($0) }
+        return HStack(spacing: 12) {
+            Image(systemName: sports.first?.systemImage ?? "sportscourt")
+                .font(.title2)
+                .foregroundStyle(Theme.accent)
+                .frame(width: 32)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(sports.isEmpty ? String(localized: "Sportart wählen") : sports.map(\.title).joined(separator: ", "))
+                    .font(.headline)
+                Text(sports.isEmpty
+                    ? String(localized: "z. B. Golf oder Basketball – MUKI schlägt dir passende Kraftpläne nach Studienlage vor.")
+                    : String(localized: "Passende Kraft- und Athletikpläne ansehen"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
     }
 
     @ViewBuilder

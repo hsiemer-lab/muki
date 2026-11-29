@@ -167,3 +167,20 @@ Angezeigt wird, was Apple Health liefert. Was dein Gerät nicht misst, nennt die
 | Unregelmäßiger Rhythmus | Jede Mitteilung → ärztlich abklären. Das ist keine Diagnose. | – |
 
 Formulierungen bleiben ohne Rot und ohne Diagnose. „Ärztlich abklären“ steht nur bei klaren Grenzwerten.
+
+## 16. Sportarten-Pläne
+
+Grundidee: 2 Krafteinheiten pro Woche zusätzlich zum Sport (A und B). Schwere Grundübungen (3–6 Wdh., lange Pausen) bringen Kraft und Ökonomie, Sprünge und Würfe die Schnellkraft, dazu Präventionsübungen mit guter Evidenz.
+
+| Sport | Kernaussage | Quelle |
+|---|---|---|
+| Fußball | Nordic Hamstring Curls ≈ 50 % weniger Oberschenkelverletzungen. Copenhagen-Adduktion ≈ 41 % weniger Leistenprobleme. FIFA 11+ senkt Verletzungen. | van Dyk et al. 2019 (BJSM) · Harøy et al. 2019 (BJSM) · Sadigursky et al. 2017 |
+| Basketball | Plyometrie verbessert Sprung und Sprint. | Ramirez-Campillo et al. 2020 (Meta-Analyse) |
+| Golf | Kraft- und Schnellkrafttraining erhöht die Schlägerkopf-Geschwindigkeit. | Ehlert 2020 (systematisches Review) |
+| Laufen | Schwere Kraft und Sprünge verbessern die Laufökonomie. | Balsalobre-Fernández et al. 2016 (Meta-Analyse) |
+| Radfahren | Schweres Krafttraining verbessert Ökonomie und Leistung. | Rønnestad & Mujika 2014 (Review) |
+| Schwimmen | Trockentraining verbessert Start und Sprint. | Crowley et al. 2017 (Review) |
+| Ski alpin | Exzentrische Beinkraft, einbeinige Stabilität. | Hydren et al. 2013 (Review) |
+| Tennis/Padel, Wandern | Weniger spezifische Studien. Die Auswahl folgt allgemeinen Prinzipien (Rotationskraft, Schultergesundheit, Exzentrik). Das steht auch so in der App. | – |
+
+Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen Abstracts geprüft. Konkrete Prozentangaben stehen nur bei Fußball, wo die Studienlage sehr klar ist.
