@@ -277,6 +277,9 @@
         }
       }
     },
+    "%@ – %@": {
+      "shouldTranslate": false
+    },
     "%@ – Satz %lld": {
       "localizations": {
         "en": {
@@ -1088,6 +1091,16 @@
         }
       }
     },
+    "Auch als Mitteilung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also as a notification"
+          }
+        }
+      }
+    },
     "Aus %@ × %lld am %@, Formel nach Epley: Gewicht × (1 + Wdh. ÷ 30).": {
       "localizations": {
         "en": {
@@ -1821,6 +1834,16 @@
         }
       }
     },
+    "Dein Ziel heute: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your goal today: %@"
+          }
+        }
+      }
+    },
     "Deine Daten bleiben auf deinem iPhone.": {
       "localizations": {
         "en": {
@@ -1871,6 +1894,26 @@
         }
       }
     },
+    "Den Wecker kann keine App erkennen. MUKI grüßt dich, sobald dein Tracker das Ende der Nacht an Apple Health meldet, sonst beim ersten Öffnen am Morgen. Fürs Wetter wird dein Ort auf ca. 10 km gerundet und an Open-Meteo geschickt (kostenlos, ohne Konto). Er bleibt sonst auf deinem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No app can detect your alarm. MUKI greets you as soon as your tracker reports the end of the night to Apple Health, otherwise the first time you open the app in the morning. For the weather, your location is rounded to about 10 km and sent to Open-Meteo (free, no account). Otherwise it stays on your iPhone."
+          }
+        }
+      }
+    },
+    "Denk an den Regenschirm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't forget your umbrella."
+          }
+        }
+      }
+    },
     "Der Aktivitätsfaktor ergibt sich aus deinen Trainingstagen pro Woche.": {
       "localizations": {
         "en": {
@@ -1907,6 +1950,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The factor changes by at most 0.02 per day – so your target stays steady."
+          }
+        }
+      }
+    },
+    "Der Frühling ist da – raus mit dir!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spring is here – get outside!"
           }
         }
       }
@@ -2071,6 +2124,16 @@
         }
       }
     },
+    "Du hast %@ geschlafen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You slept %@."
+          }
+        }
+      }
+    },
     "Du hast Magermasse als Bezug gewählt, aber es liegen keine Körperfett-Werte vor. Bis dahin wird das Körpergewicht verwendet.": {
       "localizations": {
         "en": {
@@ -2087,6 +2150,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You load plates (e.g. leg press, Hammer Strength)."
+          }
+        }
+      }
+    },
+    "Du machst das gut – Schritt für Schritt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're doing great – step by step."
           }
         }
       }
@@ -2242,6 +2315,36 @@
         }
       }
     },
+    "Ein Kakao, eine Kerze, ein guter Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hot chocolate, a candle, a good day."
+          }
+        }
+      }
+    },
+    "Ein Sommertag wartet auf dich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A summer day is waiting for you."
+          }
+        }
+      }
+    },
+    "Ein Spaziergang durchs Laub? Klingt gut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A walk through the leaves? Sounds good."
+          }
+        }
+      }
+    },
     "Ein Tag gilt als vollständig, wenn der Gesamtverbrauch mindestens 80 % des Formel-Grundumsatzes erreicht (sonst wurde das Gerät vermutlich nicht durchgehend getragen).": {
       "localizations": {
         "en": {
@@ -2258,6 +2361,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "A clear rise compared to your average can be an early sign of an infection."
+          }
+        }
+      }
+    },
+    "Ein frischer Wintertag wartet auf dich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A crisp winter day is waiting for you."
+          }
+        }
+      }
+    },
+    "Ein gutes Frühstück, und der Rest ergibt sich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A good breakfast, and the rest will follow."
+          }
+        }
+      }
+    },
+    "Ein heißer Tee, und los geht's.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hot tea, and off you go."
           }
         }
       }
@@ -2592,6 +2725,16 @@
         }
       }
     },
+    "Es kann glatt werden – gute Schuhe an und lieber ein paar Minuten früher los.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It may be icy – wear good shoes and leave a few minutes early."
+          }
+        }
+      }
+    },
     "Essen": {
       "localizations": {
         "en": {
@@ -2638,6 +2781,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add something"
+          }
+        }
+      }
+    },
+    "Etwas knapp – heute darf es ruhig entspannter sein.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bit short – it's fine to take it easier today."
           }
         }
       }
@@ -2875,6 +3028,26 @@
         }
       }
     },
+    "Frische Luft tut heute besonders gut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fresh air feels especially good today."
+          }
+        }
+      }
+    },
+    "Frostig heute – Mütze und Handschuhe einpacken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frosty today – pack a hat and gloves."
+          }
+        }
+      }
+    },
     "Früh": {
       "localizations": {
         "en": {
@@ -2985,12 +3158,32 @@
         }
       }
     },
+    "Für letzte Nacht hat MUKI noch keine Schlafdaten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI has no sleep data for last night yet."
+          }
+        }
+      }
+    },
     "Ganz ordentlich geschlafen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pretty decent sleep."
+          }
+        }
+      }
+    },
+    "Ganz schön windig – Jacke gut zumachen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pretty windy – zip up your jacket."
           }
         }
       }
@@ -3031,6 +3224,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deleted"
+          }
+        }
+      }
+    },
+    "Genieß die Sonne.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoy the sun."
           }
         }
       }
@@ -3335,6 +3538,16 @@
         }
       }
     },
+    "Gewitter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "thunderstorms"
+          }
+        }
+      }
+    },
     "Gezählt werden erledigte Sätze: voll für den Hauptmuskel, halb für Hilfsmuskeln. Häufige Empfehlung für Muskelaufbau: etwa 10–20 Sätze pro Muskel und Woche.": {
       "localizations": {
         "en": {
@@ -3446,6 +3659,56 @@
         }
       }
     },
+    "Guten Morgen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning"
+          }
+        }
+      }
+    },
+    "Guten Morgen – schöne Adventszeit!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning – happy Advent!"
+          }
+        }
+      }
+    },
+    "Guten Morgen!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning!"
+          }
+        }
+      }
+    },
+    "Guten-Morgen-Gruß": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good-morning greeting"
+          }
+        }
+      }
+    },
+    "Gönn dir heute etwas, worauf du dich freust.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treat yourself to something you look forward to today."
+          }
+        }
+      }
+    },
     "HRV %@ ms": {},
     "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf.": {
       "localizations": {
@@ -3504,6 +3767,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Health app"
+          }
+        }
+      }
+    },
+    "Heiß heute – trink über den Tag verteilt genug.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot today – drink enough throughout the day."
+          }
+        }
+      }
+    },
+    "Herbstzeit – mach es dir schön.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autumn time – make it cozy."
           }
         }
       }
@@ -3618,6 +3901,26 @@
         }
       }
     },
+    "Heute %@, %@, Regenrisiko %@ %%.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %@, %@, %@ %% chance of rain."
+          }
+        }
+      }
+    },
+    "Heute %@, %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %@, %@."
+          }
+        }
+      }
+    },
     "Heute %@–%@": {
       "localizations": {
         "en": {
@@ -3654,6 +3957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A treat is planned for today: %@ extra. Enjoy!"
+          }
+        }
+      }
+    },
+    "Heute ist Trainingstag: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training day today: %@"
           }
         }
       }
@@ -3714,6 +4027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "About your average today."
+          }
+        }
+      }
+    },
+    "Heute wird dein Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today is your day."
           }
         }
       }
@@ -3905,6 +4228,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vigorous (from 60 %)"
+          }
+        }
+      }
+    },
+    "Jahreszeiten-Deko": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seasonal decorations"
           }
         }
       }
@@ -4169,6 +4502,16 @@
         }
       }
     },
+    "Kleine Schritte zählen auch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small steps count too."
+          }
+        }
+      }
+    },
     "Kodama S. et al., JAMA 2009": {},
     "Kohlenhydrate": {
       "localizations": {
@@ -4216,6 +4559,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save strength training to Apple Health"
+          }
+        }
+      }
+    },
+    "Kräftige Sonne – Sonnencreme lohnt sich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strong sun – sunscreen is worth it."
           }
         }
       }
@@ -4510,6 +4863,16 @@
         }
       }
     },
+    "Los geht's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's go"
+          }
+        }
+      }
+    },
     "Läuft gerade – tippen zum Fortsetzen": {
       "localizations": {
         "en": {
@@ -4571,6 +4934,16 @@
         }
       }
     },
+    "MUKI nutzt dafür deinen ungefähren Ort (auf ca. 10 km gerundet) und fragt Open-Meteo – kostenlos, ohne Konto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI uses your approximate location (rounded to about 10 km) and asks Open-Meteo – free, no account."
+          }
+        }
+      }
+    },
     "MUKI schlägt die Pläne der Reihe nach vor. Zum Umsortieren auf „Bearbeiten“ tippen und ziehen.": {
       "localizations": {
         "en": {
@@ -4621,6 +4994,16 @@
         }
       }
     },
+    "Mach dir den Tag schön.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have a lovely day."
+          }
+        }
+      }
+    },
     "Magermasse": {
       "localizations": {
         "en": {
@@ -4637,6 +5020,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lean mass (trend)"
+          }
+        }
+      }
+    },
+    "Magst du morgens auch das Wetter sehen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Would you like to see the weather in the morning too?"
           }
         }
       }
@@ -4972,6 +5365,16 @@
         }
       }
     },
+    "Morgens auch als Mitteilung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also as a morning notification"
+          }
+        }
+      }
+    },
     "Multipresse": {
       "localizations": {
         "en": {
@@ -5179,6 +5582,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low HRV is linked to higher cardiovascular risk in studies; short term it drops after hard training, alcohol, little sleep or stress."
+          }
+        }
+      }
+    },
+    "Nieselregen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "drizzle"
           }
         }
       }
@@ -5616,6 +6029,16 @@
         }
       }
     },
+    "Optik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look"
+          }
+        }
+      }
+    },
     "Optional": {},
     "Optional, z. B. 150 g für einen Becher. Dann reicht später ein Tipp auf „1 Portion“.": {
       "localizations": {
@@ -5775,6 +6198,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suggest plans with AI"
+          }
+        }
+      }
+    },
+    "Plätzchen? Gern – sie zählen einfach mit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies? Sure – they simply count along."
           }
         }
       }
@@ -6090,6 +6523,16 @@
         }
       }
     },
+    "Regen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rain"
+          }
+        }
+      }
+    },
     "Reserve": {},
     "Reserve %lld": {},
     "Reserve –": {},
@@ -6129,6 +6572,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest of the week = 7 × base target − eaten so far − treat days\nToday's target = rest ÷ remaining days (± 200 kcal)"
+          }
+        }
+      }
+    },
+    "Richtig erholsam – stark!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Really restful – great!"
           }
         }
       }
@@ -6393,6 +6846,36 @@
         }
       }
     },
+    "Schnee": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "snow"
+          }
+        }
+      }
+    },
+    "Schnee im Winter, Blätter im Herbst, Blüten im Frühling – dezent und ohne Bewegung, wenn „Bewegung reduzieren“ an ist. Die Mütze trägt das Symbol vom ersten Advent bis 26. Dezember; iOS meldet den Wechsel kurz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow in winter, leaves in autumn, blossoms in spring – subtle, and without motion when “Reduce Motion” is on. The icon wears the hat from the first Sunday of Advent until December 26; iOS briefly announces the change."
+          }
+        }
+      }
+    },
+    "Schnee in Sicht – vielleicht reicht es für einen Spaziergang im Weißen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snow on the way – maybe enough for a walk in the white."
+          }
+        }
+      }
+    },
     "Schnell": {
       "localizations": {
         "en": {
@@ -6513,6 +6996,26 @@
         }
       }
     },
+    "Schöne Adventszeit!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy Advent!"
+          }
+        }
+      }
+    },
+    "Schönes Wetter – perfekt für ein paar Schritte draußen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lovely weather – perfect for a few steps outside."
+          }
+        }
+      }
+    },
     "Seilzug mit Griff, oft mit Umlenkrollen.": {
       "localizations": {
         "en": {
@@ -6575,6 +7078,16 @@
     },
     "Snack": {},
     "Snacks": {},
+    "Solide Nacht. Ein Kaffee, und los geht's.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A solid night. A coffee, and off you go."
+          }
+        }
+      }
+    },
     "Sonstige": {
       "localizations": {
         "en": {
@@ -7834,6 +8347,16 @@
         }
       }
     },
+    "Weihnachtsmütze am App-Symbol": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Santa hat on the app icon"
+          }
+        }
+      }
+    },
     "Werden automatisch ausgefüllt, wenn du oben ein Getränk aus den Vorschlägen wählst, und rechnen sich mit der Portion mit. Du kannst sie jederzeit selbst ändern.": {
       "localizations": {
         "en": {
@@ -7910,6 +8433,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Values from Open Food Facts"
+          }
+        }
+      }
+    },
+    "Wetter einschalten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on weather"
+          }
+        }
+      }
+    },
+    "Wetter im Gruß": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather in the greeting"
+          }
+        }
+      }
+    },
+    "Wetter: Open-Meteo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather: Open-Meteo"
           }
         }
       }
@@ -8275,6 +8828,16 @@
       }
     },
     "Zhang D. et al., CMAJ 2016": {},
+    "Zieh dich warm an, das wird ein kühler Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress warmly, it'll be a cool day."
+          }
+        }
+      }
+    },
     "Ziel": {
       "localizations": {
         "en": {
@@ -8635,6 +9198,16 @@
         }
       }
     },
+    "bewölkt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cloudy"
+          }
+        }
+      }
+    },
     "bisher, Stand %@": {
       "localizations": {
         "en": {
@@ -8699,6 +9272,16 @@
         }
       }
     },
+    "neblig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "foggy"
+          }
+        }
+      }
+    },
     "pro 100 g": {
       "localizations": {
         "en": {
@@ -8725,6 +9308,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "entered by you"
+          }
+        }
+      }
+    },
+    "sonnig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sunny"
+          }
+        }
+      }
+    },
+    "teils bewölkt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "partly cloudy"
           }
         }
       }

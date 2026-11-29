@@ -49,8 +49,10 @@ struct MainTabView: View {
                 BodyView(profile: profile, health: health)
             }
         }
+        .seasonalOverlay()
         .task {
             ExerciseLibrary.seedIfNeeded(in: context)
+            await SeasonalAppIcon.apply()
             GymGeofence.shared.start(container: context.container)
             // Phase 2 braucht zusätzliche Berechtigungen (Ernährung schreiben, Workouts lesen).
             // Apple Health fragt nur nach, was noch nicht beantwortet wurde.
@@ -61,6 +63,7 @@ struct MainTabView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             today = DayKey(.now, calendar: .current)
+            Task { await SeasonalAppIcon.apply() }
             Task { await WorkoutHealthSync(context: context, health: health).processFinishedSessions() }
         }
     }

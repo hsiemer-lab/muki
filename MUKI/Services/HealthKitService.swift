@@ -345,6 +345,25 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         }
     }
 
+    /// Observer für Schlafdaten, der auch im Hintergrund läuft (Background Delivery weckt die App).
+    /// Muss bei jedem App-Start registriert werden, damit iOS die Zustellung zuordnen kann.
+    func startSleepObserver(_ handler: @escaping @Sendable () async -> Void) {
+        guard isAvailable else { return }
+        let query = HKObserverQuery(sampleType: HKCategoryType(.sleepAnalysis), predicate: nil) { _, completionHandler, error in
+            guard error == nil else {
+                completionHandler()
+                return
+            }
+            // iOS verlangt den Aufruf, sobald die Arbeit erledigt ist.
+            nonisolated(unsafe) let finish = completionHandler
+            Task {
+                await handler()
+                finish()
+            }
+        }
+        store.execute(query)
+    }
+
     // MARK: - Private
 
     /// Tagessummen; HealthKit entfernt dabei Duplikate mehrerer Quellen nach Quellen-Priorität.

@@ -12,6 +12,7 @@ struct MUKIApp: App {
 
     init() {
         AppSettings.register()
+        MorningSettings.registerDefaults()
         #if targetEnvironment(simulator)
         // Im Simulator gibt es keine Polar-/Withings-Daten → synthetische Werte.
         health = MockHealthService()
@@ -19,7 +20,10 @@ struct MUKIApp: App {
         foodAI = MockFoodAIService()
         trainingAI = MockTrainingAI()
         #else
-        health = HealthKitService()
+        let healthKit = HealthKitService()
+        health = healthKit
+        // Guten-Morgen-Mitteilung: Apple Health weckt MUKI, wenn neue Schlafdaten da sind.
+        healthKit.startSleepObserver { await MorningNotifier.handleSleepUpdate(health: healthKit) }
         foodAI = OnDeviceFoodAI()
         trainingAI = OnDeviceTrainingAI()
         #endif

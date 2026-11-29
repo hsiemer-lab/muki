@@ -184,3 +184,11 @@ Grundidee: 2 Krafteinheiten pro Woche zusätzlich zum Sport (A und B). Schwere G
 | Tennis/Padel, Wandern | Weniger spezifische Studien. Die Auswahl folgt allgemeinen Prinzipien (Rotationskraft, Schultergesundheit, Exzentrik). Das steht auch so in der App. | – |
 
 Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen Abstracts geprüft. Konkrete Prozentangaben stehen nur bei Fußball, wo die Studienlage sehr klar ist.
+
+## 17. Guten Morgen: Signal, Wetter, Schlaf-Einordnung
+
+- **Wecker/Aufstehen:** iOS gibt Apps keinen Zugriff auf Wecker oder Weckzeiten. Das zuverlässigste verfügbare Signal ist das Ende der Nacht, das der Tracker nach Apple Health schreibt. Per `HKObserverQuery` und Background Delivery wird MUKI dabei geweckt. Die Verzögerung hängt von der Synchronisierung des Trackers ab, deshalb gibt es den Fallback „erstes Öffnen am Morgen“.
+- **Wetterquelle:** Open-Meteo (open-meteo.com), freie API für nicht-kommerzielle Nutzung, ohne Schlüssel. Genutzt werden die Tageswerte `weather_code` (WMO-Code 4677), Min/Max-Temperatur, maximale Regenwahrscheinlichkeit, Wind und UV-Index. WeatherKit wäre mit einem bezahlten Apple-Entwicklerkonto möglich.
+- **Tipps:** UV ≥ 6 gilt bei WHO und BfS als „hoch“, dann ist Sonnenschutz empfohlen. Glättegefahr besteht bei Tiefstwert ≤ 0 °C und Niederschlag. Ab 28 °C kommt der Hinweis aufs Trinken, ab Böen von 40 km/h der Wind-Tipp (Faustwerte, keine Warnungen; amtliche Warnungen kommen vom DWD).
+- **Schlaf einer Nacht:** Die Bewertung lehnt sich an die Empfehlung ≥ 7 h an (AASM/SRS, Watson et al. 2015). Die Wochen-Bewertung mit Regelmäßigkeit steht in §13.
+- **Datenschutz:** Gesendet wird nur der gerundete Ort. Die Mitteilung enthält Schlaf- und Wetterwerte und ist auf dem Sperrbildschirm sichtbar, deshalb ist sie standardmäßig aus.

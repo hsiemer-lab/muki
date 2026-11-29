@@ -107,6 +107,7 @@ struct SettingsView: View {
                 } footer: {
                     Text("Nur an Tagen ohne Messung. Die Hinweis-Karte auf „Heute“ erscheint ab 11 Uhr immer, die Mitteilung nur mit diesem Schalter.")
                 }
+                MorningSettingsSection()
                 Section {
                     Toggle("Rauch-Zähler auf „Heute“", isOn: $smokingEnabled)
                     NavigationLink("Rauch-Zähler: Verlauf") { SmokingDetailView() }
@@ -274,6 +275,44 @@ struct ActivityGoalSettingsSection: View {
             Text("Aktivitätsziel")
         } footer: {
             Text("Innerer Ring in der Tagesbilanz: aktive Kalorien heute. Automatisch = dein üblicher Wert der letzten 14 Tage.")
+        }
+    }
+}
+
+/// Guten-Morgen-Gruß, Wetter und Jahreszeiten-Optik.
+struct MorningSettingsSection: View {
+    @AppStorage(MorningSettings.greetingKey) private var greeting = true
+    @AppStorage(MorningSettings.notifyKey) private var notify = false
+    @AppStorage(MorningSettings.weatherKey) private var weather = false
+    @AppStorage(MorningSettings.seasonalLookKey) private var seasonalLook = true
+    @AppStorage(MorningSettings.seasonalIconKey) private var seasonalIcon = true
+
+    var body: some View {
+        Section {
+            Toggle("Guten-Morgen-Gruß", isOn: $greeting)
+            Toggle("Auch als Mitteilung", isOn: $notify)
+                .disabled(!greeting)
+                .onChange(of: notify) { _, on in
+                    guard on else { return }
+                    Task { if !(await ScaleReminderNotifier.requestPermission()) { notify = false } }
+                }
+            Toggle("Wetter im Gruß", isOn: $weather)
+                .onChange(of: weather) { _, on in
+                    if !on { WeatherService.forget() }
+                }
+        } header: {
+            Text("Guten Morgen")
+        } footer: {
+            Text("Den Wecker kann keine App erkennen. MUKI grüßt dich, sobald dein Tracker das Ende der Nacht an Apple Health meldet, sonst beim ersten Öffnen am Morgen. Fürs Wetter wird dein Ort auf ca. 10 km gerundet und an Open-Meteo geschickt (kostenlos, ohne Konto). Er bleibt sonst auf deinem iPhone.")
+        }
+        Section {
+            Toggle("Jahreszeiten-Deko", isOn: $seasonalLook)
+            Toggle("Weihnachtsmütze am App-Symbol", isOn: $seasonalIcon)
+                .onChange(of: seasonalIcon) { _, _ in Task { await SeasonalAppIcon.apply() } }
+        } header: {
+            Text("Optik")
+        } footer: {
+            Text("Schnee im Winter, Blätter im Herbst, Blüten im Frühling – dezent und ohne Bewegung, wenn „Bewegung reduzieren“ an ist. Die Mütze trägt das Symbol vom ersten Advent bis 26. Dezember; iOS meldet den Wechsel kurz.")
         }
     }
 }

@@ -22,6 +22,8 @@ struct TodayView: View {
     @AppStorage("reminder.scale.popupDay") private var scalePopupShownDay = ""
     @Environment(\.openURL) private var openURL
     @State private var showsSupplements = false
+    @State private var morningContent: MorningContent?
+    @AppStorage(MorningSettings.greetingKey) private var morningGreeting = true
     @Query private var entries: [FoodEntry]
     @Query(filter: #Predicate<Supplement> { !$0.isArchived }) private var supplements: [Supplement]
     @Query private var supplementIntakes: [SupplementIntake]
@@ -88,7 +90,13 @@ struct TodayView: View {
             .sheet(item: $explanation) { ExplanationSheet(explanation: $0) }
             .sheet(isPresented: $showsSettings, onDismiss: { Task { await reload() } }) { SettingsView() }
         }
-        .onChange(of: model.snapshot?.loadedAt) { _, _ in showScalePopupIfNeeded() }
+        .onChange(of: model.snapshot?.loadedAt) { _, _ in
+            showMorningGreetingIfNeeded()
+            showScalePopupIfNeeded()
+        }
+        .fullScreenCover(item: $morningContent) { content in
+            MorningGreetingView(content: content) { morningContent = nil }
+        }
         .onChange(of: widgetToken, initial: true) { _, _ in
             guard let snapshot = model.snapshot, day == DayKey(.now, calendar: .current) else { return }
             WidgetBridge.update(balance: snapshot.withIntake(intake).balance, day: day)
@@ -111,6 +119,45 @@ struct TodayView: View {
         }
     }
 
+    // MARK: - Guten Morgen
+
+    /// Einmal am Morgen, sobald die Nacht vorbei ist (oder ohne Schlafdaten beim ersten Öffnen).
+    private func showMorningGreetingIfNeeded() {
+        guard morningGreeting, morningContent == nil, let snapshot = model.snapshot,
+              day == DayKey(.now, calendar: .current) else { return }
+        let calendar = Calendar.current
+        let lastNight = snapshot.sleepNights.last { $0.day == day }
+        // Mit Tracker warten, bis die Nacht in Apple Health ist – ab 9 Uhr kommt der Gruß aber auf jeden Fall.
+        let waitForNight = lastNight == nil && !snapshot.sleepNights.isEmpty && calendar.component(.hour, from: .now) < 9
+        guard !waitForNight, MorningGreeting.shouldGreet(
+            now: .now, lastGreetedDay: MorningSettings.lastGreetedDay,
+            lastNightEnd: lastNight?.end, calendar: calendar
+        ) else { return }
+        MorningSettings.markGreeted(day)
+        Task {
+            let weather = await WeatherService.today(refreshLocation: true)
+            morningContent = MorningContent(
+                day: day,
+                season: Season.look(.now, calendar: calendar),
+                isChristmasTime: Season.isChristmasTime(.now, calendar: calendar),
+                lastNight: lastNight,
+                weather: weather,
+                calorieTargetKcal: snapshot.withIntake(intake).balance.todayTargetKcal,
+                trainingToday: plannedTrainingToday
+            )
+        }
+    }
+
+    /// Name des nächsten Plans, wenn heute ein fester Trainingstag ist.
+    private var plannedTrainingToday: String? {
+        let weekday = Calendar.current.component(.weekday, from: .now)
+        let isoWeekday = (weekday + 5) % 7 + 1
+        guard AppSettings.trainingWeekdays.contains(isoWeekday) else { return nil }
+        let lastPlanID = sessions.first { !$0.isRunning && $0.plan != nil }?.plan?.id
+        let nextID = PlanRotation.next(orderedPlans: plans.map(\.id), lastCompleted: lastPlanID)
+        return plans.first { $0.id == nextID }?.name
+    }
+
     // MARK: - Waagen-Hinweis
 
     /// Heute (ab 11 Uhr) noch keine Messung.
@@ -121,6 +168,7 @@ struct TodayView: View {
 
     /// Einmal am Tag als Popup, danach nur noch als Symbol.
     private func showScalePopupIfNeeded() {
+        guard morningContent == nil else { return }
         guard needsScale else {
             scalePopupVisible = false
             return
