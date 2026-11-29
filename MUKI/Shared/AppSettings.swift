@@ -104,8 +104,8 @@ enum FitnessTracker: String, CaseIterable, Identifiable {
         case .fitbit: "Fitbit"
         case .oura: "Oura"
         case .samsung: "Samsung"
-        case .withings: "Withings-Uhr"
-        case .other: "Fitness-Tracker"
+        case .withings: String(localized: "Withings-Uhr")
+        case .other: String(localized: "Fitness-Tracker")
         }
     }
 
@@ -113,14 +113,14 @@ enum FitnessTracker: String, CaseIterable, Identifiable {
     var companionApp: String {
         switch self {
         case .polar: "Polar Flow"
-        case .whoop: "WHOOP-App"
-        case .appleWatch: "Apple Watch (automatisch)"
+        case .whoop: String(localized: "WHOOP-App")
+        case .appleWatch: String(localized: "Apple Watch (automatisch)")
         case .garmin: "Garmin Connect"
-        case .fitbit: "Fitbit-App"
-        case .oura: "Oura-App"
+        case .fitbit: String(localized: "Fitbit-App")
+        case .oura: String(localized: "Oura-App")
         case .samsung: "Samsung Health"
-        case .withings: "Withings-App"
-        case .other: "App deines Trackers"
+        case .withings: String(localized: "Withings-App")
+        case .other: String(localized: "App deines Trackers")
         }
     }
 

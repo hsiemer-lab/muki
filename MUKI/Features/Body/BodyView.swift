@@ -149,7 +149,7 @@ struct BodyView: View {
         let points = recent(snapshot.weight)
         return Card(action: { explanation = TodayExplanations.weight(snapshot.today) }) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Gewicht", systemImage: "scalemass")
+                CardHeader(title: String(localized: "Gewicht"), systemImage: "scalemass")
                 if let last = points.last, let first = points.first {
                     HStack(alignment: .firstTextBaseline) {
                         BigValue(value: Fmt.kg(last.trend), caption: String(localized: "Trend"))
@@ -266,7 +266,7 @@ struct BodyView: View {
         return Card(action: { explanation = TodayExplanations.tdee(snapshot.today.balance) }) {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(
-                    title: "Tagesbedarf",
+                    title: String(localized: "Tagesbedarf"),
                     systemImage: "flame",
                     badge: (calibration?.isCalibrated ?? false)
                         ? StatusBadge(text: String(localized: "Kalibriert seit \(calibration?.calibratedDays ?? 0) Tagen"), kind: .calibrated)

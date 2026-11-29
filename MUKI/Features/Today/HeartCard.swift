@@ -15,7 +15,7 @@ struct HeartCard: View {
     var body: some View {
         Card(action: onTap) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Herz", systemImage: "heart")
+                CardHeader(title: String(localized: "Herz"), systemImage: "heart")
                 if heart.isEmpty {
                     Text("Keine Pulsdaten in Apple Health. Viele Tracker übertragen den Puls nur während des Trainings.")
                         .font(.callout).foregroundStyle(.secondary)
@@ -105,28 +105,28 @@ struct HeartCard: View {
     static func explanation(_ heart: HeartSummary) -> Explanation {
         var rows: [Explanation.Row] = []
         if let resting = heart.latestResting {
-            rows.append(.init(label: "Ruhepuls (\(Fmt.date(resting.day.startDate(in: .current))))", value: "\(Fmt.number(resting.bpm)) bpm", emphasized: true))
+            rows.append(.init(label: String(localized: "Ruhepuls (\(Fmt.date(resting.day.startDate(in: .current))))"), value: "\(Fmt.number(resting.bpm)) bpm", emphasized: true))
         }
         if let hrv = heart.latestHRV {
-            rows.append(.init(label: "HRV (SDNN)", value: "\(Fmt.number(hrv.ms)) ms"))
+            rows.append(.init(label: String(localized: "HRV (SDNN)"), value: "\(Fmt.number(hrv.ms)) ms"))
         }
         if let low = heart.todayMin, let average = heart.todayAverage, let high = heart.todayMax {
-            rows.append(.init(label: "Puls heute (min/Ø/max)", value: "\(Fmt.number(low)) / \(Fmt.number(average)) / \(Fmt.number(high))"))
+            rows.append(.init(label: String(localized: "Puls heute (min/Ø/max)"), value: "\(Fmt.number(low)) / \(Fmt.number(average)) / \(Fmt.number(high))"))
         }
         if let workout = heart.lastWorkoutAverage {
-            rows.append(.init(label: "Ø letztes Training", value: "\(Fmt.number(workout)) bpm"))
+            rows.append(.init(label: String(localized: "Ø letztes Training"), value: "\(Fmt.number(workout)) bpm"))
         }
         return Explanation(
-            title: "Herz",
-            summary: "Werte aus Apple Health. Was angezeigt wird, hängt davon ab, was dein Tracker überträgt.",
+            title: String(localized: "Herz"),
+            summary: String(localized: "Werte aus Apple Health. Was angezeigt wird, hängt davon ab, was dein Tracker überträgt."),
             rows: rows,
             notes: [
-                "Ruhepuls: MUKI vergleicht die letzten 3 Tage mit deinem eigenen Mittel der 30 Tage davor. Ab 5 Schlägen mehr gibt es einen freundlichen Hinweis – das ist kein Befund, nur ein Blick auf deinen Trend.",
-                "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf.",
-                "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV.",
-                "MUKI stellt keine Diagnose. Bei Beschwerden bitte ärztlich abklären lassen.",
+                String(localized: "Ruhepuls: MUKI vergleicht die letzten 3 Tage mit deinem eigenen Mittel der 30 Tage davor. Ab 5 Schlägen mehr gibt es einen freundlichen Hinweis – das ist kein Befund, nur ein Blick auf deinen Trend."),
+                String(localized: "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf."),
+                String(localized: "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV."),
+                String(localized: "MUKI stellt keine Diagnose. Bei Beschwerden bitte ärztlich abklären lassen."),
             ],
-            source: "Apple Health (\(AppSettings.tracker.displayName))"
+            source: String(localized: "Apple Health (\(AppSettings.tracker.displayName))")
         )
     }
 }

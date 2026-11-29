@@ -8,9 +8,9 @@ enum FoodLookupError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidBarcode: "Der Barcode ist ungültig."
-        case .server(let status): "Open Food Facts antwortet nicht (Fehler \(status)). Versuch es später noch einmal."
-        case .offline: "Keine Internetverbindung."
+        case .invalidBarcode: String(localized: "Der Barcode ist ungültig.")
+        case .server(let status): String(localized: "Open Food Facts antwortet nicht (Fehler \(status)). Versuch es später noch einmal.")
+        case .offline: String(localized: "Keine Internetverbindung.")
         }
     }
 }

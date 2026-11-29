@@ -38,7 +38,7 @@ enum MachineManufacturer: String, Codable, CaseIterable, Identifiable {
         case .panatta: "Panatta"
         case .starTrac: "Star Trac"
         case .bodyBike: "BODYBIKE"
-        case .other: "Sonstige"
+        case .other: String(localized: "Sonstige")
         }
     }
 }

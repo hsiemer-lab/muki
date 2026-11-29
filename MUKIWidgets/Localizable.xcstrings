@@ -1,0 +1,106 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "%@ %@ · %@ g Eiweiß": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@ · %@ g protein"
+          }
+        }
+      }
+    },
+    "Danach: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then: %@"
+          }
+        }
+      }
+    },
+    "Einmal öffnen, dann erscheinen hier deine Werte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app once, then your values appear here."
+          }
+        }
+      }
+    },
+    "Eiweiß %@ / %@ g": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein %@ / %@ g"
+          }
+        }
+      }
+    },
+    "Restbudget %@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining budget %@ %@"
+          }
+        }
+      }
+    },
+    "Restbudget & Eiweiß": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining budget & protein"
+          }
+        }
+      }
+    },
+    "Wie viel heute noch drin ist und wie weit du beim Eiweiß bist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much is left today and how far along you are with protein."
+          }
+        }
+      }
+    },
+    "kcal gegönnt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal treated"
+          }
+        }
+      }
+    },
+    "kein Ziel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no target"
+          }
+        }
+      }
+    },
+    "noch kcal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal left"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

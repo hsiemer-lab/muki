@@ -175,10 +175,10 @@ struct MealPicker: View {
 extension MealType {
     var shortName: String {
         switch self {
-        case .breakfast: "Früh"
-        case .lunch: "Mittag"
-        case .dinner: "Abend"
-        case .snack: "Snack"
+        case .breakfast: String(localized: "Früh")
+        case .lunch: String(localized: "Mittag")
+        case .dinner: String(localized: "Abend")
+        case .snack: String(localized: "Snack")
         }
     }
 }

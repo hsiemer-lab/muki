@@ -5,8 +5,8 @@ import MUKICore
 extension Sex {
     var displayName: String {
         switch self {
-        case .male: "Männlich"
-        case .female: "Weiblich"
+        case .male: String(localized: "Männlich")
+        case .female: String(localized: "Weiblich")
         }
     }
 }
@@ -14,11 +14,11 @@ extension Sex {
 extension GoalOption {
     var displayName: String {
         switch self {
-        case .loseFat: "Abnehmen"
-        case .buildMuscle: "Muskelaufbau"
-        case .maintain: "Gewicht halten"
-        case .endurance: "Ausdauer"
-        case .overviewOnly: "Nur Überblick"
+        case .loseFat: String(localized: "Abnehmen")
+        case .buildMuscle: String(localized: "Muskelaufbau")
+        case .maintain: String(localized: "Gewicht halten")
+        case .endurance: String(localized: "Ausdauer")
+        case .overviewOnly: String(localized: "Nur Überblick")
         }
     }
 
@@ -34,11 +34,11 @@ extension GoalOption {
 
     var detail: String {
         switch self {
-        case .loseFat: "Körperfett reduzieren"
-        case .buildMuscle: "Kraft und Muskelmasse steigern"
-        case .maintain: "Aktuelles Gewicht stabil halten"
-        case .endurance: "Mehr Energie für Ausdauertraining"
-        case .overviewOnly: "Nur Werte ansehen, kein Kalorienziel"
+        case .loseFat: String(localized: "Körperfett reduzieren")
+        case .buildMuscle: String(localized: "Kraft und Muskelmasse steigern")
+        case .maintain: String(localized: "Aktuelles Gewicht stabil halten")
+        case .endurance: String(localized: "Mehr Energie für Ausdauertraining")
+        case .overviewOnly: String(localized: "Nur Werte ansehen, kein Kalorienziel")
         }
     }
 }
@@ -46,12 +46,12 @@ extension GoalOption {
 extension GoalMode {
     var displayName: String {
         switch self {
-        case .loseWeight: "Abnehmen"
-        case .buildMuscle: "Muskelaufbau"
-        case .recomposition: "Abnehmen + Muskelaufbau"
-        case .maintain: "Gewicht halten"
-        case .endurance: "Ausdauer"
-        case .overview: "Nur Überblick"
+        case .loseWeight: String(localized: "Abnehmen")
+        case .buildMuscle: String(localized: "Muskelaufbau")
+        case .recomposition: String(localized: "Abnehmen + Muskelaufbau")
+        case .maintain: String(localized: "Gewicht halten")
+        case .endurance: String(localized: "Ausdauer")
+        case .overview: String(localized: "Nur Überblick")
         }
     }
 }
@@ -59,9 +59,9 @@ extension GoalMode {
 extension Tempo {
     var displayName: String {
         switch self {
-        case .gentle: "Sanft"
-        case .moderate: "Moderat"
-        case .fast: "Zügig"
+        case .gentle: String(localized: "Sanft")
+        case .moderate: String(localized: "Moderat")
+        case .fast: String(localized: "Zügig")
         }
     }
 }
@@ -69,8 +69,8 @@ extension Tempo {
 extension ProteinSettings.Basis {
     var displayName: String {
         switch self {
-        case .bodyMass: "Körpergewicht"
-        case .leanMass: "Magermasse"
+        case .bodyMass: String(localized: "Körpergewicht")
+        case .leanMass: String(localized: "Magermasse")
         }
     }
 }
@@ -78,10 +78,10 @@ extension ProteinSettings.Basis {
 extension MealType {
     var displayName: String {
         switch self {
-        case .breakfast: "Frühstück"
-        case .lunch: "Mittagessen"
-        case .dinner: "Abendessen"
-        case .snack: "Snacks"
+        case .breakfast: String(localized: "Frühstück")
+        case .lunch: String(localized: "Mittagessen")
+        case .dinner: String(localized: "Abendessen")
+        case .snack: String(localized: "Snacks")
         }
     }
 
@@ -98,17 +98,17 @@ extension MealType {
 extension MuscleGroup {
     var displayName: String {
         switch self {
-        case .chest: "Brust"
-        case .back: "Rücken"
-        case .shoulders: "Schultern"
-        case .biceps: "Bizeps"
-        case .triceps: "Trizeps"
-        case .forearms: "Unterarme"
-        case .abs: "Bauch"
-        case .quads: "Oberschenkel vorne"
-        case .hamstrings: "Oberschenkel hinten"
-        case .glutes: "Po"
-        case .calves: "Waden"
+        case .chest: String(localized: "Brust")
+        case .back: String(localized: "Rücken")
+        case .shoulders: String(localized: "Schultern")
+        case .biceps: String(localized: "Bizeps")
+        case .triceps: String(localized: "Trizeps")
+        case .forearms: String(localized: "Unterarme")
+        case .abs: String(localized: "Bauch")
+        case .quads: String(localized: "Oberschenkel vorne")
+        case .hamstrings: String(localized: "Oberschenkel hinten")
+        case .glutes: String(localized: "Po")
+        case .calves: String(localized: "Waden")
         }
     }
 }
@@ -116,9 +116,9 @@ extension MuscleGroup {
 extension BodyRegion {
     var displayName: String {
         switch self {
-        case .upper: "Oberkörper"
-        case .lower: "Unterkörper"
-        case .core: "Rumpf"
+        case .upper: String(localized: "Oberkörper")
+        case .lower: String(localized: "Unterkörper")
+        case .core: String(localized: "Rumpf")
         }
     }
 }
@@ -126,12 +126,12 @@ extension BodyRegion {
 extension Equipment {
     var displayName: String {
         switch self {
-        case .machine: "Gerät"
-        case .cable: "Kabelzug"
-        case .barbell: "Langhantel"
-        case .dumbbell: "Kurzhantel"
-        case .bodyweight: "Eigengewicht"
-        case .other: "Sonstiges"
+        case .machine: String(localized: "Gerät")
+        case .cable: String(localized: "Kabelzug")
+        case .barbell: String(localized: "Langhantel")
+        case .dumbbell: String(localized: "Kurzhantel")
+        case .bodyweight: String(localized: "Eigengewicht")
+        case .other: String(localized: "Sonstiges")
         }
     }
 
@@ -150,21 +150,21 @@ extension Equipment {
 extension MachineKind {
     var displayName: String {
         switch self {
-        case .selectorized: "Gerät mit Steckgewicht"
-        case .plateLoaded: "Gerät mit Hantelscheiben"
-        case .cable: "Kabelzug / Kabelturm"
-        case .smith: "Multipresse"
-        case .other: "Sonstiges"
+        case .selectorized: String(localized: "Gerät mit Steckgewicht")
+        case .plateLoaded: String(localized: "Gerät mit Hantelscheiben")
+        case .cable: String(localized: "Kabelzug / Kabelturm")
+        case .smith: String(localized: "Multipresse")
+        case .other: String(localized: "Sonstiges")
         }
     }
 
     var detail: String {
         switch self {
-        case .selectorized: "Gewichtsblock, du steckst einen Stift um."
-        case .plateLoaded: "Du legst Scheiben auf (z. B. Beinpresse, Hammer Strength)."
-        case .cable: "Seilzug mit Griff, oft mit Umlenkrollen."
-        case .smith: "Langhantel in einer Führung."
-        case .other: "Passt nicht in die anderen Gruppen."
+        case .selectorized: String(localized: "Gewichtsblock, du steckst einen Stift um.")
+        case .plateLoaded: String(localized: "Du legst Scheiben auf (z. B. Beinpresse, Hammer Strength).")
+        case .cable: String(localized: "Seilzug mit Griff, oft mit Umlenkrollen.")
+        case .smith: String(localized: "Langhantel in einer Führung.")
+        case .other: String(localized: "Passt nicht in die anderen Gruppen.")
         }
     }
 }

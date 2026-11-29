@@ -37,12 +37,12 @@ struct OnboardingView: View {
 
     private var title: String {
         switch model.step {
-        case .welcome: "Willkommen"
-        case .goals: "Dein Ziel"
-        case .body: "Über dich"
-        case .target: "Zielwert & Tempo"
-        case .training: "Training & Eiweiß"
-        case .health: "Apple Health"
+        case .welcome: String(localized: "Willkommen")
+        case .goals: String(localized: "Dein Ziel")
+        case .body: String(localized: "Über dich")
+        case .target: String(localized: "Zielwert & Tempo")
+        case .training: String(localized: "Training & Eiweiß")
+        case .health: String(localized: "Apple Health")
         }
     }
 

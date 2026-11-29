@@ -102,7 +102,7 @@ final class FoodItem {
     /// Lesbare Herkunft der Nährwerte.
     var sourceDescription: String {
         switch source {
-        case .openFoodFacts: String(localized: "Open Food Facts")
+        case .openFoodFacts: "Open Food Facts"
         case .manual: String(localized: "selbst eingegeben")
         case .catalog: String(localized: "MUKI-Basisliste (Richtwerte)")
         case .aiEstimate: String(localized: "KI-Schätzung auf dem iPhone – bitte prüfen")

@@ -17,8 +17,8 @@ enum HealthServiceError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notAvailable: "Apple Health ist auf diesem Gerät nicht verfügbar."
-        case .workoutNotSaved: "Das Training konnte nicht in Apple Health gespeichert werden."
+        case .notAvailable: String(localized: "Apple Health ist auf diesem Gerät nicht verfügbar.")
+        case .workoutNotSaved: String(localized: "Das Training konnte nicht in Apple Health gespeichert werden.")
         }
     }
 }

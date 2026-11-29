@@ -220,7 +220,7 @@ struct TodayView: View {
     private func budgetCard(_ balance: DailyBalance) -> some View {
         Card(action: { explanation = TodayExplanations.calorieTarget(balance) }) {
             VStack(alignment: .leading, spacing: Theme.spacing) {
-                CardHeader(title: "Tagesbilanz", systemImage: "flame", badge: tdeeBadge(balance.tdee))
+                CardHeader(title: String(localized: "Tagesbilanz"), systemImage: "flame", badge: tdeeBadge(balance.tdee))
                 if let todayTarget = balance.todayTargetKcal {
                     CalorieRing(eaten: balance.eatenKcal, target: todayTarget)
                         .frame(maxWidth: 230)
@@ -251,7 +251,7 @@ struct TodayView: View {
                 if let protein = balance.protein {
                     Button { explanation = TodayExplanations.protein(balance) } label: {
                         NutrientBar(
-                            title: "Eiweiß",
+                            title: String(localized: "Eiweiß"),
                             current: balance.eatenProteinGrams,
                             target: protein.grams,
                             unit: "g",
@@ -273,9 +273,9 @@ struct TodayView: View {
     private func energyCard(_ snapshot: TodaySnapshot) -> some View {
         Card(action: { explanation = TodayExplanations.energyToday(snapshot) }) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Verbrauch heute", systemImage: "bolt.heart")
+                CardHeader(title: String(localized: "Verbrauch heute"), systemImage: "bolt.heart")
                 if let kcal = snapshot.balance.energyTodayCorrectedKcal {
-                    BigValue(value: Fmt.kcal(kcal), caption: "bisher, Stand \(Fmt.time(snapshot.loadedAt))")
+                    BigValue(value: Fmt.kcal(kcal), caption: String(localized: "bisher, Stand \(Fmt.time(snapshot.loadedAt))"))
                 } else {
                     Text("Noch keine Daten von \(AppSettings.tracker.displayName) für heute").foregroundStyle(.secondary)
                 }
@@ -294,7 +294,7 @@ struct TodayView: View {
     private func stepsCard(_ snapshot: TodaySnapshot) -> some View {
         Card(action: { explanation = TodayExplanations.steps(snapshot) }) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Schritte", systemImage: "figure.walk")
+                CardHeader(title: String(localized: "Schritte"), systemImage: "figure.walk")
                 BigValue(value: snapshot.stepsToday.map { Fmt.number($0) } ?? "–")
             }
         }
@@ -303,7 +303,7 @@ struct TodayView: View {
     private func weightCard(_ snapshot: TodaySnapshot) -> some View {
         Card(action: { explanation = TodayExplanations.weight(snapshot) }) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Gewichtstrend", systemImage: "scalemass")
+                CardHeader(title: String(localized: "Gewichtstrend"), systemImage: "scalemass")
                 if let trend = snapshot.weightTrend.last {
                     HStack(alignment: .firstTextBaseline) {
                         BigValue(value: Fmt.kg(trend.trend), caption: weightCaption(snapshot))
@@ -340,14 +340,14 @@ struct TodayView: View {
                     Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
                 }
                 if let running {
-                    BigValue(value: running.planName, caption: "Läuft gerade – tippen zum Fortsetzen")
+                    BigValue(value: running.planName, caption: String(localized: "Läuft gerade – tippen zum Fortsetzen"))
                 } else if let done = todays.first(where: { !$0.isRunning }) {
                     BigValue(
                         value: "Erledigt: \(done.planName)",
-                        caption: "\(done.completedSets.count) Sätze · \(Fmt.duration(done.duration))"
+                        caption: String(localized: "\(done.completedSets.count) Sätze · \(Fmt.duration(done.duration))")
                     )
                 } else if let next {
-                    BigValue(value: next.name, caption: "Als Nächstes dran")
+                    BigValue(value: next.name, caption: String(localized: "Als Nächstes dran"))
                 } else {
                     Text("Noch kein Trainingsplan").foregroundStyle(.secondary)
                 }

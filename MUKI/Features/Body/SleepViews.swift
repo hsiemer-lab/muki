@@ -76,36 +76,36 @@ enum SleepTexts {
     static func explanation(nights: [SleepNight], evaluation: SleepAnalysis.Evaluation?) -> Explanation {
         guard let last = nights.last, let evaluation else {
             return Explanation(
-                title: "Schlaf",
-                summary: "Noch keine Schlafdaten in Apple Health. Polar Flow (oder dein Tracker) muss Schlaf an Apple Health übertragen, und MUKI braucht Lesezugriff (Health-App → Profil → Apps → MUKI → Schlaf)."
+                title: String(localized: "Schlaf"),
+                summary: String(localized: "Noch keine Schlafdaten in Apple Health. Polar Flow (oder dein Tracker) muss Schlaf an Apple Health übertragen, und MUKI braucht Lesezugriff (Health-App → Profil → Apps → MUKI → Schlaf).")
             )
         }
         var rows: [Explanation.Row] = [
-            .init(label: "Geschlafen", value: hours(last.asleep), emphasized: true),
-            .init(label: "Im Bett", value: hours(last.inBed)),
+            .init(label: String(localized: "Geschlafen"), value: hours(last.asleep), emphasized: true),
+            .init(label: String(localized: "Im Bett"), value: hours(last.inBed)),
         ]
         if let efficiency = last.efficiency {
-            rows.append(.init(label: "Effizienz", value: Fmt.percent(fraction: efficiency, decimals: 0)))
+            rows.append(.init(label: String(localized: "Effizienz"), value: Fmt.percent(fraction: efficiency, decimals: 0)))
         }
         if let average = evaluation.averageAsleep {
-            rows.append(.init(label: "Ø letzte \(min(nights.count, 7)) Nächte", value: hours(average)))
+            rows.append(.init(label: String(localized: "Ø letzte \(min(nights.count, 7)) Nächte"), value: hours(average)))
         }
         if let sri = evaluation.sleepRegularityIndex {
-            rows.append(.init(label: "Regelmäßigkeit (SRI)", value: Fmt.number(sri)))
+            rows.append(.init(label: String(localized: "Regelmäßigkeit (SRI)"), value: Fmt.number(sri)))
         }
         return Explanation(
-            title: "Schlaf",
-            summary: "Nacht auf \(Fmt.weekday(last.day.startDate(in: .current))): \(Fmt.time(last.start))–\(Fmt.time(last.end)). Bewertet werden Dauer, Effizienz und Regelmäßigkeit – die schwächste zählt fürs Gesamtbild.",
+            title: String(localized: "Schlaf"),
+            summary: String(localized: "Nacht auf \(Fmt.weekday(last.day.startDate(in: .current))): \(Fmt.time(last.start))–\(Fmt.time(last.end)). Bewertet werden Dauer, Effizienz und Regelmäßigkeit – die schwächste zählt fürs Gesamtbild."),
             rows: rows,
-            formula: "Effizienz = geschlafen ÷ im Bett\nSRI = −100 + 200 × Anteil gleicher Zustände (Schlaf/Wach) im Abstand von 24 h",
+            formula: String(localized: "Effizienz = geschlafen ÷ im Bett\nSRI = −100 + 200 × Anteil gleicher Zustände (Schlaf/Wach) im Abstand von 24 h"),
             notes: [
-                "Dauer: Für Erwachsene werden 7–9 Stunden empfohlen (ab 65: 7–8). Unter 7 Stunden gilt als zu kurz, wenn es öfter vorkommt.",
-                "Effizienz: Ab etwa 85 % gilt die Zeit im Bett als gut genutzt.",
-                "Regelmäßigkeit: In einer großen Studie (UK Biobank) hing regelmäßiger Schlaf stärker mit Gesundheit zusammen als die reine Dauer. Werte ab ca. 80 sind regelmäßig – das ist eine Orientierung, kein Grenzwert.",
-                "Schlafphasen von Fitness-Trackern sind Schätzungen aus Bewegung und Puls, nicht so genau wie im Schlaflabor.",
-                "MUKI stellt keine Diagnose. Bei anhaltenden Schlafproblemen ist ärztlicher Rat die richtige Adresse.",
+                String(localized: "Dauer: Für Erwachsene werden 7–9 Stunden empfohlen (ab 65: 7–8). Unter 7 Stunden gilt als zu kurz, wenn es öfter vorkommt."),
+                String(localized: "Effizienz: Ab etwa 85 % gilt die Zeit im Bett als gut genutzt."),
+                String(localized: "Regelmäßigkeit: In einer großen Studie (UK Biobank) hing regelmäßiger Schlaf stärker mit Gesundheit zusammen als die reine Dauer. Werte ab ca. 80 sind regelmäßig – das ist eine Orientierung, kein Grenzwert."),
+                String(localized: "Schlafphasen von Fitness-Trackern sind Schätzungen aus Bewegung und Puls, nicht so genau wie im Schlaflabor."),
+                String(localized: "MUKI stellt keine Diagnose. Bei anhaltenden Schlafproblemen ist ärztlicher Rat die richtige Adresse."),
             ],
-            source: "Watson et al. 2015 (AASM/SRS) · Hirshkowitz et al. 2015 (NSF) · Phillips et al. 2017 · Windred et al. 2024"
+            source: String(localized: "Watson et al. 2015 (AASM/SRS) · Hirshkowitz et al. 2015 (NSF) · Phillips et al. 2017 · Windred et al. 2024")
         )
     }
 }
@@ -152,7 +152,7 @@ struct SleepTodayCard: View {
     var body: some View {
         Card(action: onTap) {
             VStack(alignment: .leading, spacing: 10) {
-                CardHeader(title: "Schlaf", systemImage: "bed.double")
+                CardHeader(title: String(localized: "Schlaf"), systemImage: "bed.double")
                 if let last = nights.last, let evaluation {
                     HStack(spacing: Theme.spacing) {
                         SleepRing(asleep: last.asleep)
@@ -198,7 +198,7 @@ struct SleepBodyCard: View {
     var body: some View {
         Card(action: onTap) {
             VStack(alignment: .leading, spacing: 12) {
-                CardHeader(title: "Schlaf", systemImage: "bed.double")
+                CardHeader(title: String(localized: "Schlaf"), systemImage: "bed.double")
                 if let last = nights.last, let evaluation {
                     HStack(spacing: Theme.spacing) {
                         SleepRing(asleep: last.asleep).frame(width: 130, height: 130)
