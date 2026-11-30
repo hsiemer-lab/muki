@@ -15,7 +15,7 @@ struct TodayView: View {
     @Environment(\.modelContext) private var context
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
-    @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = true
+    @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = false
     @State private var showsTreatPlanner = false
     @State private var scalePopupVisible = false
     @State private var scaleIconBounce = 0
@@ -24,6 +24,12 @@ struct TodayView: View {
     @State private var showsSupplements = false
     @State private var morningContent: MorningContent?
     @AppStorage(MorningSettings.greetingKey) private var morningGreeting = true
+    @AppStorage(PersonalSettings.lifestyleAskedKey) private var lifestyleAsked = false
+    @AppStorage(PersonalSettings.drinksAlcoholKey) private var drinksAlcohol = true
+    @State private var showsLifestyleQuestion = false
+    @State private var todaysTip: DailyTips.Tip?
+    @State private var recap: WeeklyRecapContent?
+    @Query(sort: \SmokingEntry.date) private var smokingEntries: [SmokingEntry]
     @Query private var entries: [FoodEntry]
     @Query(filter: #Predicate<Supplement> { !$0.isArchived }) private var supplements: [Supplement]
     @Query private var supplementIntakes: [SupplementIntake]
@@ -50,6 +56,9 @@ struct TodayView: View {
                 content
                     .padding(.horizontal)
                     .padding(.bottom, 96)
+            }
+            .fullScreenCover(item: $recap) { content in
+                WeeklyRecapView(content: content) { recap = nil }
             }
             .overlay(alignment: .bottomTrailing) {
                 AddFoodButton { showsAddFood = true }
@@ -91,8 +100,14 @@ struct TodayView: View {
             .sheet(isPresented: $showsSettings, onDismiss: { Task { await reload() } }) { SettingsView() }
         }
         .onChange(of: model.snapshot?.loadedAt) { _, _ in
+            updateTip()
             showMorningGreetingIfNeeded()
+            showWeeklyRecapIfNeeded()
+            askLifestyleIfNeeded()
             showScalePopupIfNeeded()
+        }
+        .sheet(isPresented: $showsLifestyleQuestion, onDismiss: { Task { await reload() } }) {
+            LifestyleQuestionSheet()
         }
         .fullScreenCover(item: $morningContent) { content in
             MorningGreetingView(content: content) { morningContent = nil }
@@ -138,6 +153,8 @@ struct TodayView: View {
             let weather = await WeatherService.today(refreshLocation: true)
             morningContent = MorningContent(
                 day: day,
+                nickname: PersonalSettings.nickname,
+                tip: todaysTip,
                 season: Season.look(.now, calendar: calendar),
                 isChristmasTime: Season.isChristmasTime(.now, calendar: calendar),
                 lastNight: lastNight,
@@ -146,6 +163,55 @@ struct TodayView: View {
                 trainingToday: plannedTrainingToday
             )
         }
+    }
+
+    // MARK: - Tipp, Alltag, Wochenrückblick
+
+    private var isTrainingDayToday: Bool {
+        let weekday = Calendar.current.component(.weekday, from: .now)
+        let isoWeekday = (weekday + 5) % 7 + 1
+        return AppSettings.trainingWeekdays.contains(isoWeekday)
+            || sessions.contains { DayKey($0.startedAt, calendar: .current) == day }
+    }
+
+    private func updateTip() {
+        guard let snapshot = model.snapshot, day == DayKey(.now, calendar: .current) else { return }
+        let calendar = Calendar.current
+        let yesterday = day.adding(days: -1, calendar: calendar)
+        let yesterdayIntake = IntakeHistory.records(from: yesterday, through: yesterday, context: context, calendar: calendar).first
+        let proteinTarget = snapshot.withIntake(intake).balance.protein?.grams
+        let ratio: Double? = if let yesterdayIntake, yesterdayIntake.isComplete, let proteinTarget, proteinTarget > 0 {
+            yesterdayIntake.proteinGrams / proteinTarget
+        } else {
+            nil
+        }
+        let tipContext = DailyTips.Context(
+            mode: profile.mode,
+            isTrainingDay: isTrainingDayToday,
+            lastNightAsleep: snapshot.sleepNights.last { $0.day == day }?.asleep,
+            proteinYesterdayRatio: ratio,
+            stepsYesterday: nil,
+            season: Season.look(.now, calendar: calendar),
+            lifestyle: PersonalSettings.lifestyle
+        )
+        todaysTip = PersonalSettings.tipOfTheDay(context: tipContext, today: day, calendar: calendar)
+    }
+
+    /// Wer MUKI schon vor dieser Version eingerichtet hat, wird einmal nach Name, Rauchen und Alkohol gefragt.
+    private func askLifestyleIfNeeded() {
+        guard !lifestyleAsked, morningContent == nil, recap == nil else { return }
+        showsLifestyleQuestion = true
+    }
+
+    private func showWeeklyRecapIfNeeded() {
+        guard morningContent == nil, recap == nil, let snapshot = model.snapshot,
+              let week = WeeklyRecap.due(now: .now, lastShownWeek: PersonalSettings.recapShownWeek, calendar: .current)
+        else { return }
+        PersonalSettings.recapShownWeek = week
+        recap = WeeklyRecapLoader.content(
+            week: week, profile: profile, snapshot: snapshot.withIntake(intake),
+            sessions: sessions, smokingEntries: smokingEntries, context: context
+        )
     }
 
     /// Name des nächsten Plans, wenn heute ein fester Trainingstag ist.
@@ -260,7 +326,11 @@ struct TodayView: View {
                 case .drinks: DrinkCounterCard(day: day)
                 case .supplements: if !supplements.isEmpty { supplementsCard }
                 case .smoking: if smokingEnabled && day == DayKey(.now, calendar: .current) { SmokingCard() }
-                case .insights: InsightsCard(insights: insights(snapshot))
+                case .insights:
+                    if let tip = todaysTip {
+                        TipOfTheDayCard(tip: tip) { explanation = TipTexts.explanation(tip) }
+                    }
+                    InsightsCard(insights: insights(snapshot))
                 case .weight: weightCard(snapshot)
                 }
             }
@@ -294,7 +364,7 @@ struct TodayView: View {
                         Button {
                             showsTreatPlanner = true
                         } label: {
-                            Label("Genuss einplanen", systemImage: "wineglass")
+                            Label("Genuss einplanen", systemImage: drinksAlcohol ? "wineglass" : "sparkles")
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)

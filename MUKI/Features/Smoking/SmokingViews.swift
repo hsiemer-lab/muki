@@ -111,6 +111,14 @@ struct SmokingCard: View {
         SmokingStats.summary(events: entries.map(\.event), trackingSince: SmokingSettings.trackingSince, now: now, calendar: .current)
     }
 
+    /// Nur die Arten aus „Dein Alltag“ (in fester Reihenfolge).
+    @AppStorage(PersonalSettings.smokingKindsKey) private var kindsRaw: String?
+
+    private var shownKinds: [SmokingKind] {
+        let chosen = PersonalSettings.decodeKinds(kindsRaw)
+        return SmokingKind.allCases.filter { chosen.isEmpty || chosen.contains($0) }
+    }
+
     var body: some View {
         let summary = summary(now: .now)
         Card {
@@ -126,7 +134,7 @@ struct SmokingCard: View {
                 }
                 .buttonStyle(.plain)
                 HStack(spacing: 8) {
-                    ForEach(SmokingKind.allCases, id: \.self) { kind in
+                    ForEach(shownKinds, id: \.self) { kind in
                         counter(kind, count: summary.today[kind] ?? 0)
                     }
                 }

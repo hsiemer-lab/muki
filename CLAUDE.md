@@ -320,3 +320,20 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 - **Wetter (Standard aus, opt-in):** Open-Meteo ohne Schlüssel statt WeatherKit (das braucht ein bezahltes Entwicklerkonto). Der Ort wird auf 0,1° (ca. 10 km) gerundet, lokal gespeichert und nur im Vordergrund neu bestimmt. Die Vorhersage wird pro Tag zwischengespeichert. Ausschalten löscht Ort und Cache.
 - **Jahreszeiten-Optik:** Meteorologische Jahreszeiten, Winter beginnt aber schon mit dem ersten Advent. Dezenter Schnee, Blätter oder Blüten über der ganzen App (im Sommer nichts). Stillstand bei „Bewegung reduzieren“ und im Stromsparmodus. Abschaltbar.
 - **App-Symbol mit Weihnachtsmütze:** Alternatives Icon `AppIcon-Winter` (Hell, Dunkel, Eingefärbt) vom ersten Advent bis 26. Dezember, danach automatisch zurück. iOS zeigt bei jedem Wechsel einen kurzen Hinweis. Abschaltbar. Quellen in `docs/logo/icon-winter-*.svg`.
+
+## 17. Entscheidungen (Persönlich, Wochenrückblick, Körper bildlich)
+
+- **Dein Alltag** (neuer Onboarding-Schritt, für Bestandsnutzer einmalig als Sheet auf „Heute“, sonst in den Einstellungen): Vor- oder Spitzname (freiwillig, nur lokal), Rauchen (Zigaretten, Tabak-Sticks, Vape, Mehrfachauswahl, nichts = Nichtraucher:in) und Alkohol ja/nein. Nichtraucher:innen sehen keinen Rauch-Zähler, Raucher:innen nur die gewählten Arten. Ohne Alkohol gibt es keine alkoholischen Getränkevorschläge und keine Alkohol-Tipps, und „Genuss einplanen“ zeigt ein neutrales Symbol. Eintragen lässt sich trotzdem alles.
+- **Persönliche Ansprache:** „Guten Morgen, ‹Name›!“ in Gruß und Mitteilung, „Deine Woche, ‹Name›“ im Rückblick.
+- **Tipp des Tages:** feste, geprüfte Liste (31 Tipps, `MUKICore/DailyTips.swift`, Texte in `TipTexts`), jeder mit Quelle, keine KI-Texte. Die Auswahl richtet sich nach Ziel, Trainings- oder Ruhetag, kurzer Nacht (< 6,5 h), wenig Eiweiß gestern (< 80 %) und Jahreszeit. Passende Tipps haben Vorrang. Am selben Tag bleibt es der gleiche Tipp, Wiederholung frühestens nach 14 Tagen. Alkohol- und Rauch-Tipps kommen nur, wenn zutreffend, und höchstens einmal in 7 Tagen. Der Tipp steht im Morgengruß und auf „Heute“ über „Für dich“, antippbar mit Quelle.
+- **Wochenrückblick:** Sonntag ab 19 Uhr (bis Montag 12 Uhr) einmal als Vollbild im Look der Jahreszeit. Inhalt:
+  - Highlights: Bestleistung (geschätztes 1RM je Übung und Gerät), Trainings, Trend in Zielrichtung, Eiweißziel an ≥ 4 Tagen (≥ 95 %), Ø Schlaf ≥ 7 h, rauchfreie Tage (erst ab Beginn der Zählung), weniger geraucht als in der Vorwoche, Essen an allen 7 Tagen erfasst
+  - Zahlen
+  - Ausblick auf Trainingstage und den nächsten Plan
+
+  Dazu gibt es eine Mitteilung sonntags um 19 Uhr, ohne Zahlen auf dem Sperrbildschirm und abschaltbar. Im Körper-Tab lassen sich „Diese Woche“ und „Letzte Woche“ jederzeit öffnen.
+- **Körperfigur (realistisch, ohne Wertung):** Die Silhouette verändert sich mit dem Körperfett, bei Männern vor allem am Bauch, bei Frauen an Hüfte und Oberschenkeln. Mit mehr Magermasse (FFMI) werden Schultern, Brust und Arme kräftiger. Die Magermasse ist kräftig gefüllt, die Fettmasse hell darum. Gestrichelt ist der Stand vor 30 Tagen. Die Logik liegt in `MUKICore/BodyFigure.swift`.
+- **Herz auf einen Blick:** Skalen ohne Ampelfarben:
+  - Ruhepuls (Ø 7 Tage, Band 50–80)
+  - HRV gegen den eigenen Bereich (10.–90. Perzentil der letzten 60 Tage)
+  - VO₂max gegen das FRIEND-Register (Kaminsky et al. 2015) nach Alter und Geschlecht, mit ungefährem Perzentil

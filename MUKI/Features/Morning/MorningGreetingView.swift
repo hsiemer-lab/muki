@@ -4,6 +4,8 @@ import SwiftUI
 /// Alles, was im Guten-Morgen-Gruß steht.
 struct MorningContent: Equatable, Identifiable {
     let day: DayKey
+    var nickname: String?
+    var tip: DailyTips.Tip?
     let season: Season
     let isChristmasTime: Bool
     let lastNight: SleepNight?
@@ -16,6 +18,11 @@ struct MorningContent: Equatable, Identifiable {
 
 /// Lockere, freundliche Texte – ohne Zeigefinger.
 enum MorningTexts {
+    static func title(_ nickname: String?) -> String {
+        if let nickname { return String(localized: "Guten Morgen, \(nickname)!") }
+        return String(localized: "Guten Morgen!")
+    }
+
     static func subtitle(_ content: MorningContent) -> String {
         if content.isChristmasTime { return String(localized: "Schöne Adventszeit!") }
         switch content.season {
@@ -146,6 +153,13 @@ struct MorningGreetingView: View {
                     sleepCard
                     weatherCard
                     dayCard
+                    if let tip = content.tip {
+                        GreetingCard(systemImage: "lightbulb.fill") {
+                            Text("Tipp des Tages").font(.headline)
+                            Text(TipTexts.text(tip.id)).foregroundStyle(.white.opacity(0.9))
+                            Text(tip.source).font(.caption2).foregroundStyle(.white.opacity(0.6))
+                        }
+                    }
                     Text(MorningTexts.closing(content))
                         .font(.title3.weight(.semibold))
                         .frame(maxWidth: .infinity)
@@ -190,7 +204,7 @@ struct MorningGreetingView: View {
                 }
             }
             .accessibilityHidden(true)
-            Text("Guten Morgen!")
+            Text(MorningTexts.title(content.nickname))
                 .font(.largeTitle.weight(.bold))
             Text(MorningTexts.subtitle(content))
                 .font(.title3)

@@ -7,6 +7,16 @@
     "%@ %%": {
       "shouldTranslate": false
     },
+    "%@ %% Körperfett": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% body fat"
+          }
+        }
+      }
+    },
     "%@ %% höher als dein Schnitt": {
       "localizations": {
         "en": {
@@ -43,6 +53,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ %% below your average – maybe a bit more recovery"
+          }
+        }
+      }
+    },
+    "%@ %% weniger geraucht als in der Woche davor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %% less smoking than the week before."
           }
         }
       }
@@ -138,6 +158,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ grams per kilogram"
+          }
+        }
+      }
+    },
+    "%@ Tage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ days"
           }
         }
       }
@@ -363,6 +393,16 @@
         }
       }
     },
+    "%lld Trainings geschafft.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld workouts done."
+          }
+        }
+      }
+    },
     "%lld cm": {},
     "%lld nicht abgehakte Sätze werden nicht gespeichert.": {
       "localizations": {
@@ -380,6 +420,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld smoke-free days in the last week."
+          }
+        }
+      }
+    },
+    "%lld rauchfreie Tage.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld smoke-free days."
           }
         }
       }
@@ -459,6 +509,16 @@
         }
       }
     },
+    "1 Training geschafft.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 workout done."
+          }
+        }
+      }
+    },
     "1 Wiederholung mehr": {
       "localizations": {
         "en": {
@@ -489,6 +549,16 @@
         }
       }
     },
+    "1 rauchfreier Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 smoke-free day."
+          }
+        }
+      }
+    },
     "10 Gramm mehr": {
       "localizations": {
         "en": {
@@ -509,12 +579,32 @@
         }
       }
     },
+    "10–15 Minuten Spaziergang nach dem Essen glätten den Blutzuckeranstieg – und tun einfach gut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 10–15 minute walk after a meal smooths the rise in blood sugar – and simply feels good."
+          }
+        }
+      }
+    },
     "1:1 – fühlt sich an wie angezeigt": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "1:1 – feels like the displayed weight"
+          }
+        }
+      }
+    },
+    "25.–75. Perzentil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25th–75th percentile"
           }
         }
       }
@@ -839,6 +929,16 @@
         }
       }
     },
+    "Als Nächstes: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up next: %@"
+          }
+        }
+      }
+    },
     "Als eigene Mahlzeit speichern": {
       "localizations": {
         "en": {
@@ -855,6 +955,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best tap the button while you're at the gym. The location stays on your iPhone."
+          }
+        }
+      }
+    },
+    "An %lld Tagen dein Eiweißziel erreicht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hit your protein goal on %lld days."
           }
         }
       }
@@ -1101,6 +1211,16 @@
         }
       }
     },
+    "Auch im Winter raus: Ein Spaziergang mittags bringt Licht, Bewegung und gute Laune.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get outside in winter too: a midday walk brings light, movement and a good mood."
+          }
+        }
+      }
+    },
     "Aus %@ × %lld am %@, Formel nach Epley: Gewicht × (1 + Wdh. ÷ 30).": {
       "localizations": {
         "en": {
@@ -1137,6 +1257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "From the trend slope of the last 28 days. It's a projection, not a promise – the pace changes over time."
+          }
+        }
+      }
+    },
+    "Aus: keine alkoholischen Vorschläge bei Getränken und keine Tipps dazu. Eintragen kannst du trotzdem alles.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: no alcoholic drink suggestions and no tips about it. You can still log anything."
           }
         }
       }
@@ -1329,6 +1459,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Observed = avg. intake − weight change/day × energy density\nk = observed ÷ avg. tracker (0.75–1.25, max. ± 0.02/day)\nTDEE = avg. tracker × k"
+          }
+        }
+      }
+    },
+    "Besser als etwa %@ %% deiner Altersgruppe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Better than about %@ %% of your age group"
           }
         }
       }
@@ -1584,12 +1724,32 @@
         }
       }
     },
+    "Damit MUKI nur zeigt, was zu dir passt. Du kannst alles später in den Einstellungen ändern.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So MUKI only shows what fits you. You can change everything later in Settings."
+          }
+        }
+      }
+    },
     "Danach kannst du die ganze Mahlzeit mit einem Tipp erneut eintragen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Afterwards you can log the whole meal again with one tap."
+          }
+        }
+      }
+    },
+    "Danke, MUKI": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks, MUKI"
           }
         }
       }
@@ -1610,6 +1770,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The weight is your current trend value."
+          }
+        }
+      }
+    },
+    "Das Gewicht schwankt täglich um 1–2 kg durch Wasser und Salz. Darum zeigt MUKI den Trend statt der Tageszahl.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight fluctuates by 1–2 kg a day due to water and salt. That is why MUKI shows the trend instead of the daily number."
           }
         }
       }
@@ -1670,6 +1840,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This isn't a diagnosis. Please show the notifications to your doctor – atrial fibrillation is very treatable once detected."
+          }
+        }
+      }
+    },
+    "Das lief gut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What went well"
           }
         }
       }
@@ -1764,6 +1944,36 @@
         }
       }
     },
+    "Dein Alltag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your everyday life"
+          }
+        }
+      }
+    },
+    "Dein Alltag (Name, Rauchen, Alkohol)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your everyday life (name, smoking, alcohol)"
+          }
+        }
+      }
+    },
+    "Dein Bereich zeigt sich nach ein paar Tagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your range appears after a few days"
+          }
+        }
+      }
+    },
     "Dein Gewicht kommt automatisch von der Withings-Waage über Apple Health.": {
       "localizations": {
         "en": {
@@ -1794,6 +2004,16 @@
         }
       }
     },
+    "Dein Herz auf einen Blick": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your heart at a glance"
+          }
+        }
+      }
+    },
     "Dein Modus": {
       "localizations": {
         "en": {
@@ -1814,12 +2034,52 @@
         }
       }
     },
+    "Dein Trend geht in die richtige Richtung: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your trend is heading the right way: %@."
+          }
+        }
+      }
+    },
     "Dein Trend hat sich in 4 Wochen um %@ bewegt. Falls du halten möchtest, passt MUKI das Ziel mit der Kalibrierung von selbst an.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your trend has moved by %@ in 4 weeks. If you want to maintain, MUKI adjusts the target automatically through calibration."
+          }
+        }
+      }
+    },
+    "Dein Wert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your value"
+          }
+        }
+      }
+    },
+    "Dein Wochenbudget startet frisch – was diese Woche war, ist im Trend schon drin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your weekly budget starts fresh – this week is already reflected in the trend."
+          }
+        }
+      }
+    },
+    "Dein Wochenrückblick ist da – schau, was gut lief.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your weekly recap is here – see what went well."
           }
         }
       }
@@ -1840,6 +2100,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your goal today: %@"
+          }
+        }
+      }
+    },
+    "Dein üblicher Bereich": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your usual range"
           }
         }
       }
@@ -1880,6 +2150,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your watch detected signs of an irregular rhythm that may suggest atrial fibrillation."
+          }
+        }
+      }
+    },
+    "Deine Woche": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your week"
+          }
+        }
+      }
+    },
+    "Deine Woche, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your week, %@"
           }
         }
       }
@@ -1994,12 +2284,32 @@
         }
       }
     },
+    "Die 150 aktiven Minuten der WHO geschafft.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached the WHO's 150 active minutes."
+          }
+        }
+      }
+    },
     "Die Dateien entstehen nur auf deinem iPhone. Wohin sie gehen, entscheidest du beim Teilen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The files are created only on your iPhone. You decide where they go when sharing."
+          }
+        }
+      }
+    },
+    "Die HRV ist sehr individuell – Vergleiche mit anderen sagen wenig. Darum zeigt MUKI deinen eigenen Bereich (10.–90. Perzentil deiner Tageswerte der letzten 60 Tage). Liegt der Wert länger darunter, kann mehr Erholung guttun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HRV is very individual – comparisons with others say little. That is why MUKI shows your own range (10th–90th percentile of your daily values over the last 60 days). If it stays below for a while, more recovery may help."
           }
         }
       }
@@ -2084,6 +2394,16 @@
         }
       }
     },
+    "Die WHO empfiehlt Krafttraining an mindestens 2 Tagen pro Woche – für alle Erwachsenen, nicht nur für Sportler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The WHO recommends strength training on at least 2 days a week – for all adults, not just athletes."
+          }
+        }
+      }
+    },
     "Die Woche läuft wie geplant.": {
       "localizations": {
         "en": {
@@ -2100,6 +2420,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The times overlap. The previous setting stays in place."
+          }
+        }
+      }
+    },
+    "Die maximale Sauerstoffaufnahme ist einer der stärksten Gesundheitsmarker. Verglichen wird mit Laufband-Messungen gesunder Menschen deines Alters und Geschlechts. Uhren schätzen die VO₂max nur – der Trend ist aussagekräftiger als der Einzelwert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximal oxygen uptake is one of the strongest health markers. It is compared with treadmill measurements of healthy people of your age and sex. Watches only estimate VO₂max – the trend says more than a single value."
           }
         }
       }
@@ -2160,6 +2490,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You're doing great – step by step."
+          }
+        }
+      }
+    },
+    "Du musst nicht bis zum Muskelversagen gehen: 1–3 Wiederholungen „in Reserve“ wirken für den Muskelaufbau fast genauso gut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't have to go to failure: stopping 1–3 reps short works almost as well for building muscle."
           }
         }
       }
@@ -2315,6 +2655,16 @@
         }
       }
     },
+    "Ein Abend mit mehr ist kein Rückschritt. Was zählt, ist der Trend über Wochen – nicht ein einzelner Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An evening with more is no setback. What counts is the trend over weeks – not a single day."
+          }
+        }
+      }
+    },
     "Ein Kakao, eine Kerze, ein guter Tag.": {
       "localizations": {
         "en": {
@@ -2395,6 +2745,16 @@
         }
       }
     },
+    "Ein paar alkoholfreie Tage pro Woche sind eine einfache, gute Gewohnheit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A few alcohol-free days a week are a simple, good habit."
+          }
+        }
+      }
+    },
     "Eine Meta-Analyse mit über 1,2 Mio. Menschen fand je 10 Schläge mehr ein etwa 9 % höheres Sterberisiko (Zhang et al. 2016). Ausdauertraining senkt den Ruhepuls.": {
       "localizations": {
         "en": {
@@ -2411,6 +2771,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "One serving"
+          }
+        }
+      }
+    },
+    "Einfacher Trick: Zu jeder Mahlzeit ein Glas Wasser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple trick: a glass of water with every meal."
           }
         }
       }
@@ -2501,6 +2871,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Protein"
+          }
+        }
+      }
+    },
+    "Eiweiß lieber auf 3–4 Mahlzeiten verteilen (je etwa eine Handvoll Quark, Ei, Fisch oder Linsen) als alles auf einmal – das nutzt den Muskeln mehr.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spread protein over 3–4 meals (about a handful of quark, eggs, fish or lentils each) rather than all at once – your muscles benefit more."
+          }
+        }
+      }
+    },
+    "Eiweiß sättigt am längsten. Ein eiweißreiches Frühstück macht den restlichen Tag oft leichter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein keeps you full the longest. A protein-rich breakfast often makes the rest of the day easier."
           }
         }
       }
@@ -2936,6 +3326,7 @@
         }
       }
     },
+    "Fitness (VO₂max)": {},
     "Fitness-Tracker": {
       "localizations": {
         "en": {
@@ -3028,6 +3419,16 @@
         }
       }
     },
+    "Freiwillig. Bleibt nur auf deinem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Stays on your iPhone only."
+          }
+        }
+      }
+    },
     "Frische Luft tut heute besonders gut.": {
       "localizations": {
         "en": {
@@ -3084,6 +3485,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "For %@"
+          }
+        }
+      }
+    },
+    "Für Muskelaufbau sind etwa 10 oder mehr Sätze pro Muskel und Woche ein guter Bereich – verteilt auf 2 Einheiten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For building muscle, about 10 or more sets per muscle per week is a good range – spread over 2 sessions."
           }
         }
       }
@@ -3224,6 +3635,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deleted"
+          }
+        }
+      }
+    },
+    "Gemüse, Obst und Vollkorn bringen viel Volumen und Ballaststoffe für wenige Kalorien – du wirst satt und hast mehr auf dem Teller.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vegetables, fruit and whole grains bring lots of volume and fibre for few calories – you're full and have more on your plate."
+          }
+        }
+      }
+    },
+    "Genieß die Adventszeit – du machst das gut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoy the Advent season – you're doing great."
           }
         }
       }
@@ -3384,6 +3815,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved."
+          }
+        }
+      }
+    },
+    "Gestern war's etwas weniger Eiweiß – heute einfach eine Portion Skyr, Eier oder Hülsenfrüchte extra einplanen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A bit less protein yesterday – just plan an extra portion of skyr, eggs or legumes today."
+          }
+        }
+      }
+    },
+    "Gestern waren es eher wenige Schritte. Schon rund 7.000 am Tag bringen viel für die Gesundheit – heute vielleicht ein kleiner Umweg?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fewer steps yesterday. Around 7,000 a day already does a lot for your health – maybe a small detour today?"
           }
         }
       }
@@ -3659,22 +4110,22 @@
         }
       }
     },
-    "Guten Morgen": {
+    "Gut zu wissen: Alkohol macht zwar müde, die zweite Nachthälfte wird aber oft unruhiger. Ein Glas Wasser dazu hilft.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Good morning"
+            "value": "Good to know: alcohol makes you sleepy, but the second half of the night is often more restless. A glass of water alongside helps."
           }
         }
       }
     },
-    "Guten Morgen – schöne Adventszeit!": {
+    "Guten Morgen & Wochenrückblick": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Good morning – happy Advent!"
+            "value": "Good morning & weekly recap"
           }
         }
       }
@@ -3685,6 +4136,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Good morning!"
+          }
+        }
+      }
+    },
+    "Guten Morgen, %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning, %@!"
           }
         }
       }
@@ -3709,6 +4170,7 @@
         }
       }
     },
+    "HRV": {},
     "HRV %@ ms": {},
     "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf.": {
       "localizations": {
@@ -3941,6 +4403,16 @@
         }
       }
     },
+    "Heute ein bisschen mehr als letztes Mal – eine Wiederholung oder 2,5 kg reichen. Kleine Schritte bringen den Fortschritt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little more than last time today – one rep or 2.5 kg is enough. Small steps bring progress."
+          }
+        }
+      }
+    },
     "Heute etwas mehr als sonst – passiert. Morgen ist ein neuer Tag.": {
       "localizations": {
         "en": {
@@ -4122,6 +4594,16 @@
         }
       }
     },
+    "Ich trinke Alkohol (auch nur ab und zu)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I drink alcohol (even just occasionally)"
+          }
+        }
+      }
+    },
     "Im Bett": {
       "localizations": {
         "en": {
@@ -4152,6 +4634,16 @@
         }
       }
     },
+    "Im Schnitt %@ Stunden geschlafen – erholsam.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slept %@ hours on average – restful."
+          }
+        }
+      }
+    },
     "Im Studio?": {
       "localizations": {
         "en": {
@@ -4172,12 +4664,32 @@
         }
       }
     },
+    "Im Vergleich zu deinem eigenen Bereich": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compared with your own range"
+          }
+        }
+      }
+    },
     "Im üblichen Bereich": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "In the usual range"
+          }
+        }
+      }
+    },
+    "In Zahlen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In numbers"
           }
         }
       }
@@ -4252,12 +4764,42 @@
         }
       }
     },
+    "Jede Stufe mehr Fitness (+3,5 ml/kg/min = 1 MET) ging in Studien mit etwa 13 % geringerer Sterblichkeit einher (Kodama et al. 2009).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each step up in fitness (+3.5 ml/kg/min = 1 MET) was linked in studies to about 13 % lower mortality (Kodama et al. 2009)."
+          }
+        }
+      }
+    },
+    "Jede Woche ist anders. Die nächste beginnt frisch – MUKI ist dabei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every week is different. The next one starts fresh – MUKI is with you."
+          }
+        }
+      }
+    },
     "Jede Zahl antippen: MUKI zeigt, woher sie kommt.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Tap any number: MUKI shows where it comes from."
+          }
+        }
+      }
+    },
+    "Jeden Tag dein Essen erfasst – starke Routine.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logged your food every day – great routine."
           }
         }
       }
@@ -4513,12 +5055,32 @@
       }
     },
     "Kodama S. et al., JAMA 2009": {},
+    "Koffein wirkt lange nach: Den letzten Kaffee am besten etwa 8 Stunden vor dem Schlafengehen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caffeine lasts a long time: have your last coffee about 8 hours before bed."
+          }
+        }
+      }
+    },
     "Kohlenhydrate": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Carbohydrates"
+          }
+        }
+      }
+    },
+    "Kommt automatisch sonntags ab 19 Uhr.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appears automatically on Sundays from 7 pm."
           }
         }
       }
@@ -4563,12 +5125,42 @@
         }
       }
     },
+    "Kreatin (3–5 g täglich) gehört zu den am besten untersuchten Supplements für Kraft und Muskelaufbau.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creatine (3–5 g daily) is one of the best-studied supplements for strength and muscle growth."
+          }
+        }
+      }
+    },
     "Kräftige Sonne – Sonnencreme lohnt sich.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Strong sun – sunscreen is worth it."
+          }
+        }
+      }
+    },
+    "Kurz zu dir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quickly about you"
+          }
+        }
+      }
+    },
+    "Kurze Nacht? Dann ist der Appetit oft größer. Ein eiweißreiches Frühstück hilft, gut durch den Tag zu kommen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short night? Appetite is often bigger then. A protein-rich breakfast helps you get through the day."
           }
         }
       }
@@ -4653,6 +5245,16 @@
         }
       }
     },
+    "Körperfigur: %@ Prozent Körperfett": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body figure: %@ percent body fat"
+          }
+        }
+      }
+    },
     "Körpergewicht": {
       "localizations": {
         "en": {
@@ -4699,6 +5301,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Barbell on a guided track."
+          }
+        }
+      }
+    },
+    "Langsam essen lohnt sich: Das Sättigungsgefühl braucht rund 20 Minuten, bis es ankommt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eating slowly pays off: the feeling of fullness takes about 20 minutes to arrive."
           }
         }
       }
@@ -4974,6 +5586,26 @@
         }
       }
     },
+    "MUKI wählt jeden Tag einen Tipp aus einer geprüften Liste – passend zu deinem Ziel, deiner Nacht, Trainings- oder Ruhetag und der Jahreszeit. Ein Tipp kommt frühestens nach 14 Tagen wieder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every day MUKI picks a tip from a checked list – matching your goal, your night, training or rest day and the season. A tip returns after 14 days at the earliest."
+          }
+        }
+      }
+    },
+    "MUKI zeigt nur, was zu dir passt – z. B. keinen Rauch-Zähler, wenn du nicht rauchst.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI only shows what fits you – e.g. no smoking counter if you don't smoke."
+          }
+        }
+      }
+    },
     "MUKI zählt erst ein paar Tage – dann gibt es Vergleiche.": {
       "localizations": {
         "en": {
@@ -5010,6 +5642,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lean mass"
+          }
+        }
+      }
+    },
+    "Magermasse (Muskeln, Knochen, Wasser)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lean mass (muscle, bone, water)"
           }
         }
       }
@@ -5315,6 +5957,16 @@
         }
       }
     },
+    "Mitte deiner Altersgruppe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle of your age group"
+          }
+        }
+      }
+    },
     "Mittelwert deines Gesamtverbrauchs (Grundumsatz + aktiv) der letzten %lld Tage.": {
       "localizations": {
         "en": {
@@ -5526,6 +6178,36 @@
         }
       }
     },
+    "Neue Bestleistung: %@ – geschätzt %@ Maximalkraft.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New personal best: %@ – estimated %@ one-rep max."
+          }
+        }
+      }
+    },
+    "Neue Gewohnheiten brauchen im Schnitt gut zwei Monate. Ein ausgelassener Tag wirft dich dabei nicht zurück.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New habits take a good two months on average. A skipped day won't set you back."
+          }
+        }
+      }
+    },
+    "Neue Woche": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New week"
+          }
+        }
+      }
+    },
     "Neuer Plan": {
       "localizations": {
         "en": {
@@ -5582,6 +6264,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low HRV is linked to higher cardiovascular risk in studies; short term it drops after hard training, alcohol, little sleep or stress."
+          }
+        }
+      }
+    },
+    "Niedriger ist meist besser · üblich 50–80": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lower is usually better · typical 50–80"
           }
         }
       }
@@ -6080,6 +6772,16 @@
         }
       }
     },
+    "Orientierung, keine Diagnose. Werte über 100 in Ruhe oder Beschwerden bitte ärztlich abklären.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guidance, not a diagnosis. Please have values above 100 at rest or any symptoms checked by a doctor."
+          }
+        }
+      }
+    },
     "Orientierung: rund 1,5 l am Tag (DGE), bei Sport und Hitze mehr.": {
       "localizations": {
         "en": {
@@ -6198,6 +6900,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suggest plans with AI"
+          }
+        }
+      }
+    },
+    "Plätzchen, Glühwein, Weihnachtsessen – gehört dazu. Das Wochenbudget gleicht es über die Tage aus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cookies, mulled wine, Christmas dinner – all part of it. The weekly budget balances it over the days."
           }
         }
       }
@@ -6463,22 +7175,32 @@
         }
       }
     },
-    "Rauch-Zähler auf „Heute“": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Smoking counter on “Today”"
-          }
-        }
-      }
-    },
     "Rauch-Zähler: Verlauf": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Smoking counter: history"
+          }
+        }
+      }
+    },
+    "Rauchfrei": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smoke-free"
+          }
+        }
+      }
+    },
+    "Rauchst du?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you smoke?"
           }
         }
       }
@@ -6499,6 +7221,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regular"
+          }
+        }
+      }
+    },
+    "Regelmäßige Schlafenszeiten – auch am Wochenende – sind für die Erholung fast so wichtig wie die Dauer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regular sleep times – weekends included – matter almost as much for recovery as duration."
           }
         }
       }
@@ -6582,6 +7314,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Really restful – great!"
+          }
+        }
+      }
+    },
+    "Richtig gut. Gönn dir einen entspannten Abend.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Really good. Enjoy a relaxed evening."
           }
         }
       }
@@ -6682,6 +7424,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest day"
+          }
+        }
+      }
+    },
+    "Ruhetag! Muskeln wachsen in der Erholung. Ein Spaziergang tut trotzdem gut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest day! Muscles grow during recovery. A walk still does you good."
           }
         }
       }
@@ -6896,6 +7648,16 @@
         }
       }
     },
+    "Schon 20 Minuten nach einer Zigarette sinken Puls und Blutdruck wieder – jede Pause zählt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just 20 minutes after a cigarette, pulse and blood pressure drop again – every break counts."
+          }
+        }
+      }
+    },
     "Schon gewogen? Kurz die Withings-App öffnen, dann hat MUKI den Wert.": {
       "localizations": {
         "en": {
@@ -7084,6 +7846,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A solid night. A coffee, and off you go."
+          }
+        }
+      }
+    },
+    "Sonntags um 19 Uhr erinnern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me on Sundays at 7 pm"
           }
         }
       }
@@ -7412,6 +8184,16 @@
         }
       }
     },
+    "Tage erfasst": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days logged"
+          }
+        }
+      }
+    },
     "Tage ohne Messung: Der Trend bleibt stehen (keine Interpolation).": {
       "localizations": {
         "en": {
@@ -7492,6 +8274,16 @@
         }
       }
     },
+    "Tageslicht am Morgen stellt die innere Uhr und hilft abends beim Einschlafen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning daylight sets your body clock and helps you fall asleep at night."
+          }
+        }
+      }
+    },
     "Tageszeit": {
       "localizations": {
         "en": {
@@ -7548,6 +8340,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deep"
+          }
+        }
+      }
+    },
+    "Tipp des Tages": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tip of the day"
           }
         }
       }
@@ -7733,6 +8535,17 @@
         }
       }
     },
+    "Training: %@": {},
+    "Trainings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workouts"
+          }
+        }
+      }
+    },
     "Trainingspläne": {
       "localizations": {
         "en": {
@@ -7769,6 +8582,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Training day logic: on your training days you get 150 kcal more (ideally from carbs), on rest days correspondingly less – the weekly average stays the same."
+          }
+        }
+      }
+    },
+    "Trainingstag: Ein Quark oder Skyr am Abend versorgt die Muskeln über Nacht mit Eiweiß.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training day: quark or skyr in the evening supplies your muscles with protein overnight."
           }
         }
       }
@@ -7900,6 +8723,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename"
+          }
+        }
+      }
+    },
+    "Ungefähres Perzentil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approximate percentile"
           }
         }
       }
@@ -8145,6 +8978,16 @@
         }
       }
     },
+    "Von Oktober bis März reicht die Sonne in Deutschland kaum für Vitamin D. Ob du etwas brauchst, zeigt ein Bluttest beim Arzt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From October to March the sun in Germany is barely enough for vitamin D. A blood test at your doctor's shows whether you need anything."
+          }
+        }
+      }
+    },
     "Vor dem Training": {
       "localizations": {
         "en": {
@@ -8161,6 +9004,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Previous day"
+          }
+        }
+      }
+    },
+    "Vorname oder Spitzname": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First name or nickname"
           }
         }
       }
@@ -8252,6 +9105,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "When"
+          }
+        }
+      }
+    },
+    "Warme Tage: Über den Tag verteilt trinken, nicht erst bei Durst.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm days: drink throughout the day, don't wait until you're thirsty."
           }
         }
       }
@@ -8353,6 +9216,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Santa hat on the app icon"
+          }
+        }
+      }
+    },
+    "Wenig Schlaf im Kaloriendefizit kostet eher Muskeln. Heute Abend vielleicht etwas früher ins Bett?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Little sleep in a calorie deficit costs more muscle. Maybe an earlier night tonight?"
+          }
+        }
+      }
+    },
+    "Wenn du mal aufhören möchtest: Das Rauchfrei-Telefon 0800 8 31 31 31 hilft kostenlos.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you ever want to quit: the German quit line 0800 8 31 31 31 (BIÖG) helps for free."
           }
         }
       }
@@ -8493,6 +9376,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "How heavy does the cable feel?"
+          }
+        }
+      }
+    },
+    "Wie soll MUKI dich nennen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should MUKI call you?"
           }
         }
       }
@@ -8713,6 +9606,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly review"
+          }
+        }
+      }
+    },
+    "Wochenrückblick sonntags 19 Uhr als Mitteilung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly recap on Sundays at 7 pm as a notification"
           }
         }
       }
@@ -8988,12 +9891,12 @@
         }
       }
     },
-    "Zigaretten, Tabak-Sticks und Vapes getrennt zählen – mit Vergleich zu deinem eigenen Schnitt, ohne Bewertung.": {
+    "Zigaretten, Tabak-Sticks und Vapes getrennt zählen – mit Vergleich zu deinem eigenen Schnitt, ohne Bewertung. Ein- und ausschalten unter „Dein Alltag“.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Count cigarettes, tobacco sticks and vapes separately – compared with your own average, without judgment."
+            "value": "Count cigarettes, tobacco sticks and vapes separately – compared with your own average, without judgement. Turn on and off under “Your everyday life”."
           }
         }
       }
@@ -9208,6 +10111,16 @@
         }
       }
     },
+    "bisher": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "so far"
+          }
+        }
+      }
+    },
     "bisher, Stand %@": {
       "localizations": {
         "en": {
@@ -9339,6 +10252,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "of %@ h"
+          }
+        }
+      }
+    },
+    "vor 30 Tagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days ago"
           }
         }
       }
@@ -9504,6 +10427,36 @@
         }
       }
     },
+    "Ø Schlaf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. sleep"
+          }
+        }
+      }
+    },
+    "Ø der letzten 7 Tage: %@ Schläge pro Minute. Innerhalb des Normbereichs gehen niedrigere Werte meist mit besserer Fitness einher. Der Punkt zeigt deinen Wert, das grüne Band den üblichen Bereich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average of the last 7 days: %@ beats per minute. Within the normal range, lower values usually go along with better fitness. The dot shows your value, the green band the usual range."
+          }
+        }
+      }
+    },
+    "Ø getrunken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. drunk"
+          }
+        }
+      }
+    },
     "Ø letzte %lld Nächte": {
       "localizations": {
         "en": {
@@ -9520,6 +10473,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Averages only from fully logged days."
+          }
+        }
+      }
+    },
+    "Ø pro Tag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. per day"
           }
         }
       }

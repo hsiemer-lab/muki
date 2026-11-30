@@ -13,6 +13,7 @@ struct MUKIApp: App {
     init() {
         AppSettings.register()
         MorningSettings.registerDefaults()
+        PersonalSettings.registerDefaults()
         #if targetEnvironment(simulator)
         // Im Simulator gibt es keine Polar-/Withings-Daten → synthetische Werte.
         health = MockHealthService()

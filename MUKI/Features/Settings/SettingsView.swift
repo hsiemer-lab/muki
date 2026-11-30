@@ -17,7 +17,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
-    @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = true
+    @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = false
     @Environment(\.foodAI) private var ai
     @State private var aiAvailability: FoodAIAvailability?
 
@@ -107,12 +107,20 @@ struct SettingsView: View {
                 } footer: {
                     Text("Nur an Tagen ohne Messung. Die Hinweis-Karte auf „Heute“ erscheint ab 11 Uhr immer, die Mitteilung nur mit diesem Schalter.")
                 }
-                MorningSettingsSection()
                 Section {
-                    Toggle("Rauch-Zähler auf „Heute“", isOn: $smokingEnabled)
-                    NavigationLink("Rauch-Zähler: Verlauf") { SmokingDetailView() }
+                    NavigationLink("Dein Alltag (Name, Rauchen, Alkohol)") {
+                        Form { LifestyleForm() }.navigationTitle("Dein Alltag")
+                    }
                 } footer: {
-                    Text("Zigaretten, Tabak-Sticks und Vapes getrennt zählen – mit Vergleich zu deinem eigenen Schnitt, ohne Bewertung.")
+                    Text("MUKI zeigt nur, was zu dir passt – z. B. keinen Rauch-Zähler, wenn du nicht rauchst.")
+                }
+                MorningSettingsSection()
+                if smokingEnabled {
+                    Section {
+                        NavigationLink("Rauch-Zähler: Verlauf") { SmokingDetailView() }
+                    } footer: {
+                        Text("Zigaretten, Tabak-Sticks und Vapes getrennt zählen – mit Vergleich zu deinem eigenen Schnitt, ohne Bewertung. Ein- und ausschalten unter „Dein Alltag“.")
+                    }
                 }
                 Section {
                     NavigationLink("Studio-Erinnerung") { GymSettingsView() }
@@ -286,6 +294,7 @@ struct MorningSettingsSection: View {
     @AppStorage(MorningSettings.weatherKey) private var weather = false
     @AppStorage(MorningSettings.seasonalLookKey) private var seasonalLook = true
     @AppStorage(MorningSettings.seasonalIconKey) private var seasonalIcon = true
+    @AppStorage(PersonalSettings.recapNotifyKey) private var recapNotify = true
 
     var body: some View {
         Section {
@@ -296,12 +305,19 @@ struct MorningSettingsSection: View {
                     guard on else { return }
                     Task { if !(await ScaleReminderNotifier.requestPermission()) { notify = false } }
                 }
+            Toggle("Wochenrückblick sonntags 19 Uhr als Mitteilung", isOn: $recapNotify)
+                .onChange(of: recapNotify) { _, on in
+                    Task {
+                        if on, !(await ScaleReminderNotifier.requestPermission()) { recapNotify = false }
+                        await WeeklyRecapNotifier.reschedule(enabled: recapNotify)
+                    }
+                }
             Toggle("Wetter im Gruß", isOn: $weather)
                 .onChange(of: weather) { _, on in
                     if !on { WeatherService.forget() }
                 }
         } header: {
-            Text("Guten Morgen")
+            Text("Guten Morgen & Wochenrückblick")
         } footer: {
             Text("Den Wecker kann keine App erkennen. MUKI grüßt dich, sobald dein Tracker das Ende der Nacht an Apple Health meldet, sonst beim ersten Öffnen am Morgen. Fürs Wetter wird dein Ort auf ca. 10 km gerundet und an Open-Meteo geschickt (kostenlos, ohne Konto). Er bleibt sonst auf deinem iPhone.")
         }

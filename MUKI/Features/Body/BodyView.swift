@@ -83,6 +83,8 @@ struct BodyView: View {
     @Environment(\.modelContext) private var context
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
+    @Query(sort: \SmokingEntry.date) private var smokingEntries: [SmokingEntry]
+    @State private var recap: WeeklyRecapContent?
 
     init(profile: UserProfile, health: any HealthService) {
         self.profile = profile
@@ -120,6 +122,9 @@ struct BodyView: View {
             .navigationTitle("Körper")
             .refreshable { await reload() }
             .sheet(item: $explanation) { ExplanationSheet(explanation: $0) }
+            .fullScreenCover(item: $recap) { content in
+                WeeklyRecapView(content: content) { recap = nil }
+            }
         }
         .task(id: profile) { await reload() }
     }
@@ -153,13 +158,39 @@ struct BodyView: View {
         tdeeCard(snapshot)
         HeartHealthCard(
             data: snapshot.heartHealth, activeMinutes: snapshot.activeMinutes,
-            today: DayKey(.now, calendar: .current), onExplain: { explanation = $0 }
+            today: DayKey(.now, calendar: .current),
+            age: profile.age(in: Calendar.current.component(.year, from: .now)), sex: profile.sex,
+            onExplain: { explanation = $0 }
         )
         SleepBodyCard(
             nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation, rangeDays: range.rawValue,
             onTap: { explanation = SleepTexts.explanation(nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation) }
         )
+        recapButtons(snapshot)
         WeeklyReviewCard(intake: localIntake(), weightTrend: snapshot.weight, sessions: sessions)
+    }
+
+    private func recapButtons(_ snapshot: BodySnapshot) -> some View {
+        let calendar = Calendar.current
+        let thisWeek = WeeklyBudget.weekStart(of: DayKey(.now, calendar: calendar), calendar: calendar)
+        return Card {
+            VStack(alignment: .leading, spacing: 10) {
+                CardHeader(title: String(localized: "Wochenrückblick"), systemImage: "sparkles")
+                HStack {
+                    Button("Diese Woche") { openRecap(week: thisWeek, snapshot: snapshot) }
+                    Button("Letzte Woche") { openRecap(week: thisWeek.adding(days: -7, calendar: calendar), snapshot: snapshot) }
+                }
+                .buttonStyle(.bordered)
+                Text("Kommt automatisch sonntags ab 19 Uhr.").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func openRecap(week: DayKey, snapshot: BodySnapshot) {
+        recap = WeeklyRecapLoader.content(
+            week: week, profile: profile, snapshot: snapshot.today,
+            sessions: sessions, smokingEntries: smokingEntries, context: context
+        )
     }
 
     private func recent(_ points: [TrendPoint]) -> [TrendPoint] {
@@ -255,6 +286,7 @@ struct BodyView: View {
                 Label("Fett & Magermasse", systemImage: "figure.arms.open")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
+                figure(snapshot)
                 HStack(spacing: Theme.spacing) {
                     massColumn(title: String(localized: "Fettmasse"), points: fat, goodDirection: -1)
                     massColumn(title: String(localized: "Magermasse"), points: lean, goodDirection: 1)
@@ -262,6 +294,40 @@ struct BodyView: View {
                 Text("Aus Gewicht × Körperfett der Waage (Bioimpedanz). Einzelwerte schwanken stark mit dem Wasserhaushalt – nur der Trend zählt.")
                     .font(.caption).foregroundStyle(.secondary)
             }
+        }
+    }
+
+    /// Realistische Figur: breiter mit mehr Fett, kräftiger mit mehr Magermasse. Gestrichelt: vor 30 Tagen.
+    @ViewBuilder
+    private func figure(_ snapshot: BodySnapshot) -> some View {
+        if let fat = snapshot.bodyFat.last?.trend {
+            let height = profile.heightCm
+            let leanNow = snapshot.leanMass.last?.trend
+            let current = BodyFigure.proportions(bodyFat: fat, leanMassKg: leanNow, heightCm: height, sex: profile.sex)
+            let inner = BodyFigure.leanProportions(leanMassKg: leanNow, heightCm: height, sex: profile.sex)
+            let monthAgo = snapshot.bodyFat.count > 30 ? snapshot.bodyFat[snapshot.bodyFat.count - 31].trend : nil
+            let leanMonthAgo = snapshot.leanMass.count > 30 ? snapshot.leanMass[snapshot.leanMass.count - 31].trend : nil
+            let previous = monthAgo.map { BodyFigure.proportions(bodyFat: $0, leanMassKg: leanMonthAgo, heightCm: height, sex: profile.sex) }
+            HStack(alignment: .center, spacing: Theme.spacing) {
+                BodyFigureView(current: current, lean: inner, previous: previous)
+                    .frame(height: 220)
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("\(Fmt.number(fat * 100, decimals: 1)) % Körperfett")
+                        .font(.title3.weight(.semibold)).monospacedDigit()
+                    Label("Magermasse (Muskeln, Knochen, Wasser)", systemImage: "circle.fill")
+                        .foregroundStyle(Theme.accent)
+                    Label("Fettmasse", systemImage: "circle.fill")
+                        .foregroundStyle(Theme.accent.opacity(0.35))
+                    if previous != nil {
+                        Label("vor 30 Tagen", systemImage: "circle.dashed")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .font(.caption)
+                .labelStyle(.titleAndIcon)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Körperfigur: \(Fmt.number(fat * 100, decimals: 1)) Prozent Körperfett")
         }
     }
 

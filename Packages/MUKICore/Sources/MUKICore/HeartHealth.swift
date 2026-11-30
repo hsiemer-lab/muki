@@ -85,6 +85,61 @@ public enum HeartHealth {
     /// 1 MET = 3,5 ml/kg/min. Kodama et al. 2009: je +1 MET ca. 13 % geringere Gesamtsterblichkeit.
     public static func mets(vo2max: Double) -> Double { vo2max / 3.5 }
 
+    /// Perzentile (10/25/50/75/90) der gemessenen VO₂max (ml/kg/min) im Laufband-Test,
+    /// FRIEND-Register, Kaminsky et al. 2015, Mayo Clin Proc, Tabelle 3. Altersgruppen 20–29 … 70–79.
+    public struct VO2maxPercentiles: Sendable, Equatable {
+        public let p10, p25, p50, p75, p90: Double
+    }
+
+    static let vo2maxMen: [VO2maxPercentiles] = [
+        .init(p10: 32.1, p25: 40.1, p50: 48.0, p75: 55.2, p90: 61.8),
+        .init(p10: 30.2, p25: 35.9, p50: 42.4, p75: 49.2, p90: 56.5),
+        .init(p10: 26.8, p25: 31.9, p50: 37.8, p75: 45.0, p90: 52.1),
+        .init(p10: 22.8, p25: 27.1, p50: 32.6, p75: 39.7, p90: 45.6),
+        .init(p10: 19.8, p25: 23.7, p50: 28.2, p75: 34.5, p90: 40.3),
+        .init(p10: 17.1, p25: 20.4, p50: 24.4, p75: 30.4, p90: 36.6),
+    ]
+
+    static let vo2maxWomen: [VO2maxPercentiles] = [
+        .init(p10: 23.9, p25: 30.5, p50: 37.6, p75: 44.7, p90: 51.3),
+        .init(p10: 20.9, p25: 25.3, p50: 30.2, p75: 36.1, p90: 41.4),
+        .init(p10: 18.8, p25: 22.1, p50: 26.7, p75: 32.4, p90: 38.4),
+        .init(p10: 17.3, p25: 19.9, p50: 23.4, p75: 27.6, p90: 32.0),
+        .init(p10: 14.6, p25: 17.2, p50: 20.0, p75: 23.8, p90: 27.0),
+        .init(p10: 13.6, p25: 15.6, p50: 18.3, p75: 20.8, p90: 23.1),
+    ]
+
+    /// Unter 20 gilt die Gruppe 20–29, ab 80 die Gruppe 70–79.
+    public static func vo2maxPercentiles(age: Int, sex: Sex) -> VO2maxPercentiles {
+        let index = min(max((age - 20) / 10, 0), 5)
+        return (sex == .male ? vo2maxMen : vo2maxWomen)[index]
+    }
+
+    /// Ungefähres Perzentil (0–100) durch lineare Interpolation zwischen den Tabellenwerten.
+    public static func vo2maxPercentile(_ value: Double, age: Int, sex: Sex) -> Double {
+        let p = vo2maxPercentiles(age: age, sex: sex)
+        let points: [(Double, Double)] = [(p.p10, 10), (p.p25, 25), (p.p50, 50), (p.p75, 75), (p.p90, 90)]
+        if value <= points[0].0 { return max(1, 10 * value / points[0].0) }
+        if value >= points[4].0 { return min(99, 90 + 10 * (value - points[4].0) / max(points[4].0 - points[3].0, 1)) }
+        for i in 0..<4 where value <= points[i + 1].0 {
+            let (v0, q0) = points[i], (v1, q1) = points[i + 1]
+            return q0 + (value - v0) / (v1 - v0) * (q1 - q0)
+        }
+        return 50
+    }
+
+    /// Eigener üblicher Bereich (10.–90. Perzentil der Tageswerte), z. B. für HRV.
+    public static func personalRange(_ values: [Double]) -> (low: Double, median: Double, high: Double)? {
+        let sorted = values.sorted()
+        guard sorted.count >= 7 else { return nil }
+        func quantile(_ q: Double) -> Double {
+            let position = q * Double(sorted.count - 1)
+            let lower = Int(position.rounded(.down)), upper = Int(position.rounded(.up))
+            return sorted[lower] + (sorted[upper] - sorted[lower]) * (position - Double(lower))
+        }
+        return (quantile(0.1), quantile(0.5), quantile(0.9))
+    }
+
     // MARK: - Herzfrequenz-Erholung
 
     /// Abfall in der ersten Minute nach Belastung: ≤ 12 bpm galt bei Cole et al. 1999 als auffällig.

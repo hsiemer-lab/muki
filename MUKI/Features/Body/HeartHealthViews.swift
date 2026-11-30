@@ -264,6 +264,8 @@ struct HeartHealthCard: View {
     let data: HeartHealthData
     let activeMinutes: HeartHealth.ActiveMinutes?
     let today: DayKey
+    var age: Int = 40
+    var sex: Sex = .male
     let onExplain: (Explanation) -> Void
 
     var body: some View {
@@ -273,6 +275,7 @@ struct HeartHealthCard: View {
                 Label("Herzgesundheit", systemImage: "heart.text.square")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
+                HeartAtAGlance(data: data, today: today, age: age, sex: sex, onExplain: onExplain)
                 if let activeMinutes {
                     Button { onExplain(Self.activeMinutesExplanation(activeMinutes)) } label: {
                         ActiveMinutesRow(minutes: activeMinutes)

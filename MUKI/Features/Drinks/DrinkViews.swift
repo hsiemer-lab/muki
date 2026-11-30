@@ -311,7 +311,12 @@ struct DrinkEditor: View {
     private var trimmedName: String { name.trimmingCharacters(in: .whitespaces) }
     private var showsSuggestions: Bool { trimmedName.count >= 2 && trimmedName != pickedName }
 
-    private var catalogMatches: [CatalogFood] { FoodCatalog.drinkSearch(trimmedName) }
+    @AppStorage(PersonalSettings.drinksAlcoholKey) private var drinksAlcohol = true
+
+    /// Ohne Alkohol im Alltag: keine alkoholischen Vorschläge.
+    private var catalogMatches: [CatalogFood] {
+        FoodCatalog.drinkSearch(trimmedName).filter { drinksAlcohol || !$0.isAlcoholic }
+    }
 
     private var ownMatches: [FoodItem] {
         myFoods.filter { $0.name.localizedCaseInsensitiveContains(trimmedName) && $0.source != .drink }.prefix(3).map { $0 }

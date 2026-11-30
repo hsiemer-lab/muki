@@ -24,6 +24,7 @@ struct OnboardingView: View {
                 case .body: bodyData
                 case .target: target
                 case .training: training
+                case .lifestyle: LifestyleForm()
                 case .health: healthAccess
                 }
             }
@@ -42,6 +43,7 @@ struct OnboardingView: View {
         case .body: String(localized: "Über dich")
         case .target: String(localized: "Zielwert & Tempo")
         case .training: String(localized: "Training & Eiweiß")
+        case .lifestyle: String(localized: "Dein Alltag")
         case .health: String(localized: "Apple Health")
         }
     }
@@ -62,6 +64,7 @@ struct OnboardingView: View {
             }
             Button(model.isLastStep ? (model.isEditing ? "Speichern" : "Los geht’s") : "Weiter") {
                 if model.isLastStep {
+                    UserDefaults.standard.set(true, forKey: PersonalSettings.lifestyleAskedKey)
                     if let profile = model.makeProfile() { onFinish(profile) }
                 } else {
                     model.next()

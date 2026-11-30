@@ -7,7 +7,7 @@ import Observation
 @Observable
 final class OnboardingModel {
     enum Step: Int, CaseIterable {
-        case welcome, goals, body, target, training, health
+        case welcome, goals, body, target, training, lifestyle, health
     }
 
     var step: Step = .welcome
@@ -124,7 +124,7 @@ final class OnboardingModel {
 
     var canContinue: Bool {
         switch step {
-        case .welcome, .target, .training, .health: true
+        case .welcome, .target, .training, .lifestyle, .health: true
         case .goals: !goals.isEmpty
         case .body: sex != nil && (120...230).contains(heightCm) && birthYearRange.contains(birthYear)
         }

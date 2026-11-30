@@ -26,9 +26,10 @@ enum MorningNotifier {
         defaults.set(today.description, forKey: MorningSettings.notifiedDayKey)
         let weather = await WeatherService.today(refreshLocation: false)
         let content = UNMutableNotificationContent()
-        content.title = Season.isChristmasTime(now, calendar: calendar)
-            ? String(localized: "Guten Morgen – schöne Adventszeit!")
-            : String(localized: "Guten Morgen!")
+        content.title = MorningTexts.title(PersonalSettings.nickname)
+        if Season.isChristmasTime(now, calendar: calendar) {
+            content.subtitle = String(localized: "Schöne Adventszeit!")
+        }
         content.body = MorningTexts.notificationBody(night: night, weather: weather)
         content.interruptionLevel = .passive
         let request = UNNotificationRequest(identifier: identifier, content: content, trigger: nil)

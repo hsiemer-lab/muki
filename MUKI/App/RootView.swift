@@ -53,6 +53,7 @@ struct MainTabView: View {
         .task {
             ExerciseLibrary.seedIfNeeded(in: context)
             await SeasonalAppIcon.apply()
+            await WeeklyRecapNotifier.reschedule(enabled: UserDefaults.standard.bool(forKey: PersonalSettings.recapNotifyKey))
             GymGeofence.shared.start(container: context.container)
             // Phase 2 braucht zusätzliche Berechtigungen (Ernährung schreiben, Workouts lesen).
             // Apple Health fragt nur nach, was noch nicht beantwortet wurde.

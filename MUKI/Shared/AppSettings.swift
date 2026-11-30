@@ -41,7 +41,8 @@ enum AppSettings {
             Key.tracker: FitnessTracker.polar.rawValue,
             Key.weeklyBudget: true,
             Key.scaleReminder: false,
-            SmokingSettings.enabledKey: true,
+            // Nur an, wenn in „Dein Alltag“ eine Rauch-Art gewählt ist.
+            SmokingSettings.enabledKey: false,
         ])
     }
 

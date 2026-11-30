@@ -192,3 +192,23 @@ Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen 
 - **Tipps:** UV ≥ 6 gilt bei WHO und BfS als „hoch“, dann ist Sonnenschutz empfohlen. Glättegefahr besteht bei Tiefstwert ≤ 0 °C und Niederschlag. Ab 28 °C kommt der Hinweis aufs Trinken, ab Böen von 40 km/h der Wind-Tipp (Faustwerte, keine Warnungen; amtliche Warnungen kommen vom DWD).
 - **Schlaf einer Nacht:** Die Bewertung lehnt sich an die Empfehlung ≥ 7 h an (AASM/SRS, Watson et al. 2015). Die Wochen-Bewertung mit Regelmäßigkeit steht in §13.
 - **Datenschutz:** Gesendet wird nur der gerundete Ort. Die Mitteilung enthält Schlaf- und Wetterwerte und ist auf dem Sperrbildschirm sichtbar, deshalb ist sie standardmäßig aus.
+
+## 18. Tipps, Wochenrückblick, Körperfigur, VO₂max-Referenz
+
+- **Tipps:** Jede Aussage stützt sich auf die in `DailyTips.all` genannte Quelle. Beispiele:
+  - Eiweißverteilung (Schoenfeld & Aragon 2018)
+  - Training mit Reserve (Refalo et al. 2023)
+  - Wochenvolumen ≥ 10 Sätze (Schoenfeld et al. 2017)
+  - Spaziergang nach dem Essen (Buffey et al. 2022)
+  - ca. 7.000 Schritte (Paluch et al. 2022; Ding et al. 2025)
+  - Koffein ca. 8 h vor dem Schlaf (Gardiner et al. 2023)
+  - Schlafregelmäßigkeit (Windred et al. 2024)
+  - Schlafmangel im Defizit (Nedeltcheva et al. 2010)
+  - Alkohol und Schlaf (Ebrahim et al. 2013)
+  - Gewohnheitsbildung (Lally et al. 2010)
+  - Vitamin D im Winter (RKI)
+
+  Formuliert wird als Anregung, nicht als Vorschrift.
+- **VO₂max:** Laufband-Referenz mit gemessener VO₂max aus dem FRIEND-Register (Kaminsky LA, Arena R, Myers J. Mayo Clin Proc 2015;90:1515–1523, Tabelle 3). Genutzt werden das 10., 25., 50., 75. und 90. Perzentil je Altersdekade (20–79) und Geschlecht, dazwischen wird linear interpoliert. Uhren-Schätzungen (Apple Watch u. a.) weichen von Labormessungen ab, deshalb ist das Perzentil nur „ungefähr“.
+- **HRV:** Die Werte sind stark individuell, und Apple Health liefert SDNN aus Kurzmessungen. Populationsnormen aus 24-h-EKGs sind nicht vergleichbar. Deshalb wird nur gegen den eigenen Bereich verglichen (Plews et al. 2013; Shaffer & Ginsberg 2017).
+- **Körperfigur:** Die Darstellung ist schematisch. Die Fettverteilung folgt dem typischen Muster: bei Männern eher abdominal, bei Frauen eher gluteofemoral. Der Bereich reicht von 6–40 % (♂) bzw. 14–48 % (♀) Körperfett. Die Muskulatur folgt dem FFMI (♂ ca. 19 ± 4, ♀ ca. 15 ± 3 kg/m²). Bioimpedanz-Waagen haben eine Unsicherheit von mehreren Prozentpunkten, deshalb zeichnet die Figur den Trendwert, nicht den Tageswert.
