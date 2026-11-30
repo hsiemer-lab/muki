@@ -270,7 +270,7 @@ struct DrinkSettingsView: View {
         .navigationTitle("Getränkezähler")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) { Button("Fertig", systemImage: "checkmark") { dismiss() }.labelStyle(.iconOnly) }
+            ToolbarItem(placement: .confirmationAction) { Button("Schließen", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly) }
             ToolbarItem(placement: .topBarLeading) { EditButton() }
         }
         .sheet(item: $editingDrink) { drink in

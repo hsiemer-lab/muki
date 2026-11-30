@@ -211,7 +211,7 @@ struct TreatPlannerSheet: View {
             .navigationTitle("Genuss")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Schließen") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Schließen", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly) }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Einplanen") {
                         context.insert(PlannedTreat(day: DayKey(date, calendar: calendar), extraKcal: extra, note: note))

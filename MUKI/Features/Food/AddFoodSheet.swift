@@ -121,7 +121,7 @@ struct AddFoodSheet: View {
             .navigationTitle("Essen hinzufügen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Schließen") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Schließen", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly) }
             }
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
