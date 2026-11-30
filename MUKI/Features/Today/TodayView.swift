@@ -7,6 +7,9 @@ struct TodayView: View {
     let profile: UserProfile
     let day: DayKey
     var onOpenTraining: () -> Void = {}
+    /// Anderen Tag zeigen (wischen, Kalender, „Heute“).
+    var onShowDay: (DayKey) -> Void = { _ in }
+    @State private var showsMonth = false
     @State private var model: TodayViewModel
     @State private var explanation: Explanation?
     @State private var showsSettings = false
@@ -36,11 +39,15 @@ struct TodayView: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @Query(filter: #Predicate<WorkoutPlan> { !$0.isArchived }, sort: \WorkoutPlan.position) private var plans: [WorkoutPlan]
 
-    init(profile: UserProfile, health: any HealthService, day: DayKey = DayKey(.now, calendar: .current), onOpenTraining: @escaping () -> Void = {}) {
+    init(profile: UserProfile, health: any HealthService, day: DayKey = DayKey(.now, calendar: .current), onOpenTraining: @escaping () -> Void = {}, onShowDay: @escaping (DayKey) -> Void = { _ in }) {
         self.profile = profile
         self.day = day
         self.onOpenTraining = onOpenTraining
-        _model = State(initialValue: TodayViewModel(health: health))
+        self.onShowDay = onShowDay
+        // Vergangene Tage: alles wird zum Tagesende dieses Tages berechnet.
+        let endOfDay = day.endDate(in: .current).addingTimeInterval(-1)
+        let isPast = day < DayKey(.now, calendar: .current)
+        _model = State(initialValue: TodayViewModel(health: health, now: { isPast ? endOfDay : .now }))
         let start = day.startDate(in: .current)
         let end = day.endDate(in: .current)
         _entries = Query(filter: #Predicate<FoodEntry> { $0.date >= start && $0.date < end }, sort: \FoodEntry.date)
@@ -78,8 +85,27 @@ struct TodayView: View {
             .sheet(isPresented: $showsAddFood) {
                 AddFoodSheet(day: day)
             }
-            .navigationTitle("Heute")
+            .navigationTitle(dayTitle)
+            .simultaneousGesture(daySwipe)
+            .sheet(isPresented: $showsMonth) {
+                MonthOverviewView(
+                    profile: profile, today: DayKey(.now, calendar: .current), shownDay: day,
+                    targetKcal: model.snapshot?.balance.calorieTarget?.targetKcal,
+                    onPick: { picked in
+                        showsMonth = false
+                        onShowDay(picked)
+                    }
+                )
+            }
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Monatsübersicht", systemImage: "calendar") { showsMonth = true }
+                }
+                if !isToday {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Zu heute") { onShowDay(DayKey(.now, calendar: .current)) }
+                    }
+                }
                 if needsScale && !scalePopupVisible {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
@@ -132,6 +158,33 @@ struct TodayView: View {
                     .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Schließen", systemImage: "xmark") { showsSupplements = false }.labelStyle(.iconOnly) } }
             }
         }
+    }
+
+    // MARK: - Tage wechseln
+
+    private var isToday: Bool { day == DayKey(.now, calendar: .current) }
+
+    private var dayTitle: String {
+        let calendar = Calendar.current
+        let today = DayKey(.now, calendar: calendar)
+        if day == today { return String(localized: "Heute") }
+        if day == today.adding(days: -1, calendar: calendar) { return String(localized: "Gestern") }
+        return day.startDate(in: calendar).formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(Fmt.locale))
+    }
+
+    /// Nach rechts wischen = Tag davor, nach links = Tag danach (höchstens bis heute).
+    private var daySwipe: some Gesture {
+        DragGesture(minimumDistance: 30)
+            .onEnded { value in
+                let dx = value.translation.width, dy = value.translation.height
+                guard abs(dx) > 80, abs(dx) > abs(dy) * 1.8 else { return }
+                let calendar = Calendar.current
+                if dx > 0 {
+                    onShowDay(day.adding(days: -1, calendar: calendar))
+                } else if !isToday {
+                    onShowDay(day.adding(days: 1, calendar: calendar))
+                }
+            }
     }
 
     // MARK: - Guten Morgen
@@ -204,7 +257,7 @@ struct TodayView: View {
     }
 
     private func showWeeklyRecapIfNeeded() {
-        guard morningContent == nil, recap == nil, let snapshot = model.snapshot,
+        guard isToday, morningContent == nil, recap == nil, let snapshot = model.snapshot,
               let week = WeeklyRecap.due(now: .now, lastShownWeek: PersonalSettings.recapShownWeek, calendar: .current)
         else { return }
         PersonalSettings.recapShownWeek = week
@@ -323,14 +376,16 @@ struct TodayView: View {
                     }
                 case .steps: stepsCard(snapshot)
                 case .energy: energyCard(snapshot)
-                case .drinks: DrinkCounterCard(day: day)
+                case .drinks: if isToday { DrinkCounterCard(day: day) }
                 case .supplements: if !supplements.isEmpty { supplementsCard }
                 case .smoking: if smokingEnabled && day == DayKey(.now, calendar: .current) { SmokingCard() }
                 case .insights:
-                    if let tip = todaysTip {
-                        TipOfTheDayCard(tip: tip) { explanation = TipTexts.explanation(tip) }
+                    if isToday {
+                        if let tip = todaysTip {
+                            TipOfTheDayCard(tip: tip) { explanation = TipTexts.explanation(tip) }
+                        }
+                        InsightsCard(insights: insights(snapshot))
                     }
-                    InsightsCard(insights: insights(snapshot))
                 case .weight: weightCard(snapshot)
                 }
             }
@@ -400,7 +455,7 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(title: String(localized: "Verbrauch heute"), systemImage: "bolt.heart")
                 if let kcal = snapshot.balance.energyTodayCorrectedKcal {
-                    BigValue(value: Fmt.kcal(kcal), caption: String(localized: "bisher, Stand \(Fmt.time(snapshot.loadedAt))"))
+                    BigValue(value: Fmt.kcal(kcal), caption: isToday ? String(localized: "bisher, Stand \(Fmt.time(snapshot.loadedAt))") : String(localized: "Tagessumme"))
                 } else {
                     Text("Noch keine Daten von \(AppSettings.tracker.displayName) für heute").foregroundStyle(.secondary)
                 }

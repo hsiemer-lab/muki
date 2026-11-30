@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 import HealthKit
 import MUKICore
@@ -40,6 +41,9 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         var types = Set<HKSampleType>()
         for type in dietaryTypes { types.insert(type) }
         types.insert(HKObjectType.workoutType())
+        types.insert(HKSeriesType.workoutRoute())
+        types.insert(HKQuantityType(.distanceWalkingRunning))
+        types.insert(HKQuantityType(.distanceCycling))
         return types
     }
     /// Eigener Metadaten-Schlüssel für die Mahlzeit (Frühstück, Mittag …).
@@ -329,6 +333,42 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         return workout.uuid
     }
 
+    func saveCardioWorkout(_ workout: CardioWorkoutSample) async throws -> UUID {
+        guard isAvailable else { throw HealthServiceError.notAvailable }
+        let configuration = HKWorkoutConfiguration()
+        configuration.activityType = workout.activity.healthKitType
+        configuration.locationType = workout.activity.supportsRoute && !workout.route.isEmpty ? .outdoor : .indoor
+        let builder = HKWorkoutBuilder(healthStore: store, configuration: configuration, device: .local())
+        try await builder.beginCollection(at: workout.start)
+        try await builder.addMetadata([
+            HKMetadataKeySyncIdentifier: workout.sessionID.uuidString,
+            HKMetadataKeySyncVersion: 1,
+        ])
+        if workout.distanceMeters > 0, let distanceType = workout.activity.distanceType {
+            let sample = HKQuantitySample(
+                type: HKQuantityType(distanceType),
+                quantity: HKQuantity(unit: .meter(), doubleValue: workout.distanceMeters),
+                start: workout.start, end: workout.end
+            )
+            try await builder.addSamples([sample])
+        }
+        try await builder.endCollection(at: workout.end)
+        guard let saved = try await builder.finishWorkout() else { throw HealthServiceError.workoutNotSaved }
+        let locations = workout.route.flatMap { $0 }.map { point in
+            CLLocation(
+                coordinate: CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude),
+                altitude: point.altitude ?? 0, horizontalAccuracy: point.horizontalAccuracy,
+                verticalAccuracy: point.altitude == nil ? -1 : 10, timestamp: point.time
+            )
+        }
+        if !locations.isEmpty {
+            let routeBuilder = HKWorkoutRouteBuilder(healthStore: store, device: .local())
+            try await routeBuilder.insertRouteData(locations)
+            _ = try await routeBuilder.finishRoute(with: saved, metadata: nil)
+        }
+        return saved.uuid
+    }
+
     func changes() -> AsyncStream<Void> {
         AsyncStream { continuation in
             let queries = Self.observedTypes.map { type in
@@ -424,6 +464,30 @@ private final class QueryBox: @unchecked Sendable {
     func stopAll() {
         for query in queries {
             store.stop(query)
+        }
+    }
+}
+
+extension CardioActivity {
+    var healthKitType: HKWorkoutActivityType {
+        switch self {
+        case .running, .treadmill: .running
+        case .walking: .walking
+        case .cycling, .indoorCycling: .cycling
+        case .hiking: .hiking
+        case .crossTrainer: .elliptical
+        case .rowing: .rowing
+        case .swimming: .swimming
+        case .other: .other
+        }
+    }
+
+    /// Nur Strecken, die das iPhone per GPS misst, werden als Distanz-Sample geschrieben.
+    var distanceType: HKQuantityTypeIdentifier? {
+        switch self {
+        case .running, .walking, .hiking: .distanceWalkingRunning
+        case .cycling: .distanceCycling
+        default: nil
         }
     }
 }

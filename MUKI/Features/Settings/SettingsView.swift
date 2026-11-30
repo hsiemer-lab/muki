@@ -13,6 +13,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.tracker) private var tracker = FitnessTracker.polar.rawValue
     @AppStorage(AppSettings.Key.writeNutritionToHealth) private var writeNutrition = true
     @AppStorage(AppSettings.Key.writeStrengthWorkouts) private var writeStrength = false
+    @AppStorage(AppSettings.Key.writeCardioWorkouts) private var writeCardio = true
     @AppStorage(AppSettings.Key.defaultRestSeconds) private var restSeconds = 90
     @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
@@ -89,6 +90,7 @@ struct SettingsView: View {
                     Stepper("Pause: \(Fmt.clock(Double(restSeconds)))", value: $restSeconds, in: 15...600, step: 15)
                     Toggle("„Reserve“ pro Satz erfassen", isOn: $showRIR)
                     Toggle("Krafttraining in Apple Health speichern", isOn: $writeStrength)
+                    Toggle("Ausdauer (mit Strecke) in Apple Health speichern", isOn: $writeCardio)
                 } header: {
                     Text("Training")
                 } footer: {

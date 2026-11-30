@@ -338,3 +338,20 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - Ruhepuls (Ø 7 Tage, Band 50–80)
   - HRV gegen den eigenen Bereich (10.–90. Perzentil der letzten 60 Tage)
   - VO₂max gegen das FRIEND-Register (Kaminsky et al. 2015) nach Alter und Geschlecht, mit ungefährem Perzentil
+
+## 18. Entscheidungen (Tage wechseln, Monat, Ausdauer)
+
+- **Schließen = X:** Reine Ansichten (Erklärungen, Listen, Verlauf, Einstellungen) schließen mit einem X oben links. Der Haken ✓ bleibt nur dort, wo etwas bestätigt wird.
+- **Tage wechseln auf „Heute“:** Nach rechts wischen zeigt den Tag davor, nach links den Tag danach (höchstens bis heute), mit Schiebe-Animation. Der Titel zeigt „Gestern“ bzw. das Datum, „Zu heute“ springt zurück. Vergangene Tage werden zum Tagesende dieses Tages berechnet (Bilanz, Schlaf, Herz, Schritte, Verbrauch „Tagessumme“). Gruß, Rückblick, Tipp, „Für dich“ und der Getränkezähler gibt es nur heute.
+- **Monatsübersicht** (Kalender-Knopf oben links auf „Heute“):
+  - Kalender ab Montag. Je Tag ein Ring „gegessen ÷ Ziel“: grün bis 105 %, darüber orange, unvollständige Tage grau gestrichelt. Ein Punkt markiert Training (Kraft, Ausdauer, Tracker-Workouts ≥ 5 Min.).
+  - Monatswerte: Ø kcal und Ø Eiweiß (nur vollständige, vergangene Tage), erfasste Tage, Trainingstage, Ø Schlaf, Trendänderung.
+  - Vergangene Tagesziele werden nicht gespeichert, deshalb vergleichen die Ringe mit dem heutigen Grund-Tagesziel. Das ist in der Erklärung offen gesagt.
+  - Tippen auf einen Tag öffnet ihn auf „Heute“. Den Monat wechselt man mit Pfeilen oder Wischen.
+- **Ausdauer (Training-Tab):**
+  - **Aktivitäten:** Laufen, Gehen, Radfahren, Wandern, Crosstrainer, Laufband, Rudern, Ergometer, Schwimmen, Sonstiges.
+  - **Live-Ansicht:** Zeit mit Pause. Draußen optional mit GPS-Strecke (Karte, Distanz, Ø Pace bzw. km/h beim Rad, Höhenmeter). Läuft auch bei gesperrtem iPhone (`UIBackgroundModes: location`, `CLBackgroundActivitySession`).
+  - **GPS-Filter:** Genauigkeit ≤ 25 m, keine unmöglichen Geschwindigkeiten. Pausen trennen Abschnitte.
+  - **kcal:** Vom Tracker, wenn sein Workout überlappt (Verknüpfung wie beim Krafttraining). Sonst MET-Schätzung nach Compendium (aus Tempo, sonst aus der gewählten Intensität), nur zur Info. Die Tagesbilanz bleibt bei Apple Health.
+  - **Apple Health** (Standard an): nach 2 h und nur ohne Tracker-Workout als HKWorkout mit Distanz und Route, ohne Energie-Samples (sonst doppelt).
+  - Kraft und Ausdauer stehen gemeinsam im Verlauf. Ausdauer zählt auch im Wochenrückblick und im Monat als Training.

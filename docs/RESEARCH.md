@@ -212,3 +212,15 @@ Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen 
 - **VO₂max:** Laufband-Referenz mit gemessener VO₂max aus dem FRIEND-Register (Kaminsky LA, Arena R, Myers J. Mayo Clin Proc 2015;90:1515–1523, Tabelle 3). Genutzt werden das 10., 25., 50., 75. und 90. Perzentil je Altersdekade (20–79) und Geschlecht, dazwischen wird linear interpoliert. Uhren-Schätzungen (Apple Watch u. a.) weichen von Labormessungen ab, deshalb ist das Perzentil nur „ungefähr“.
 - **HRV:** Die Werte sind stark individuell, und Apple Health liefert SDNN aus Kurzmessungen. Populationsnormen aus 24-h-EKGs sind nicht vergleichbar. Deshalb wird nur gegen den eigenen Bereich verglichen (Plews et al. 2013; Shaffer & Ginsberg 2017).
 - **Körperfigur:** Die Darstellung ist schematisch. Die Fettverteilung folgt dem typischen Muster: bei Männern eher abdominal, bei Frauen eher gluteofemoral. Der Bereich reicht von 6–40 % (♂) bzw. 14–48 % (♀) Körperfett. Die Muskulatur folgt dem FFMI (♂ ca. 19 ± 4, ♀ ca. 15 ± 3 kg/m²). Bioimpedanz-Waagen haben eine Unsicherheit von mehreren Prozentpunkten, deshalb zeichnet die Figur den Trendwert, nicht den Tageswert.
+
+## 19. Ausdauer: Energie und Strecke
+
+- **MET-Werte:** Compendium of Physical Activities (Ainsworth et al. 2011, Med Sci Sports Exerc; Update Herrmann et al. 2024, J Sport Health Sci).
+  - Gehen 3,2–7,2 km/h: 2,8–7,0 MET
+  - Laufen 8–16 km/h: 8,3–16,0 MET
+  - Radfahren < 16 bis > 32 km/h: 4,0–15,8 MET
+  - Crosstrainer 4,0–6,8 MET, Rudern 4,8–8,5 MET, Ergometer 5,5–8,8 MET, Schwimmen 5,0–9,8 MET, Wandern 5,3–7,8 MET
+
+  Formel: kcal ≈ MET × kg × h, brutto inkl. Ruheumsatz. Für Einzelpersonen ist das eine Schätzung mit ± 20–30 % Fehler, deshalb hat der Tracker-Wert Vorrang.
+- **GPS:** Punkte mit horizontaler Genauigkeit > 25 m und Sprünge über der plausiblen Höchstgeschwindigkeit (Laufen 10 m/s, Rad 25 m/s, sonst 6 m/s) werden verworfen. Die Distanz wird per Haversine berechnet. Höhenmeter zählen mit 3-m-Hysterese gegen GPS-Rauschen; die Höhe aus GPS ist ungenauer als die Lage.
+- **Doppelzählung vermeiden:** Der Tracker (z. B. Polar Loop 2) misst die Aktivität über den Tag ohnehin. Deshalb schreibt MUKI keine Energie nach Apple Health, nur Workout, Distanz und Route.

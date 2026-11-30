@@ -92,13 +92,13 @@
         "de": {
           "stringUnit": {
             "state": "new",
-            "value": "MUKI speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo."
+            "value": "MUKI zeichnet auf Wunsch die Strecke deiner Läufe, Radtouren und Spaziergänge auf, speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MUKI saves your gym's location for the gym reminder and uses your approximate location (rounded to about 10 km) for the weather in the good-morning greeting. Locations stay on your iPhone; only the rounded location is sent to the weather service Open-Meteo."
+            "value": "If you wish, MUKI records the route of your runs, rides and walks, saves your gym's location for the gym reminder and uses your approximate location (rounded to about 10 km) for the weather in the good-morning greeting. Locations stay on your iPhone; only the rounded location is sent to the weather service Open-Meteo."
           }
         }
       }

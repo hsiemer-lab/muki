@@ -9,6 +9,10 @@ struct TrainingView: View {
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @State private var activeSession: WorkoutSession?
     @State private var chosenPlanID: UUID?
+    @Query(sort: \CardioSession.startedAt, order: .reverse) private var cardioSessions: [CardioSession]
+    @State private var showsCardioStart = false
+    @State private var showsCardioLive = false
+    @State private var recorder = CardioRecorder.shared
     @AppStorage(AppSettings.sportsKey) private var sportsRaw = ""
 
     private var running: WorkoutSession? { sessions.first { $0.isRunning } }
@@ -26,6 +30,11 @@ struct TrainingView: View {
             List {
                 Section { startCard }
                 Section {
+                    cardioCard
+                } header: {
+                    Text("Ausdauer")
+                }
+                Section {
                     NavigationLink { SportProgramsView() } label: { sportSummary }
                 } header: {
                     Text("Mein Sport")
@@ -36,11 +45,16 @@ struct TrainingView: View {
                     Text("Diese Woche")
                 }
                 Section("Verlauf") {
-                    if finished.isEmpty {
+                    if history.isEmpty {
                         Text("Noch kein Training gespeichert.").foregroundStyle(.secondary)
                     }
-                    ForEach(finished.prefix(15)) { session in
-                        NavigationLink { SessionDetailView(session: session) } label: { SessionRow(session: session) }
+                    ForEach(history.prefix(20)) { item in
+                        switch item {
+                        case .strength(let session):
+                            NavigationLink { SessionDetailView(session: session) } label: { SessionRow(session: session) }
+                        case .cardio(let session):
+                            NavigationLink { CardioDetailView(session: session) } label: { CardioRow(session: session) }
+                        }
                     }
                 }
                 Section("Verwalten") {
@@ -53,6 +67,85 @@ struct TrainingView: View {
             .fullScreenCover(item: $activeSession) { session in
                 LiveWorkoutView(session: session)
             }
+            .sheet(isPresented: $showsCardioStart) {
+                CardioStartSheet { showsCardioLive = true }
+            }
+            .fullScreenCover(isPresented: $showsCardioLive) { CardioLiveView() }
+            .task {
+                // Nach einem Neustart: laufende Ausdauer-Einheit wieder aufnehmen.
+                if !recorder.isRecording, let running = cardioSessions.first(where: \.isRunning) {
+                    recorder.resume(running)
+                }
+            }
+        }
+    }
+
+    // MARK: - Ausdauer
+
+    enum HistoryItem: Identifiable {
+        case strength(WorkoutSession)
+        case cardio(CardioSession)
+
+        var id: UUID {
+            switch self {
+            case .strength(let session): session.id
+            case .cardio(let session): session.id
+            }
+        }
+
+        var date: Date {
+            switch self {
+            case .strength(let session): session.startedAt
+            case .cardio(let session): session.startedAt
+            }
+        }
+    }
+
+    /// Kraft und Ausdauer gemeinsam, neueste zuerst.
+    private var history: [HistoryItem] {
+        (finished.map(HistoryItem.strength) + cardioSessions.filter { !$0.isRunning }.map(HistoryItem.cardio))
+            .sorted { $0.date > $1.date }
+    }
+
+    @ViewBuilder
+    private var cardioCard: some View {
+        if let session = recorder.session {
+            Button { showsCardioLive = true } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: session.activity.systemImage)
+                        .font(.title2)
+                        .foregroundStyle(Theme.accent)
+                        .symbolEffect(.pulse, isActive: !recorder.isPaused)
+                        .frame(width: 32)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("\(session.activity.title) läuft").font(.headline)
+                        TimelineView(.periodic(from: .now, by: 1)) { timeline in
+                            Text(CardioFormat.time(recorder.movingTime(at: timeline.date)))
+                                .monospacedDigit().foregroundStyle(.secondary)
+                        }
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                }
+            }
+            .buttonStyle(.plain)
+        } else {
+            Button { showsCardioStart = true } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "figure.run")
+                        .font(.title2)
+                        .foregroundStyle(Theme.accent)
+                        .frame(width: 32)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Aktivität starten").font(.headline)
+                        Text("Laufen, Rad, Crosstrainer … – draußen auf Wunsch mit Strecke")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "play.circle.fill").font(.title).foregroundStyle(Theme.accent)
+                }
+            }
+            .buttonStyle(.plain)
         }
     }
 

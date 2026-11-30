@@ -23,6 +23,16 @@ enum HealthServiceError: LocalizedError {
     }
 }
 
+/// Eine Ausdauer-Einheit für Apple Health.
+struct CardioWorkoutSample: Sendable {
+    let sessionID: UUID
+    let activity: CardioActivity
+    let start: Date
+    let end: Date
+    let distanceMeters: Double
+    let route: [[RoutePoint]]
+}
+
 /// Eine Mahlzeiten-Position, wie sie nach Apple Health geschrieben wird.
 struct FoodHealthSample: Sendable {
     let entryID: UUID
@@ -97,6 +107,9 @@ protocol HealthService: Sendable {
 
     /// Schreibt ein Krafttraining (nur wenn kein Geräte-Workout im selben Zeitraum existiert).
     func saveStrengthWorkout(start: Date, end: Date, sessionID: UUID) async throws -> UUID
+
+    /// Schreibt eine Ausdauer-Einheit mit Strecke (ohne Energie-Samples – die liefert der Tracker, sonst doppelt).
+    func saveCardioWorkout(_ workout: CardioWorkoutSample) async throws -> UUID
 
     /// Meldet, wenn neue Daten in Apple Health ankommen (auch verspätete Synchronisierungen).
     func changes() -> AsyncStream<Void>

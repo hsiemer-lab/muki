@@ -32,12 +32,16 @@ struct MainTabView: View {
     @State private var selection: AppTab = .today
     /// Wechselt um Mitternacht, damit „Heute“ neu aufgebaut wird.
     @State private var today = DayKey(.now, calendar: .current)
+    /// Auf „Heute“ angezeigter Tag (wischen: gestern, vorgestern …).
+    @State private var shownDay = DayKey(.now, calendar: .current)
+    @State private var dayEdge: Edge = .leading
 
     var body: some View {
         TabView(selection: $selection) {
             Tab("Heute", systemImage: "sun.max", value: AppTab.today) {
-                TodayView(profile: profile, health: health, day: today) { selection = .training }
-                    .id(today)
+                TodayView(profile: profile, health: health, day: shownDay, onOpenTraining: { selection = .training }, onShowDay: show)
+                    .id(shownDay)
+                    .transition(.push(from: dayEdge))
             }
             Tab("Essen", systemImage: "fork.knife", value: AppTab.food) {
                 FoodDiaryView()
@@ -60,13 +64,30 @@ struct MainTabView: View {
             try? await health.requestAuthorization()
             FoodJournal(context: context, health: health).syncPending()
             await WorkoutHealthSync(context: context, health: health).processFinishedSessions()
+            await CardioHealthSync(context: context, health: health).processFinished()
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
-            today = DayKey(.now, calendar: .current)
+            let now = DayKey(.now, calendar: .current)
+            if shownDay == today || shownDay > now { shownDay = now }
+            today = now
             Task { await SeasonalAppIcon.apply() }
-            Task { await WorkoutHealthSync(context: context, health: health).processFinishedSessions() }
+            Task {
+                await WorkoutHealthSync(context: context, health: health).processFinishedSessions()
+                await CardioHealthSync(context: context, health: health).processFinished()
+            }
         }
+    }
+}
+
+extension MainTabView {
+    /// Wechsel mit Schiebe-Animation: zurück in der Zeit von links, vorwärts von rechts.
+    func show(_ day: DayKey) {
+        let latest = DayKey(.now, calendar: .current)
+        let target = min(day, latest)
+        guard target != shownDay else { return }
+        dayEdge = target < shownDay ? .leading : .trailing
+        withAnimation(.snappy(duration: 0.35)) { shownDay = target }
     }
 }
 

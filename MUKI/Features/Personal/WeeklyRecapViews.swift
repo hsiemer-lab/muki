@@ -63,7 +63,9 @@ enum WeeklyRecapLoader {
             mode: profile.mode,
             intake: IntakeHistory.records(from: week, through: weekEnd, context: context, calendar: calendar),
             proteinTargetGrams: snapshot.balance.protein?.grams,
-            trainingDays: finished.map { DayKey($0.startedAt, calendar: calendar) },
+            trainingDays: finished.map { DayKey($0.startedAt, calendar: calendar) }
+                + ((try? context.fetch(FetchDescriptor<CardioSession>(predicate: #Predicate { $0.endedAt != nil }))) ?? [])
+                    .map { DayKey($0.startedAt, calendar: calendar) },
             sleepByDay: Dictionary(snapshot.sleepNights.map { ($0.day, $0.asleep) }, uniquingKeysWith: { max($0, $1) }),
             weightTrend: snapshot.weightTrend,
             smokingByDay: smokingByDay,

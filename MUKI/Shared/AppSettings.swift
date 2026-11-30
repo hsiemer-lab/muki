@@ -12,6 +12,8 @@ enum AppSettings {
         static let dinnerEnd = "meal.dinner.end"
         static let writeNutritionToHealth = "health.writeNutrition"
         static let writeStrengthWorkouts = "health.writeStrengthWorkouts"
+        /// Ausdauer-Einheiten (mit Strecke) nach Apple Health, wenn kein Tracker-Workout existiert.
+        static let writeCardioWorkouts = "health.writeCardioWorkouts"
         static let defaultRestSeconds = "training.defaultRestSeconds"
         static let showRIR = "training.showRIR"
         static let tracker = "device.tracker"
@@ -36,6 +38,7 @@ enum AppSettings {
             Key.dinnerEnd: standard.dinner.upperBound,
             Key.writeNutritionToHealth: true,
             Key.writeStrengthWorkouts: false,
+            Key.writeCardioWorkouts: true,
             Key.defaultRestSeconds: 90,
             Key.showRIR: false,
             Key.tracker: FitnessTracker.polar.rawValue,
@@ -67,6 +70,7 @@ enum AppSettings {
 
     static var writeNutritionToHealth: Bool { UserDefaults.standard.bool(forKey: Key.writeNutritionToHealth) }
     static var writeStrengthWorkouts: Bool { UserDefaults.standard.bool(forKey: Key.writeStrengthWorkouts) }
+    static var writeCardioWorkouts: Bool { UserDefaults.standard.bool(forKey: Key.writeCardioWorkouts) }
     static var tracker: FitnessTracker {
         FitnessTracker(rawValue: UserDefaults.standard.string(forKey: Key.tracker) ?? "") ?? .other
     }

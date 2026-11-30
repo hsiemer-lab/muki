@@ -45,6 +45,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4D554B490000000000000060 /* Exceptions for "MUKI" folder in "MUKI" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4D554B490000000000000006 /* MUKI */;
+		};
 		4D554B490000000000000043 /* Exceptions for "MUKIWidgets" folder in "MUKIWidgets" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -57,6 +64,9 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4D554B490000000000000002 /* MUKI */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4D554B490000000000000060 /* Exceptions for "MUKI" folder in "MUKI" target */,
+			);
 			path = MUKI;
 			sourceTree = "<group>";
 		};
@@ -332,12 +342,13 @@
 				DEVELOPMENT_TEAM = L3V5NY7LB5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MUKI/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls, Ruhepuls, Herzfrequenzvariabilität und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI zeichnet auf Wunsch die Strecke deiner Läufe, Radtouren und Spaziergänge auf, speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -375,12 +386,13 @@
 				DEVELOPMENT_TEAM = L3V5NY7LB5;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MUKI/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_NSCameraUsageDescription = "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert.";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls, Ruhepuls, Herzfrequenzvariabilität und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "MUKI zeichnet auf Wunsch die Strecke deiner Läufe, Radtouren und Spaziergänge auf, speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

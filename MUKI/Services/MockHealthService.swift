@@ -192,6 +192,10 @@ struct MockHealthService: HealthService {
         UUID()
     }
 
+    func saveCardioWorkout(_ workout: CardioWorkoutSample) async throws -> UUID {
+        UUID()
+    }
+
     func changes() -> AsyncStream<Void> {
         AsyncStream { _ in }
     }

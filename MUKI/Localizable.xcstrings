@@ -193,6 +193,16 @@
         }
       }
     },
+    "%@ läuft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in progress"
+          }
+        }
+      }
+    },
     "%@ mehr": {
       "localizations": {
         "en": {
@@ -809,6 +819,46 @@
         }
       }
     },
+    "Aktivität beenden?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End activity?"
+          }
+        }
+      }
+    },
+    "Aktivität löschen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete activity"
+          }
+        }
+      }
+    },
+    "Aktivität löschen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete activity?"
+          }
+        }
+      }
+    },
+    "Aktivität starten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start activity"
+          }
+        }
+      }
+    },
     "Aktivitätsfaktor": {
       "localizations": {
         "en": {
@@ -1301,6 +1351,16 @@
         }
       }
     },
+    "Ausdauer (mit Strecke) in Apple Health speichern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save cardio (with route) to Apple Health"
+          }
+        }
+      }
+    },
     "Ausgleich Woche / Genuss": {
       "localizations": {
         "en": {
@@ -1724,6 +1784,16 @@
       }
     },
     "Cole C. R. et al., NEJM 1999": {},
+    "Crosstrainer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elliptical"
+          }
+        }
+      }
+    },
     "Crowley et al. 2017 (Trockentraining im Schwimmen, Review)": {
       "localizations": {
         "en": {
@@ -2040,6 +2110,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your mode"
+          }
+        }
+      }
+    },
+    "Dein Monat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your month"
           }
         }
       }
@@ -2394,6 +2474,16 @@
         }
       }
     },
+    "Die Tagesbilanz ändert sich dadurch nicht – dein Verbrauch kommt weiter aus Apple Health.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This doesn't change your daily balance – your energy use still comes from Apple Health."
+          }
+        }
+      }
+    },
     "Die Uhr schätzt den Wert aus Puls und Tempo beim Gehen, Laufen oder Wandern draußen – kein Labortest, aber gut für den Verlauf.": {
       "localizations": {
         "en": {
@@ -2540,6 +2630,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Average %@ beats per minute"
+          }
+        }
+      }
+    },
+    "Durchschnitte zählen nur vollständig erfasste, vergangene Tage – heute und als „nicht vollständig“ markierte Tage nicht. Der Trend ist die Änderung deines geglätteten Gewichts in diesem Monat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Averages only count fully logged past days – not today and not days marked “incomplete”. The trend is the change in your smoothed weight this month."
           }
         }
       }
@@ -2795,6 +2895,16 @@
         }
       }
     },
+    "Ein schon in Apple Health gespeichertes Training bleibt dort.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A workout already saved to Apple Health stays there."
+          }
+        }
+      }
+    },
     "Eine Meta-Analyse mit über 1,2 Mio. Menschen fand je 10 Schläge mehr ein etwa 9 % höheres Sterberisiko (Zhang et al. 2016). Ausdauertraining senkt den Ruhepuls.": {
       "localizations": {
         "en": {
@@ -2985,6 +3095,26 @@
         }
       }
     },
+    "Energie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energy"
+          }
+        }
+      }
+    },
+    "Energie (Schätzung)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Energy (estimate)"
+          }
+        }
+      }
+    },
     "Energiedichte: %@ pro kg Gewichtsänderung (%@).": {
       "localizations": {
         "en": {
@@ -3041,6 +3171,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Log"
+          }
+        }
+      }
+    },
+    "Ergometer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercise bike"
           }
         }
       }
@@ -3629,6 +3769,16 @@
         }
       }
     },
+    "GPS sucht …": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching for GPS …"
+          }
+        }
+      }
+    },
     "Ganz ordentlich geschlafen.": {
       "localizations": {
         "en": {
@@ -3675,6 +3825,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eaten"
+          }
+        }
+      }
+    },
+    "Gehen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking"
           }
         }
       }
@@ -3849,6 +4009,16 @@
         }
       }
     },
+    "Geschätzt aus Aktivität, Tempo bzw. Intensität, Dauer und deinem Gewicht. Zeichnet dein Tracker die Einheit auf, ersetzt MUKI die Schätzung durch seinen Wert.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated from activity, pace or intensity, duration and your weight. If your tracker records the session, MUKI replaces the estimate with its value."
+          }
+        }
+      }
+    },
     "Geschätztes Maximum (1 Wdh.)": {
       "localizations": {
         "en": {
@@ -3865,6 +4035,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved."
+          }
+        }
+      }
+    },
+    "Gestern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
           }
         }
       }
@@ -4086,6 +4266,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Base daily target"
+          }
+        }
+      }
+    },
+    "Grund-Tagesziel (heute)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base daily goal (today)"
           }
         }
       }
@@ -4634,6 +4824,16 @@
         }
       }
     },
+    "Höhenmeter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elevation gain"
+          }
+        }
+      }
+    },
     "Ich konnte darin kein Essen erkennen. Versuch es mit einer kurzen Beschreibung, z. B. „200 g Magerquark, eine Banane“.": {
       "localizations": {
         "en": {
@@ -4734,6 +4934,16 @@
         }
       }
     },
+    "In Apple Health gespeichert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Apple Health"
+          }
+        }
+      }
+    },
     "In Zahlen": {
       "localizations": {
         "en": {
@@ -4780,6 +4990,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inner ring in the daily balance: active calories today. Automatic = your usual value of the last 14 days."
+          }
+        }
+      }
+    },
+    "Intensiv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard"
           }
         }
       }
@@ -5030,6 +5250,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No calorie target (overview only)"
+          }
+        }
+      }
+    },
+    "Keine Aktivität läuft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No activity running"
           }
         }
       }
@@ -5365,12 +5595,32 @@
         }
       }
     },
+    "Laufband": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treadmill"
+          }
+        }
+      }
+    },
     "Laufen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Running"
+          }
+        }
+      }
+    },
+    "Laufen, Rad, Crosstrainer … – draußen auf Wunsch mit Strecke": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running, cycling, elliptical … – outdoors with route if you like"
           }
         }
       }
@@ -5525,12 +5775,42 @@
         }
       }
     },
+    "Locker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy"
+          }
+        }
+      }
+    },
+    "Los": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
+          }
+        }
+      }
+    },
     "Los geht's": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Let's go"
+          }
+        }
+      }
+    },
+    "Läuft dein Tracker mit, verknüpft MUKI dessen Training (Kalorien, Puls). Sonst speichert MUKI die Einheit 2 Stunden nach dem Ende in Apple Health – mit Strecke, aber ohne Kalorien, damit nichts doppelt zählt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If your tracker records too, MUKI links its workout (calories, heart rate). Otherwise MUKI saves the session to Apple Health 2 hours after it ends – with route but without calories, so nothing counts twice."
           }
         }
       }
@@ -5612,6 +5892,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "MUKI suggests the plans in order. To reorder, tap “Edit” and drag."
+          }
+        }
+      }
+    },
+    "MUKI speichert vergangene Tagesziele nicht. Die Ringe vergleichen deshalb mit deinem heutigen Grund-Tagesziel – als grobe Orientierung, nicht als Urteil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI doesn't store past daily goals. The rings therefore compare with today's base daily goal – as rough guidance, not a judgement."
           }
         }
       }
@@ -5977,6 +6267,16 @@
         }
       }
     },
+    "Mit Karte, Strecke und Tempo. Die Strecke bleibt auf deinem iPhone (und in Apple Health, wenn MUKI das Training dort speichert).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With map, distance and pace. The route stays on your iPhone (and in Apple Health if MUKI saves the workout there)."
+          }
+        }
+      }
+    },
     "Mittag": {
       "localizations": {
         "en": {
@@ -6017,6 +6317,16 @@
         }
       }
     },
+    "Mittel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
+          }
+        }
+      }
+    },
     "Mittelwert deines Gesamtverbrauchs (Grundumsatz + aktiv) der letzten %lld Tage.": {
       "localizations": {
         "en": {
@@ -6053,6 +6363,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mode"
+          }
+        }
+      }
+    },
+    "Monat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "Monat danach": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next month"
+          }
+        }
+      }
+    },
+    "Monat davor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous month"
+          }
+        }
+      }
+    },
+    "Monatsübersicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month overview"
           }
         }
       }
@@ -6294,6 +6644,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not elevated"
+          }
+        }
+      }
+    },
+    "Nicht in Apple Health (Einstellung aus)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not in Apple Health (setting off)"
           }
         }
       }
@@ -6634,6 +6994,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only on days without a weigh-in. The hint on “Today” always appears from 11 a.m., the notification only with this switch."
+          }
+        }
+      }
+    },
+    "Nur für die Kalorien-Schätzung, falls dein Tracker das Training nicht aufzeichnet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only for the calorie estimate, in case your tracker doesn't record the workout."
           }
         }
       }
@@ -7408,12 +7778,32 @@
         }
       }
     },
+    "Ring = gegessen gegenüber deinem heutigen Grund-Tagesziel · Punkt = Training. Unvollständige Tage bleiben grau.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ring = eaten vs. today's base daily goal · dot = workout. Incomplete days stay grey."
+          }
+        }
+      }
+    },
     "Rotationskraft für Schläge, schnelle Seitwärtsbewegungen und einbeinige Stabilität. Außenrotatoren und Face Pulls halten die Schulter belastbar – Überkopf-Sportarten belasten sie stark.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Rotational power for strokes, quick lateral movement and single-leg stability. External rotators and face pulls keep the shoulder resilient – overhead sports load it heavily."
+          }
+        }
+      }
+    },
+    "Rudern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rowing"
           }
         }
       }
@@ -8030,6 +8420,16 @@
         }
       }
     },
+    "Standort nicht erlaubt – nur Zeit wird gemessen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location not allowed – only time is measured"
+          }
+        }
+      }
+    },
     "Standort nicht gefunden. Prüfe, ob MUKI auf den Standort zugreifen darf (Einstellungen → Datenschutz → Ortungsdienste).": {
       "localizations": {
         "en": {
@@ -8111,6 +8511,26 @@
       }
     },
     "Sticks": {},
+    "Strecke": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance"
+          }
+        }
+      }
+    },
+    "Strecke aufzeichnen (GPS)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record route (GPS)"
+          }
+        }
+      }
+    },
     "Studio": {
       "localizations": {
         "en": {
@@ -8350,6 +8770,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Morning daylight sets your body clock and helps you fall asleep at night."
+          }
+        }
+      }
+    },
+    "Tagessumme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily total"
           }
         }
       }
@@ -8672,6 +9102,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Training day: quark or skyr in the evening supplies your muscles with protein overnight."
+          }
+        }
+      }
+    },
+    "Trainingstage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Training days"
           }
         }
       }
@@ -9048,6 +9488,16 @@
         }
       }
     },
+    "Vom Tracker gemessen (%@): %@ aktiv.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Measured by tracker (%@): %@ active."
+          }
+        }
+      }
+    },
     "Von": {
       "localizations": {
         "en": {
@@ -9169,6 +9619,16 @@
         }
       }
     },
+    "Wandern": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiking"
+          }
+        }
+      }
+    },
     "Wandern & Bergsport": {
       "localizations": {
         "en": {
@@ -9199,6 +9659,16 @@
         }
       }
     },
+    "Wartet auf Tracker-Daten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for tracker data"
+          }
+        }
+      }
+    },
     "Was hast du gegessen?": {
       "localizations": {
         "en": {
@@ -9215,6 +9685,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What sport do you do?"
+          }
+        }
+      }
+    },
+    "Was machst du?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What are you doing?"
           }
         }
       }
@@ -9426,6 +9906,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weather: Open-Meteo"
+          }
+        }
+      }
+    },
+    "Wie anstrengend?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How hard?"
           }
         }
       }
@@ -9800,6 +10290,16 @@
         }
       }
     },
+    "Zeit %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time %@"
+          }
+        }
+      }
+    },
     "Zeitraum": {
       "localizations": {
         "en": {
@@ -9986,7 +10486,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To today"
+            "value": "Today"
           }
         }
       }
@@ -10244,6 +10744,16 @@
       }
     },
     "kcal": {},
+    "kcal ≈ MET × Körpergewicht (kg) × Stunden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kcal ≈ MET × body weight (kg) × hours"
+          }
+        }
+      }
+    },
     "kg": {},
     "letzte 30 Tage": {
       "localizations": {
@@ -10477,6 +10987,26 @@
         }
       }
     },
+    "Ø Eiweiß": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. protein"
+          }
+        }
+      }
+    },
+    "Ø Pace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. pace"
+          }
+        }
+      }
+    },
     "Ø Puls": {
       "localizations": {
         "en": {
@@ -10513,6 +11043,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avg. sleep"
+          }
+        }
+      }
+    },
+    "Ø Tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avg. speed"
           }
         }
       }
