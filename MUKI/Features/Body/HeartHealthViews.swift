@@ -259,7 +259,7 @@ enum HeartHealthBuilder {
     }
 }
 
-/// Herzgesundheit im Körper-Tab.
+/// Herzgesundheit im Körper-Tab – bildlich: Herz oben, Aktiv-Ring, drei Skalen, weitere Werte als Kacheln.
 struct HeartHealthCard: View {
     let data: HeartHealthData
     let activeMinutes: HeartHealth.ActiveMinutes?
@@ -268,27 +268,35 @@ struct HeartHealthCard: View {
     var sex: Sex = .male
     let onExplain: (Explanation) -> Void
 
+    /// Diese drei stehen schon als Skalen oben.
+    private static let scaleIDs: Set<String> = ["resting", "hrv", "vo2"]
+
     var body: some View {
         let result = HeartHealthBuilder.metrics(data, today: today)
+        let tiles = result.shown.filter { !Self.scaleIDs.contains($0.id) }
+        let missing = result.missing.filter { name in
+            ![String(localized: "Ruhepuls"), String(localized: "Herzfrequenzvariabilität"), String(localized: "Cardio-Fitness (VO₂max)")].contains(name)
+        }
         Card {
-            VStack(alignment: .leading, spacing: 14) {
-                Label("Herzgesundheit", systemImage: "heart.text.square")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                HeartAtAGlance(data: data, today: today, age: age, sex: sex, onExplain: onExplain)
+            VStack(alignment: .leading, spacing: 18) {
+                HeartHero(ratings: result.shown.compactMap(\.rating))
                 if let activeMinutes {
                     Button { onExplain(Self.activeMinutesExplanation(activeMinutes)) } label: {
                         ActiveMinutesRow(minutes: activeMinutes)
                     }
                     .buttonStyle(.plain)
                 }
-                ForEach(result.shown) { metric in
-                    Button { onExplain(metric.explanation) } label: { HeartMetricRow(metric: metric) }
-                        .buttonStyle(.plain)
-                    if metric.id != result.shown.last?.id { Divider() }
+                HeartAtAGlance(data: data, today: today, age: age, sex: sex, onExplain: onExplain)
+                if !tiles.isEmpty {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                        ForEach(tiles) { metric in
+                            Button { onExplain(metric.explanation) } label: { HeartMetricTile(metric: metric) }
+                                .buttonStyle(.plain)
+                        }
+                    }
                 }
-                if !result.missing.isEmpty {
-                    Text("Nicht in Apple Health: \(result.missing.joined(separator: ", ")). Diese Werte liefern z. B. Apple Watch oder ein Withings-Blutdruckmessgerät.")
+                if !missing.isEmpty {
+                    Text("Nicht in Apple Health: \(missing.joined(separator: ", ")). Diese Werte liefern z. B. Apple Watch oder ein Withings-Blutdruckmessgerät.")
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -350,43 +358,89 @@ private struct ActiveMinutesRow: View {
     }
 }
 
-private struct HeartMetricRow: View {
+/// Kachel für weitere Werte (Blutdruck, Gehpuls, Erholung, SpO₂, Atmung …).
+private struct HeartMetricTile: View {
     let metric: HeartMetric
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .firstTextBaseline) {
-                Label(metric.title, systemImage: metric.systemImage)
-                    .font(.subheadline)
-                Spacer(minLength: 8)
-                Text(metric.value).font(.subheadline.weight(.semibold)).monospacedDigit()
-            }
-            HStack(alignment: .center, spacing: 8) {
+            HStack {
+                Image(systemName: metric.systemImage)
+                    .foregroundStyle(.pink)
+                Spacer()
                 if let rating = metric.rating {
-                    Label(rating.title, systemImage: rating.systemImage)
-                        .font(.caption2.weight(.medium))
+                    Image(systemName: rating.systemImage)
                         .foregroundStyle(rating.tint)
+                        .accessibilityLabel(rating.title)
                 }
-                if let detail = metric.detail {
-                    Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(2)
+            }
+            .font(.subheadline)
+            Text(metric.value)
+                .font(.headline)
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(metric.title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+            if metric.series.count >= 3 {
+                Chart(Array(metric.series.enumerated()), id: \.offset) { item in
+                    LineMark(x: .value("Zeit", item.element.date), y: .value("Wert", item.element.value))
+                        .foregroundStyle(.pink)
+                        .interpolationMethod(.monotone)
                 }
-                Spacer(minLength: 0)
-                if metric.series.count >= 3 {
-                    Chart(Array(metric.series.enumerated()), id: \.offset) { item in
-                        LineMark(x: .value("Zeit", item.element.date), y: .value("Wert", item.element.value))
-                            .foregroundStyle(.pink)
-                            .interpolationMethod(.monotone)
-                    }
-                    .chartXAxis(.hidden)
-                    .chartYAxis(.hidden)
-                    .chartYScale(domain: .automatic(includesZero: false))
-                    .frame(width: 70, height: 24)
-                    .accessibilityHidden(true)
-                }
+                .chartXAxis(.hidden)
+                .chartYAxis(.hidden)
+                .chartYScale(domain: .automatic(includesZero: false))
+                .frame(height: 26)
+                .accessibilityHidden(true)
             }
         }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
+        .background(Color.pink.opacity(0.07), in: .rect(cornerRadius: 14))
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
         .accessibilityHint("Zeigt Einordnung und Quellen")
+    }
+}
+
+/// Großes Herz oben mit einer freundlichen Zusammenfassung.
+private struct HeartHero: View {
+    let ratings: [HeartHealth.Rating]
+
+    private var summary: (title: String, detail: String) {
+        if ratings.contains(.checkWithDoctor) {
+            return (String(localized: "Ein Wert sollte ärztlich angeschaut werden"), String(localized: "Tippe auf die markierte Kachel für Details."))
+        }
+        if ratings.contains(.attention) {
+            return (String(localized: "Fast alles im grünen Bereich"), String(localized: "Ein Wert ist markiert – im Blick behalten."))
+        }
+        if ratings.isEmpty {
+            return (String(localized: "Dein Herz"), String(localized: "Sobald Apple Health Werte hat, ordnet MUKI sie hier ein."))
+        }
+        return (String(localized: "Dein Herz sieht gut aus"), String(localized: "Alle Werte im üblichen Bereich."))
+    }
+
+    var body: some View {
+        HStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.pink.opacity(0.12))
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 34))
+                    .foregroundStyle(.pink.gradient)
+                    .symbolEffect(.pulse)
+            }
+            .frame(width: 68, height: 68)
+            .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Herzgesundheit").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                Text(summary.title).font(.title3.weight(.semibold))
+                Text(summary.detail).font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

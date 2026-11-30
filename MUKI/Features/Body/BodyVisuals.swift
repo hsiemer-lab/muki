@@ -147,70 +147,82 @@ struct HeartAtAGlance: View {
     }
 
     var body: some View {
-        let resting = recentMean(data.restingByDay)
-        let hrv = recentMean(data.hrvByDay)
+        // Ø 7 Tage, sonst der letzte vorhandene Wert.
+        let resting = recentMean(data.restingByDay) ?? data.restingByDay.max(by: { $0.key < $1.key })?.value
+        let hrv = recentMean(data.hrvByDay) ?? data.hrvByDay.max(by: { $0.key < $1.key })?.value
         let hrvRange = HeartHealth.personalRange(Array(data.hrvByDay.values))
         let vo2 = data.vo2max.max(by: { $0.date < $1.date })?.value
-        if resting != nil || hrv != nil || vo2 != nil {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 10) {
-                    Image(systemName: "heart.fill")
-                        .font(.title)
-                        .foregroundStyle(.pink.gradient)
-                        .symbolEffect(.pulse)
-                    Text("Dein Herz auf einen Blick")
-                        .font(.headline)
+        VStack(alignment: .leading, spacing: 16) {
+            if let resting {
+                Button { onExplain(Self.restingExplanation(resting)) } label: {
+                    row(
+                        title: String(localized: "Ruhepuls"), systemImage: "heart", value: "\(Fmt.number(resting)) bpm",
+                        caption: String(localized: "Niedriger ist meist besser · üblich 50–80"),
+                        bar: ScaleBar(range: 40...100, band: 50...80, value: resting, ticks: [60])
+                    )
                 }
-                if let resting {
-                    Button { onExplain(Self.restingExplanation(resting)) } label: {
-                        row(
-                            title: String(localized: "Ruhepuls"), value: "\(Fmt.number(resting)) bpm",
-                            caption: String(localized: "Niedriger ist meist besser · üblich 50–80"),
-                            bar: ScaleBar(range: 40...100, band: 50...80, value: resting, ticks: [60])
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-                if let hrv {
-                    Button { onExplain(Self.hrvExplanation(hrv, range: hrvRange)) } label: {
-                        row(
-                            title: String(localized: "HRV"), value: "\(Fmt.number(hrv)) ms",
-                            caption: hrvRange == nil
-                                ? String(localized: "Dein Bereich zeigt sich nach ein paar Tagen")
-                                : String(localized: "Im Vergleich zu deinem eigenen Bereich"),
-                            bar: ScaleBar(
-                                range: max(0, (hrvRange?.low ?? hrv) * 0.6)...max((hrvRange?.high ?? hrv) * 1.4, hrv + 1),
-                                band: hrvRange.map { $0.low...$0.high }, value: hrv,
-                                ticks: hrvRange.map { [$0.median] } ?? []
-                            )
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-                if let vo2 {
-                    let percentiles = HeartHealth.vo2maxPercentiles(age: age, sex: sex)
-                    let percentile = HeartHealth.vo2maxPercentile(vo2, age: age, sex: sex)
-                    Button { onExplain(Self.vo2Explanation(vo2, percentile: percentile, percentiles: percentiles, age: age)) } label: {
-                        row(
-                            title: String(localized: "Fitness (VO₂max)"), value: Fmt.number(vo2, decimals: 1),
-                            caption: String(localized: "Besser als etwa \(Fmt.number(percentile)) % deiner Altersgruppe"),
-                            bar: ScaleBar(
-                                range: (percentiles.p10 * 0.8)...(percentiles.p90 * 1.1),
-                                band: percentiles.p25...percentiles.p75, value: vo2, ticks: [percentiles.p50]
-                            )
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
+                .buttonStyle(.plain)
+            } else {
+                placeholder(String(localized: "Ruhepuls"), systemImage: "heart")
             }
-            Divider()
+            if let hrv {
+                Button { onExplain(Self.hrvExplanation(hrv, range: hrvRange)) } label: {
+                    row(
+                        title: String(localized: "HRV"), systemImage: "waveform.path.ecg", value: "\(Fmt.number(hrv)) ms",
+                        caption: hrvRange == nil
+                            ? String(localized: "Dein Bereich zeigt sich nach ein paar Tagen")
+                            : String(localized: "Im Vergleich zu deinem eigenen Bereich"),
+                        bar: ScaleBar(
+                            range: max(0, (hrvRange?.low ?? hrv) * 0.6)...max((hrvRange?.high ?? hrv) * 1.4, hrv + 1),
+                            band: hrvRange.map { $0.low...$0.high }, value: hrv,
+                            ticks: hrvRange.map { [$0.median] } ?? []
+                        )
+                    )
+                }
+                .buttonStyle(.plain)
+            } else {
+                placeholder(String(localized: "HRV"), systemImage: "waveform.path.ecg")
+            }
+            if let vo2 {
+                let percentiles = HeartHealth.vo2maxPercentiles(age: age, sex: sex)
+                let percentile = HeartHealth.vo2maxPercentile(vo2, age: age, sex: sex)
+                Button { onExplain(Self.vo2Explanation(vo2, percentile: percentile, percentiles: percentiles, age: age)) } label: {
+                    row(
+                        title: String(localized: "Fitness (VO₂max)"), systemImage: "lungs", value: Fmt.number(vo2, decimals: 1),
+                        caption: String(localized: "Besser als etwa \(Fmt.number(percentile)) % deiner Altersgruppe"),
+                        bar: ScaleBar(
+                            range: (percentiles.p10 * 0.8)...(percentiles.p90 * 1.1),
+                            band: percentiles.p25...percentiles.p75, value: vo2, ticks: [percentiles.p50]
+                        )
+                    )
+                }
+                .buttonStyle(.plain)
+            } else {
+                placeholder(String(localized: "Fitness (VO₂max)"), systemImage: "lungs")
+            }
         }
     }
 
-    private func row(title: String, value: String, caption: String, bar: ScaleBar) -> some View {
+    /// Fehlender Wert: Skala grau, mit Hinweis, woher er kommen kann.
+    private func placeholder(_ title: String, systemImage: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Label(title, systemImage: systemImage).font(.subheadline.weight(.medium))
+                Spacer()
+                Text("–").font(.title3.weight(.semibold)).foregroundStyle(.tertiary)
+            }
+            Capsule().fill(.quaternary).frame(height: 8)
+            Text("Noch kein Wert in Apple Health – z. B. Apple Watch, Garmin oder WHOOP liefern ihn.")
+                .font(.caption).foregroundStyle(.tertiary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func row(title: String, systemImage: String, value: String, caption: String, bar: ScaleBar) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
-                Text(title).font(.subheadline.weight(.medium))
+                Label(title, systemImage: systemImage).font(.subheadline.weight(.medium))
                 Spacer()
                 Text(value).font(.title3.weight(.semibold)).monospacedDigit()
             }

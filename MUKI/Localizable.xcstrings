@@ -859,6 +859,16 @@
         }
       }
     },
+    "Alle Werte im üblichen Bereich.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All values in the usual range."
+          }
+        }
+      }
+    },
     "Alles": {
       "localizations": {
         "en": {
@@ -2004,12 +2014,22 @@
         }
       }
     },
-    "Dein Herz auf einen Blick": {
+    "Dein Herz": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your heart at a glance"
+            "value": "Your heart"
+          }
+        }
+      }
+    },
+    "Dein Herz sieht gut aus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your heart looks good"
           }
         }
       }
@@ -2705,6 +2725,26 @@
         }
       }
     },
+    "Ein Wert ist markiert – im Blick behalten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One value is marked – keep an eye on it."
+          }
+        }
+      }
+    },
+    "Ein Wert sollte ärztlich angeschaut werden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One value should be checked by a doctor"
+          }
+        }
+      }
+    },
     "Ein deutlicher Anstieg gegenüber deinem Schnitt kann ein frühes Zeichen für einen Infekt sein.": {
       "localizations": {
         "en": {
@@ -3242,6 +3282,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "If you've already weighed yourself: open the Withings app briefly and the value lands in Apple Health. No stress if you don't weigh in today – the trend just carries on."
+          }
+        }
+      }
+    },
+    "Fast alles im grünen Bereich": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almost everything in a good range"
           }
         }
       }
@@ -6368,6 +6418,16 @@
         }
       }
     },
+    "Noch kein Wert in Apple Health – z. B. Apple Watch, Garmin oder WHOOP liefern ihn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No value in Apple Health yet – e.g. Apple Watch, Garmin or WHOOP provide it."
+          }
+        }
+      }
+    },
     "Noch kein passendes Gerät angelegt.": {
       "localizations": {
         "en": {
@@ -7840,6 +7900,16 @@
     },
     "Snack": {},
     "Snacks": {},
+    "Sobald Apple Health Werte hat, ordnet MUKI sie hier ein.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As soon as Apple Health has values, MUKI puts them in context here."
+          }
+        }
+      }
+    },
     "Solide Nacht. Ein Kaffee, und los geht's.": {
       "localizations": {
         "en": {
@@ -8370,6 +8440,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tip: choose the machine you train on. Weights on different machines aren't comparable – so MUKI tracks history and progression per machine."
+          }
+        }
+      }
+    },
+    "Tippe auf die markierte Kachel für Details.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the marked tile for details."
           }
         }
       }

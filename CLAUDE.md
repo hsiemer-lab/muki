@@ -333,6 +333,7 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 
   Dazu gibt es eine Mitteilung sonntags um 19 Uhr, ohne Zahlen auf dem Sperrbildschirm und abschaltbar. Im Körper-Tab lassen sich „Diese Woche“ und „Letzte Woche“ jederzeit öffnen.
 - **Körperfigur (realistisch, ohne Wertung):** Die Silhouette verändert sich mit dem Körperfett, bei Männern vor allem am Bauch, bei Frauen an Hüfte und Oberschenkeln. Mit mehr Magermasse (FFMI) werden Schultern, Brust und Arme kräftiger. Die Magermasse ist kräftig gefüllt, die Fettmasse hell darum. Gestrichelt ist der Stand vor 30 Tagen. Die Logik liegt in `MUKICore/BodyFigure.swift`.
+- **Herzgesundheits-Karte (bildlich):** oben ein großes Herz mit einem freundlichen Satz („Dein Herz sieht gut aus“ / „Ein Wert ist markiert“), dann der Ring für die Aktiven Herzminuten, dann drei Skalen. Fehlt ein Wert, steht eine graue Skala mit Hinweis, woher er kommen kann. Weitere Werte (Blutdruck, Gehpuls, Erholung, SpO₂, Atmung, Rhythmus) stehen als Kacheln im 2er-Raster. Ruhepuls, HRV und VO₂max werden nicht doppelt gelistet.
 - **Herz auf einen Blick:** Skalen ohne Ampelfarben:
   - Ruhepuls (Ø 7 Tage, Band 50–80)
   - HRV gegen den eigenen Bereich (10.–90. Perzentil der letzten 60 Tage)
