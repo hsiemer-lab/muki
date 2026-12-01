@@ -568,6 +568,8 @@ struct CardioRow: View {
 // MARK: - Apple Health
 
 /// Verknüpft mit dem Tracker-Workout oder speichert nach 2 Stunden selbst (mit Strecke, ohne Kalorien).
+/// Läuft auf dem Main Actor, weil `ModelContext` nicht Sendable ist (wie `WorkoutHealthSync`).
+@MainActor
 struct CardioHealthSync {
     let context: ModelContext
     let health: any HealthService
