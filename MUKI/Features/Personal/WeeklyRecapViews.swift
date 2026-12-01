@@ -20,8 +20,16 @@ struct WeeklyRecapContent: Identifiable, Equatable {
 
 enum WeeklyRecapLoader {
     @MainActor
-    static func content(week: DayKey, profile: UserProfile, snapshot: TodaySnapshot, sessions: [WorkoutSession], smokingEntries: [SmokingEntry], context: ModelContext, calendar: Calendar = .current) -> WeeklyRecapContent {
+    static func content(week: DayKey, profile: UserProfile, snapshot: TodaySnapshot, sessions: [WorkoutSession], smokingEntries: [SmokingEntry], context: ModelContext, health: any HealthService, calendar: Calendar = .current) async -> WeeklyRecapContent {
         let weekEnd = week.adding(days: 6, calendar: calendar)
+        // WHO-Herzminuten der Woche aus allen Pulsmessungen (wie im Körper-Tab).
+        let pulse = (try? await health.heartRateSamples(
+            from: week.startDate(in: calendar), to: min(weekEnd.endDate(in: calendar), .now)
+        )) ?? []
+        let activeMinutes = pulse.isEmpty ? nil : HeartHealth.activeMinutes(
+            samples: pulse, restingHR: snapshot.heart.latestResting?.bpm ?? 60,
+            maxHR: CardioLoad.maxHeartRate(ageYears: profile.age(in: week.year))
+        )
         let lifestyle = PersonalSettings.lifestyle
         let finished = sessions.filter { !$0.isRunning }
 
@@ -71,7 +79,7 @@ enum WeeklyRecapLoader {
             smokingByDay: smokingByDay,
             smokingPreviousWeek: smokingPrevious,
             fluidMlByDay: HydrationHistory.millilitersByDay(from: week, through: weekEnd, context: context, calendar: calendar),
-            activeMinutesEquivalent: nil,
+            activeMinutesEquivalent: activeMinutes?.equivalent,
             lifts: lifts
         )
         let plans = (try? context.fetch(FetchDescriptor<WorkoutPlan>(predicate: #Predicate { !$0.isArchived }, sortBy: [SortDescriptor(\.position)]))) ?? []

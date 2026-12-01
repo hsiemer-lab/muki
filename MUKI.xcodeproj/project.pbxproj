@@ -70,6 +70,11 @@
 			path = MUKI;
 			sourceTree = "<group>";
 		};
+		4D554B490000000000000061 /* MUKIShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MUKIShared;
+			sourceTree = "<group>";
+		};
 		4D554B490000000000000042 /* MUKIWidgets */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -107,6 +112,7 @@
 				4D554B490000000000000041 /* MUKIWidgets.entitlements */,
 				4D554B490000000000000002 /* MUKI */,
 				4D554B490000000000000042 /* MUKIWidgets */,
+				4D554B490000000000000061 /* MUKIShared */,
 				4D554B490000000000000015 /* Packages */,
 				4D554B490000000000000005 /* Products */,
 			);
@@ -148,6 +154,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				4D554B490000000000000002 /* MUKI */,
+				4D554B490000000000000061 /* MUKIShared */,
 			);
 			name = MUKI;
 			packageProductDependencies = (
@@ -171,6 +178,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				4D554B490000000000000042 /* MUKIWidgets */,
+				4D554B490000000000000061 /* MUKIShared */,
 			);
 			name = MUKIWidgets;
 			packageProductDependencies = (

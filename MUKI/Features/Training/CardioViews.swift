@@ -1,3 +1,5 @@
+import ActivityKit
+import AVFoundation
 import CoreLocation
 import MapKit
 import MUKICore
@@ -91,6 +93,12 @@ final class CardioRecorder {
     private var updatesTask: Task<Void, Never>?
     private var serviceSession: CLServiceSession?
     private var backgroundSession: CLBackgroundActivitySession?
+    private var liveActivity: Activity<CardioActivityAttributes>?
+    private var lastActivityUpdate: Date = .distantPast
+    private let announcer = DistanceAnnouncer()
+    private var announces = false
+
+    static let announceKey = "cardio.announce"
 
     var isRecording: Bool { session != nil }
     var isPaused: Bool { clock?.isPaused ?? false }
@@ -106,7 +114,9 @@ final class CardioRecorder {
         clock = ActivityClock(startedAt: new.startedAt)
         segments = [[]]
         distance = 0
+        announces = new.usesRoute && UserDefaults.standard.bool(forKey: Self.announceKey)
         if new.usesRoute { startLocation(activity) }
+        startLiveActivity(new)
     }
 
     /// Nach einem Neustart der App: laufende Einheit wieder aufnehmen (Pausen davor gehen verloren).
@@ -116,17 +126,21 @@ final class CardioRecorder {
         clock = ActivityClock(startedAt: running.startedAt)
         segments = running.route.isEmpty ? [[]] : running.route + [[]]
         distance = RouteMath.totalDistance(segments)
+        announces = running.usesRoute && UserDefaults.standard.bool(forKey: Self.announceKey)
         if running.usesRoute { startLocation(running.activity) }
+        startLiveActivity(running)
     }
 
     func pause() {
         clock?.pause(at: .now)
+        updateLiveActivity(force: true)
     }
 
     func resume() {
         clock?.resume(at: .now)
         // Neuer Abschnitt: Die Strecke während der Pause wird nicht mitgezählt.
         segments.append([])
+        updateLiveActivity(force: true)
     }
 
     /// Beendet und speichert. kcal: MET-Schätzung (der Tracker-Wert kommt später über die Verknüpfung).
@@ -145,6 +159,7 @@ final class CardioRecorder {
         session.estimatedKcal = CardioEnergy.kcal(met: met, weightKg: weightKg ?? 75, duration: moving)
         try? context.save()
         stopLocation()
+        endLiveActivity()
         reset()
         return session
     }
@@ -153,6 +168,7 @@ final class CardioRecorder {
         if let session { context.delete(session) }
         try? context.save()
         stopLocation()
+        endLiveActivity()
         reset()
     }
 
@@ -194,10 +210,57 @@ final class CardioRecorder {
         guard !isPaused, !segments.isEmpty else { return }
         let previous = segments[segments.count - 1].last
         guard RouteMath.accept(point, after: previous, activity: activity) else { return }
+        let before = distance
         if let previous { distance += RouteMath.distance(previous, point) }
         segments[segments.count - 1].append(point)
+        if announces, let mark = DistanceAnnouncement.crossedMark(previous: before, current: distance, every: DistanceAnnouncement.interval(for: activity)) {
+            announcer.announce(kilometers: mark, movingTime: movingTime(at: .now), distance: distance, activity: activity)
+        }
+        updateLiveActivity(force: false)
         // Zwischenspeichern, damit bei einem Absturz nichts verloren geht (etwa jede Minute).
         if segments.joined().count % 60 == 0 { session?.route = segments.filter { !$0.isEmpty } }
+    }
+
+    // MARK: Live Activity
+
+    private func contentState(at date: Date = .now) -> CardioActivityAttributes.ContentState {
+        let moving = movingTime(at: date)
+        return CardioActivityAttributes.ContentState(
+            timerStart: date.addingTimeInterval(-moving),
+            pausedMovingSeconds: isPaused ? moving : nil,
+            distanceMeters: distance,
+            paceSecondsPerKm: RouteMath.pace(distanceMeters: distance, movingTime: moving),
+            speedKmh: RouteMath.speedKmh(distanceMeters: distance, movingTime: moving)
+        )
+    }
+
+    private func startLiveActivity(_ session: CardioSession) {
+        guard ActivityAuthorizationInfo().areActivitiesEnabled, liveActivity == nil else { return }
+        // Es gibt immer nur eine Ausdauer-Activity.
+        for old in Activity<CardioActivityAttributes>.activities {
+            Task { await old.end(nil, dismissalPolicy: .immediate) }
+        }
+        let attributes = CardioActivityAttributes(
+            title: session.activity.title, systemImage: session.activity.systemImage,
+            usesRoute: session.usesRoute, showsSpeed: session.activity.showsSpeed
+        )
+        liveActivity = try? Activity.request(attributes: attributes, content: ActivityContent(state: contentState(), staleDate: nil))
+        lastActivityUpdate = .now
+    }
+
+    /// Höchstens alle 10 Sekunden (die Uhr läuft im System selbst weiter).
+    private func updateLiveActivity(force: Bool) {
+        guard let liveActivity, force || Date.now.timeIntervalSince(lastActivityUpdate) >= 10 else { return }
+        lastActivityUpdate = .now
+        let content = ActivityContent(state: contentState(), staleDate: nil)
+        Task { await liveActivity.update(content) }
+    }
+
+    private func endLiveActivity() {
+        guard let liveActivity else { return }
+        let content = ActivityContent(state: contentState(), staleDate: nil)
+        Task { await liveActivity.end(content, dismissalPolicy: .after(.now.addingTimeInterval(15 * 60))) }
+        self.liveActivity = nil
     }
 
     private func stopLocation() {
@@ -211,6 +274,31 @@ final class CardioRecorder {
     }
 }
 
+/// Sprachansage über die laufende Musik (wird kurz leiser).
+@MainActor
+final class DistanceAnnouncer {
+    private let synthesizer = AVSpeechSynthesizer()
+
+    func announce(kilometers: Int, movingTime: TimeInterval, distance: Double, activity: CardioActivity) {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .voicePrompt, options: [.duckOthers, .interruptSpokenAudioAndMixWithOthers])
+        try? session.setActive(true)
+        // Als Text eingesetzt, damit der Schlüssel im String-Katalog eindeutig „%@“ ist.
+        let km = String(kilometers), minutes = String(Int(movingTime) / 60), seconds = String(Int(movingTime) % 60)
+        var text = String(localized: "\(km) Kilometer, \(minutes) Minuten \(seconds).")
+        if activity.showsSpeed, let speed = RouteMath.speedKmh(distanceMeters: distance, movingTime: movingTime) {
+            text += " " + String(localized: "Schnitt \(Fmt.number(speed, decimals: 1)) Kilometer pro Stunde.")
+        } else if let pace = RouteMath.pace(distanceMeters: distance, movingTime: movingTime) {
+            let paceMinutes = String(Int(pace) / 60), paceSeconds = String(Int(pace) % 60)
+            text += " " + String(localized: "Pace \(paceMinutes) Minuten \(paceSeconds).")
+        }
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = AVSpeechSynthesisVoice(language: Locale.current.identifier.replacingOccurrences(of: "_", with: "-"))
+            ?? AVSpeechSynthesisVoice(language: Locale.current.language.languageCode?.identifier)
+        synthesizer.speak(utterance)
+    }
+}
+
 // MARK: - Start
 
 struct CardioStartSheet: View {
@@ -219,6 +307,7 @@ struct CardioStartSheet: View {
     @Environment(\.modelContext) private var context
     @AppStorage("cardio.lastActivity") private var lastActivity = CardioActivity.running.rawValue
     @AppStorage("cardio.route") private var withRoute = true
+    @AppStorage(CardioRecorder.announceKey) private var announce = false
     @State private var activity: CardioActivity = .running
     @State private var intensity: CardioIntensity = .moderate
 
@@ -248,6 +337,9 @@ struct CardioStartSheet: View {
                 if activity.supportsRoute {
                     Section {
                         Toggle("Strecke aufzeichnen (GPS)", isOn: $withRoute)
+                        if withRoute {
+                            Toggle(activity == .cycling ? "Ansage alle 5 km" : "Ansage jeden Kilometer", isOn: $announce)
+                        }
                     } footer: {
                         Text("Mit Karte, Strecke und Tempo. Die Strecke bleibt auf deinem iPhone (und in Apple Health, wenn MUKI das Training dort speichert).")
                     }

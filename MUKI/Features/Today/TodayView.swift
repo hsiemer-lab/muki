@@ -16,6 +16,7 @@ struct TodayView: View {
     @State private var showsAddFood = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.modelContext) private var context
+    @Environment(\.healthService) private var healthService
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @AppStorage(AppSettings.Key.scaleReminder) private var scaleReminder = false
     @AppStorage(SmokingSettings.enabledKey) private var smokingEnabled = false
@@ -33,6 +34,7 @@ struct TodayView: View {
     @State private var todaysTip: DailyTips.Tip?
     @State private var recap: WeeklyRecapContent?
     @Query(sort: \SmokingEntry.date) private var smokingEntries: [SmokingEntry]
+    @Query(sort: \CardioSession.startedAt) private var cardioSessions: [CardioSession]
     @Query private var entries: [FoodEntry]
     @Query(filter: #Predicate<Supplement> { !$0.isArchived }) private var supplements: [Supplement]
     @Query private var supplementIntakes: [SupplementIntake]
@@ -141,6 +143,7 @@ struct TodayView: View {
         .onChange(of: widgetToken, initial: true) { _, _ in
             guard let snapshot = model.snapshot, day == DayKey(.now, calendar: .current) else { return }
             WidgetBridge.update(balance: snapshot.withIntake(intake).balance, day: day)
+            HomeWidgetBridge.update(snapshot: snapshot.withIntake(intake), eatenToday: intake.kcal, tip: todaysTip, context: context, day: day)
         }
         .task(id: profile) { await reload() }
         .task(id: profile) { await model.observeHealthChanges(profile: profile, local: localHistory) }
@@ -225,6 +228,7 @@ struct TodayView: View {
         let isoWeekday = (weekday + 5) % 7 + 1
         return AppSettings.trainingWeekdays.contains(isoWeekday)
             || sessions.contains { DayKey($0.startedAt, calendar: .current) == day }
+            || cardioSessions.contains { DayKey($0.startedAt, calendar: .current) == day }
     }
 
     private func updateTip() {
@@ -243,7 +247,7 @@ struct TodayView: View {
             isTrainingDay: isTrainingDayToday,
             lastNightAsleep: snapshot.sleepNights.last { $0.day == day }?.asleep,
             proteinYesterdayRatio: ratio,
-            stepsYesterday: nil,
+            stepsYesterday: snapshot.stepsYesterday,
             season: Season.look(.now, calendar: calendar),
             lifestyle: PersonalSettings.lifestyle
         )
@@ -261,10 +265,13 @@ struct TodayView: View {
               let week = WeeklyRecap.due(now: .now, lastShownWeek: PersonalSettings.recapShownWeek, calendar: .current)
         else { return }
         PersonalSettings.recapShownWeek = week
-        recap = WeeklyRecapLoader.content(
-            week: week, profile: profile, snapshot: snapshot.withIntake(intake),
-            sessions: sessions, smokingEntries: smokingEntries, context: context
-        )
+        let current = snapshot.withIntake(intake)
+        Task {
+            recap = await WeeklyRecapLoader.content(
+                week: week, profile: profile, snapshot: current,
+                sessions: sessions, smokingEntries: smokingEntries, context: context, health: healthService
+            )
+        }
     }
 
     /// Name des nächsten Plans, wenn heute ein fester Trainingstag ist.
@@ -320,7 +327,7 @@ struct TodayView: View {
 
     /// Ändert sich, sobald Essen erfasst oder neu geladen wurde → Widget aktualisieren.
     private var widgetToken: String {
-        "\(Int(intake.kcal))-\(Int(intake.proteinGrams))-\(model.snapshot?.loadedAt.timeIntervalSince1970 ?? 0)"
+        "\(Int(intake.kcal))-\(Int(intake.proteinGrams))-\(entries.count)-\(todaysTip?.id ?? "")-\(model.snapshot?.loadedAt.timeIntervalSince1970 ?? 0)"
     }
 
     private func reload() async {
@@ -531,9 +538,25 @@ struct TodayView: View {
                 } else {
                     Text("Noch kein Trainingsplan").foregroundStyle(.secondary)
                 }
+                // Ausdauer von heute (läuft oder erledigt).
+                ForEach(cardioSessions.filter { DayKey($0.startedAt, calendar: .current) == day }) { cardio in
+                    Label {
+                        Text(cardioLine(cardio)).monospacedDigit()
+                    } icon: {
+                        Image(systemName: cardio.activity.systemImage).foregroundStyle(Theme.accent)
+                    }
+                    .font(.subheadline)
+                }
             }
         }
         .accessibilityHint("Öffnet den Training-Tab")
+    }
+
+    private func cardioLine(_ cardio: CardioSession) -> String {
+        if cardio.isRunning { return String(localized: "\(cardio.activity.title) läuft gerade") }
+        var parts = [cardio.activity.title, CardioFormat.time(cardio.movingSeconds)]
+        if cardio.distanceMeters > 0 { parts.insert(CardioFormat.distance(cardio.distanceMeters), at: 1) }
+        return parts.joined(separator: " · ")
     }
 
     // MARK: - Hilfen

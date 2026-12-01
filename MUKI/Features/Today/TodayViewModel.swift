@@ -9,6 +9,8 @@ struct TodaySnapshot: Sendable {
     /// Eingaben der Bilanz (ohne Essen), damit sie ohne neue Health-Abfrage neu berechnet werden kann.
     let balanceInput: DailyBalanceInput
     let stepsToday: Double?
+    /// Schritte am Vortag (für den Tipp „wenig Schritte gestern“).
+    var stepsYesterday: Double? = nil
     let latestWeight: MeasuredValue?
     let latestBodyFat: MeasuredValue?
     /// Gewichtstrend der letzten 30 Tage (für den Mini-Chart).
@@ -123,7 +125,7 @@ final class TodayViewModel {
         let bodyStart = today.adding(days: -bodyHistoryDays, calendar: calendar).startDate(in: calendar)
 
         async let energy = health.dailyEnergy(from: energyStart, to: today, calendar: calendar)
-        async let steps = health.dailySteps(from: today, to: today, calendar: calendar)
+        async let steps = health.dailySteps(from: today.adding(days: -1, calendar: calendar), to: today, calendar: calendar)
         async let weights = health.bodyMeasurements(.bodyMass, from: bodyStart, to: now)
         async let bodyFat = health.bodyMeasurements(.bodyFatFraction, from: bodyStart, to: now)
         async let leanMass = health.bodyMeasurements(.leanBodyMass, from: bodyStart, to: now)
@@ -222,6 +224,7 @@ final class TodayViewModel {
             balance: balance,
             balanceInput: input,
             stepsToday: stepsByDay[today],
+            stepsYesterday: stepsByDay[today.adding(days: -1, calendar: calendar)],
             latestWeight: weightSamples.last,
             latestBodyFat: fatSamples.last,
             weightTrend: Array(weightTrend.suffix(chartDays)),

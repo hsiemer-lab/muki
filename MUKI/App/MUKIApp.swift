@@ -33,6 +33,8 @@ struct MUKIApp: App {
         } catch {
             fatalError("Datenbank konnte nicht geöffnet werden: \(error)")
         }
+        // Knöpfe im Getränke-Widget und in der Live Activity laufen im App-Prozess.
+        SharedIntentSetup.register(container: container, health: health)
     }
 
     var body: some Scene {

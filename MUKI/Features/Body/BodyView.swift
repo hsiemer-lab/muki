@@ -84,6 +84,7 @@ struct BodyView: View {
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
     @Query(sort: \WorkoutSession.startedAt, order: .reverse) private var sessions: [WorkoutSession]
     @Query(sort: \SmokingEntry.date) private var smokingEntries: [SmokingEntry]
+    @Environment(\.healthService) private var health
     @State private var recap: WeeklyRecapContent?
 
     init(profile: UserProfile, health: any HealthService) {
@@ -187,10 +188,12 @@ struct BodyView: View {
     }
 
     private func openRecap(week: DayKey, snapshot: BodySnapshot) {
-        recap = WeeklyRecapLoader.content(
-            week: week, profile: profile, snapshot: snapshot.today,
-            sessions: sessions, smokingEntries: smokingEntries, context: context
-        )
+        Task {
+            recap = await WeeklyRecapLoader.content(
+                week: week, profile: profile, snapshot: snapshot.today,
+                sessions: sessions, smokingEntries: smokingEntries, context: context, health: health
+            )
+        }
     }
 
     private func recent(_ points: [TrendPoint]) -> [TrendPoint] {

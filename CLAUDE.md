@@ -355,3 +355,20 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - **kcal:** Vom Tracker, wenn sein Workout überlappt (Verknüpfung wie beim Krafttraining). Sonst MET-Schätzung nach Compendium (aus Tempo, sonst aus der gewählten Intensität), nur zur Info. Die Tagesbilanz bleibt bei Apple Health.
   - **Apple Health** (Standard an): nach 2 h und nur ohne Tracker-Workout als HKWorkout mit Distanz und Route, ohne Energie-Samples (sonst doppelt).
   - Kraft und Ausdauer stehen gemeinsam im Verlauf. Ausdauer zählt auch im Wochenrückblick und im Monat als Training.
+
+## 19. Entscheidungen (Sperrbildschirm, Widgets, Lücken)
+
+- **Ausdauer als Live Activity:**
+  - **Inhalt:** Sperrbildschirm und Dynamic Island zeigen Aktivität, Zeit (läuft im System per `Text(timerInterval:)`), Strecke und Ø Pace bzw. km/h. Es gibt einen Knopf Pause/Weiter.
+  - **Updates:** höchstens alle 10 s sowie sofort bei Pause/Weiter. Nach dem Ende bleibt die Activity 15 Min. sichtbar. Es gibt immer nur eine Ausdauer-Activity.
+- **Sprachansage:** Standard aus, schaltbar im Startbildschirm (nur mit Strecke). Laufen und Gehen jeden Kilometer, Rad alle 5 km. Angesagt werden Zeit und Pace bzw. km/h, die Musik wird dabei leiser. Dafür braucht es `UIBackgroundModes: audio`.
+- **Knöpfe in Widget und Live Activity:** `LiveActivityIntent` im Ordner `MUKIShared/` (gehört zu App und Widget). iOS führt `perform()` im App-Prozess aus, und die App registriert beim Start `SharedIntentHandlers`. So schreibt „+1“ im Getränke-Widget direkt ins Tagebuch, und die Datenbank musste nicht in die App Group umziehen (bewusst, kein Risiko für bestehende Daten).
+- **Neue Widgets** (Daten als `HomeWidgetSnapshot` in der App Group, um Mitternacht automatisch zurückgesetzt):
+  - **Schlaf:** Ring gegen 8 h, auch für den Sperrbildschirm.
+  - **Getränke:** die ersten 3 Zähler-Getränke mit +1 und Liter heute.
+  - **Tipp des Tages.**
+  - **Woche:** Balken Mo–So, Ziel gegen gegessen.
+- **Lücken geschlossen:**
+  - Schritte vom Vortag für den Schritte-Tipp
+  - WHO-Herzminuten im Wochenrückblick (aus allen Pulsmessungen der Woche)
+  - Ausdauer-Einheiten in der Trainingskarte auf „Heute“ und als Trainingstag

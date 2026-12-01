@@ -8,7 +8,12 @@ import WidgetKit
 struct MUKIWidgetsBundle: WidgetBundle {
     var body: some Widget {
         BudgetWidget()
+        SleepWidget()
+        DrinksWidget()
+        TipWidget()
+        WeekWidget()
         RestTimerLiveActivity()
+        CardioLiveActivity()
     }
 }
 

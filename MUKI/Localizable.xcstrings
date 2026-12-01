@@ -162,6 +162,16 @@
         }
       }
     },
+    "%@ Kilometer, %@ Minuten %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilometres, %@ minutes %@."
+          }
+        }
+      }
+    },
     "%@ Tage": {
       "localizations": {
         "en": {
@@ -194,6 +204,16 @@
       }
     },
     "%@ läuft": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in progress"
+          }
+        }
+      }
+    },
+    "%@ läuft gerade": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -7232,6 +7252,16 @@
         }
       }
     },
+    "Pace %@ Minuten %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace %@ minutes %@."
+          }
+        }
+      }
+    },
     "Party": {},
     "Passende Kraft- und Athletikpläne ansehen": {
       "localizations": {
@@ -8084,6 +8114,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quick"
+          }
+        }
+      }
+    },
+    "Schnitt %@ Kilometer pro Stunde.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average %@ kilometres per hour."
           }
         }
       }

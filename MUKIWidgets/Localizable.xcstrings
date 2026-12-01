@@ -1,6 +1,9 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "%@": {
+      "shouldTranslate": false
+    },
     "%@ %@ · %@ g Eiweiß": {
       "localizations": {
         "en": {
@@ -11,12 +14,78 @@
         }
       }
     },
+    "%@ l": {
+      "shouldTranslate": false
+    },
+    "%@ · Pause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Paused"
+          }
+        }
+      }
+    },
+    "%@ – %@": {
+      "shouldTranslate": false
+    },
+    "%@: %@ heute, eins hinzufügen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@ today, add one"
+          }
+        }
+      }
+    },
     "Danach: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Then: %@"
+          }
+        }
+      }
+    },
+    "Dein Wochenbudget Mo–So auf einen Blick.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your weekly budget Mon–Sun at a glance."
+          }
+        }
+      }
+    },
+    "Deine Getränke mit +1 direkt vom Homescreen – landet sofort im Tagebuch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your drinks with +1 right from the Home Screen – goes straight into the diary."
+          }
+        }
+      }
+    },
+    "Deine letzte Nacht als Ring – Ziel 8 Stunden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last night as a ring – goal 8 hours."
+          }
+        }
+      }
+    },
+    "Ein kurzer, geprüfter Tipp – passend zu deinem Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short, checked tip – matching your day."
           }
         }
       }
@@ -41,6 +110,26 @@
         }
       }
     },
+    "Für letzte Nacht noch keine Daten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data for last night yet."
+          }
+        }
+      }
+    },
+    "Mit Wochenbudget und Kalorienziel erscheint hier deine Woche.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a weekly budget and calorie goal, your week appears here."
+          }
+        }
+      }
+    },
     "Restbudget %@ %@": {
       "localizations": {
         "en": {
@@ -57,6 +146,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remaining budget & protein"
+          }
+        }
+      }
+    },
+    "Std.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hrs"
           }
         }
       }
@@ -97,6 +196,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "kcal left"
+          }
+        }
+      }
+    },
+    "Öffne MUKI, dann gibt es den Tipp für heute.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open MUKI to get today's tip."
           }
         }
       }
