@@ -26,7 +26,7 @@ enum HealthServiceError: LocalizedError {
 /// Eine Zeile der Datenprüfung.
 struct SourceDiagnostic: Sendable, Identifiable {
     enum Kind: String, Sendable, CaseIterable {
-        case steps, activeEnergy, heartRate, sleep
+        case steps, activeEnergy, heartRate, heartRateWeek, sleep
     }
 
     let kind: Kind

@@ -371,6 +371,20 @@ final class HealthKitService: HealthService, @unchecked Sendable {
                 ))
             }
         }
+        // Puls der letzten 7 Tage: zeigt, ob der Tracker überhaupt Puls schreibt (oder nur im Training).
+        let weekPredicate = HKQuery.predicateForSamples(withStart: from.addingTimeInterval(-6 * 86_400), end: to)
+        let weekDescriptor = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(.heartRate), predicate: weekPredicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let weekSamples = (try? await weekDescriptor.result(for: store)) ?? []
+        for (source, items) in Dictionary(grouping: weekSamples, by: { $0.sourceRevision.source.name }) {
+            let values = items.map { $0.quantity.doubleValue(for: Self.beatsPerMinute) }
+            result.append(SourceDiagnostic(
+                kind: .heartRateWeek, source: source, count: items.count,
+                value: values.reduce(0, +) / Double(max(values.count, 1)), latest: items.map(\.endDate).max()
+            ))
+        }
         let sleepDescriptor = HKSampleQueryDescriptor(
             predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: HKQuery.predicateForSamples(withStart: from.addingTimeInterval(-12 * 3600), end: to))],
             sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]

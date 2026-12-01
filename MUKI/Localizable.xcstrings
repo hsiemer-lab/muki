@@ -8368,12 +8368,12 @@
         }
       }
     },
-    "Puls": {
+    "Puls (letzte 7 Tage)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Heart rate"
+            "value": "Heart rate (last 7 days)"
           }
         }
       }
@@ -8404,6 +8404,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heart rate at complete rest, usually measured at night or in the morning. A low resting heart rate often indicates a trained heart."
+          }
+        }
+      }
+    },
+    "Puls, Ruhepuls, HRV und weitere Herzwerte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate, resting heart rate, HRV and other heart values"
           }
         }
       }
@@ -10920,6 +10930,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weather: Open-Meteo"
+          }
+        }
+      }
+    },
+    "Wichtig: Tippe im nächsten Fenster ganz oben auf „Alle aktivieren“ und dann auf „Erlauben“. Sonst fehlen Werte – iOS sagt MUKI nicht, was du ausgeschaltet hast.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Important: in the next window, tap “Turn On All” at the top and then “Allow”. Otherwise values are missing – iOS doesn't tell MUKI what you turned off."
           }
         }
       }

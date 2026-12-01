@@ -245,9 +245,14 @@ struct OnboardingView: View {
             }
             VStack(alignment: .leading, spacing: 10) {
                 Label("Verbrauch, Grundumsatz, Schritte und Trainings (Fitness-Tracker)", systemImage: "bolt.heart")
+                Label("Puls, Ruhepuls, HRV und weitere Herzwerte", systemImage: "heart")
+                Label("Schlaf", systemImage: "moon.zzz")
                 Label("Gewicht, Körperfett, Magermasse (Withings)", systemImage: "scalemass")
             }
             .padding(.vertical, 4)
+            Label("Wichtig: Tippe im nächsten Fenster ganz oben auf „Alle aktivieren“ und dann auf „Erlauben“. Sonst fehlen Werte – iOS sagt MUKI nicht, was du ausgeschaltet hast.", systemImage: "hand.tap")
+                .font(.footnote)
+                .foregroundStyle(Theme.accent)
             if model.healthAuthorizationRequested {
                 Label("Anfrage gesendet", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(Theme.accent)

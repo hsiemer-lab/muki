@@ -69,7 +69,8 @@ struct HealthDiagnosticsView: View {
         switch kind {
         case .steps: String(localized: "Schritte")
         case .activeEnergy: String(localized: "Aktive Kalorien")
-        case .heartRate: String(localized: "Puls")
+        case .heartRate: String(localized: "Puls heute")
+        case .heartRateWeek: String(localized: "Puls (letzte 7 Tage)")
         case .sleep: String(localized: "Schlaf (letzte Nacht)")
         }
     }
@@ -78,13 +79,13 @@ struct HealthDiagnosticsView: View {
         switch item.kind {
         case .steps: Fmt.number(item.value)
         case .activeEnergy: Fmt.kcal(item.value)
-        case .heartRate: "Ø \(Fmt.number(item.value)) bpm"
+        case .heartRate, .heartRateWeek: "Ø \(Fmt.number(item.value)) bpm"
         case .sleep: "\(Fmt.number(item.value, decimals: 1)) h"
         }
     }
 
     private func detail(_ item: SourceDiagnostic) -> String {
-        let latest = item.latest.map { Fmt.time($0) } ?? "–"
+        let latest = item.latest.map { $0.formatted(.dateTime.day().month(.abbreviated).hour().minute().locale(Fmt.locale)) } ?? "–"
         return String(localized: "\(String(item.count)) Einträge · zuletzt \(latest)")
     }
 }
