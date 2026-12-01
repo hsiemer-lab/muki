@@ -7,7 +7,7 @@
 	<!-- Polar-Anmeldung: Adresse des Cloudflare Workers (server/polar-worker) und die öffentliche Client-ID.
 	     Das Client Secret steht NUR im Worker (Cloudflare-Secret), nie hier. -->
 	<key>MUKIPolarService</key>
-	<string></string>
+	<string>https://muki-polar.hsiemer.workers.dev</string>
 	<key>MUKIPolarClientID</key>
 	<string>90e6d589-5d2d-428d-8481-a2120ae36eba</string>
 	<key>UIBackgroundModes</key>
