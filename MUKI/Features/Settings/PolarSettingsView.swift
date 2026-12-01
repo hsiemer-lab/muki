@@ -1,13 +1,16 @@
+import AuthenticationServices
 import MUKICore
 import SwiftUI
 
-/// Einstellungen → Polar: nur Status und Test. Verbunden wird einmalig am Mac mit
-/// `scripts/polar_connect.py` – in der App gibt es keine Anmeldung und keine Zugangsdaten.
+/// Einstellungen → Polar. Verbunden: Status, Test, Trennen. Nicht verbunden: „Mit Polar anmelden“.
+/// Die Anmeldung läuft über den MUKI-Anmeldedienst (Cloudflare Worker), die App kennt kein Secret.
 struct PolarSettingsView: View {
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @AppStorage(PolarSettings.connectedKey) private var isConnected = false
     @State private var isWorking = false
     @State private var message: String?
     @State private var testResult: String?
+    @State private var confirmDisconnect = false
 
     var body: some View {
         Form {
@@ -33,10 +36,25 @@ struct PolarSettingsView: View {
                 } footer: {
                     Text("MUKI fragt Polar im Hintergrund ab, sobald „Heute“ lädt. Neue Werte gibt es, sobald deine Polar-Flow-App synchronisiert hat.")
                 }
+                Section {
+                    Button("Polar trennen", role: .destructive) { confirmDisconnect = true }
+                } footer: {
+                    Text("Trennen widerruft den Zugang bei Polar und löscht den Schlüssel von diesem iPhone.")
+                }
             } else {
                 Section {
-                    Text("Polar wird einmalig am Mac eingerichtet: im Projektordner „python3 scripts/polar_connect.py“ ausführen, danach die App neu bauen.")
-                        .font(.callout)
+                    Button {
+                        Task { await signIn() }
+                    } label: {
+                        if isWorking { ProgressView() } else { Label("Mit Polar anmelden", systemImage: "person.crop.circle.badge.checkmark") }
+                    }
+                    .disabled(PolarConfig.serviceURL == nil || isWorking)
+                } footer: {
+                    if PolarConfig.serviceURL == nil {
+                        Text("Der Polar-Anmeldedienst ist in dieser App-Version nicht eingerichtet.")
+                    } else {
+                        Text("Du meldest dich bei Polar an und bestätigst einmal, dass MUKI deine Daten lesen darf. Dein Passwort sieht MUKI nicht.")
+                    }
                 }
             }
 
@@ -53,6 +71,42 @@ struct PolarSettingsView: View {
         }
         .navigationTitle("Polar")
         .navigationBarTitleDisplayMode(.inline)
+        .confirmationDialog("Polar trennen?", isPresented: $confirmDisconnect, titleVisibility: .visible) {
+            Button("Trennen", role: .destructive) {
+                Task {
+                    await PolarAccessLinkService.shared.disconnect()
+                    testResult = nil
+                }
+            }
+        }
+    }
+
+    private func signIn() async {
+        guard let clientID = PolarConfig.clientID else {
+            message = PolarError.missingCredentials.localizedDescription
+            return
+        }
+        isWorking = true
+        message = nil
+        defer { isWorking = false }
+        let state = UUID().uuidString
+        do {
+            // Ohne redirect_uri: Polar nimmt die hinterlegte Adresse des Anmeldedienstes, der zurück an muki:// leitet.
+            let callback = try await webAuthenticationSession.authenticate(
+                using: PolarAccessLink.authorizationRequest(clientID: clientID, state: state),
+                callbackURLScheme: PolarAccessLink.callbackScheme,
+                preferredBrowserSession: .ephemeral
+            )
+            let code = try PolarAccessLink.code(fromCallback: callback, expectedState: state)
+            try await PolarAccessLinkService.shared.connect(code: code)
+            await test()
+        } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
+            // Abgebrochen – nichts zu tun.
+        } catch PolarAccessLink.CallbackError.denied {
+            message = String(localized: "Polar hat die Anmeldung abgelehnt oder du hast sie abgebrochen.")
+        } catch {
+            message = error.localizedDescription
+        }
     }
 
     private func test() async {

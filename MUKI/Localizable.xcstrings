@@ -2807,6 +2807,16 @@
         }
       }
     },
+    "Der Polar-Anmeldedienst ist in dieser App-Version nicht eingerichtet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Polar sign-in service is not set up in this app version."
+          }
+        }
+      }
+    },
     "Der Trend zeigt im Moment nicht Richtung Ziel (%@ %@/Woche). Das ist normal, z. B. nach Feiertagen – die Prognose erscheint wieder, sobald es weitergeht.": {
       "localizations": {
         "en": {
@@ -3063,6 +3073,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You're doing great – step by step."
+          }
+        }
+      }
+    },
+    "Du meldest dich bei Polar an und bestätigst einmal, dass MUKI deine Daten lesen darf. Dein Passwort sieht MUKI nicht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You sign in with Polar and confirm once that MUKI may read your data. MUKI never sees your password."
           }
         }
       }
@@ -7091,6 +7111,16 @@
         }
       }
     },
+    "Mit Polar anmelden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Polar"
+          }
+        }
+      }
+    },
     "Mittag": {
       "localizations": {
         "en": {
@@ -8369,12 +8399,12 @@
         }
       }
     },
-    "Polar ist nicht eingerichtet (scripts/polar_connect.py am Mac ausführen).": {
+    "Polar hat die Anmeldung abgelehnt oder du hast sie abgebrochen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Polar is not set up (run scripts/polar_connect.py on the Mac)."
+            "value": "Polar declined the sign-in or you cancelled it."
           }
         }
       }
@@ -8389,12 +8419,22 @@
         }
       }
     },
-    "Polar wird einmalig am Mac eingerichtet: im Projektordner „python3 scripts/polar_connect.py“ ausführen, danach die App neu bauen.": {
+    "Polar trennen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Polar is set up once on the Mac: run “python3 scripts/polar_connect.py” in the project folder, then rebuild the app."
+            "value": "Disconnect Polar"
+          }
+        }
+      }
+    },
+    "Polar trennen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect Polar?"
           }
         }
       }
@@ -10358,6 +10398,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trend weight"
+          }
+        }
+      }
+    },
+    "Trennen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        }
+      }
+    },
+    "Trennen widerruft den Zugang bei Polar und löscht den Schlüssel von diesem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnecting revokes access at Polar and deletes the key from this iPhone."
           }
         }
       }

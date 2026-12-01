@@ -419,15 +419,15 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 ## 22. Entscheidungen (Polar AccessLink)
 
 - **Warum:** Polar Flow gibt an Apple Health nur Trainingspuls weiter. Über Polar AccessLink holt MUKI deshalb den Tagespuls (5-Minuten-Werte) und Nightly Recharge. Das ist die erste direkte Hersteller-Schnittstelle und liegt bewusst neben Apple Health, nicht an dessen Stelle.
-- **Zugang (privat), ohne Anmeldung in der App:**
-  - Einmalig am Mac `python3 scripts/polar_connect.py` ausführen. Das Skript öffnet die Polar-Freigabe im Browser und nimmt den Code über `http://localhost:8765/callback` entgegen (so als Redirect-URL bei admin.polaraccesslink.com eintragen). Dann holt es den Schlüssel, der nicht abläuft, und registriert den Nutzer.
-  - Client-ID und Secret liegen nur in `.polar-client.plist` am Mac. In `MUKI/PolarSecrets.plist` stehen nur `AccessToken`, `UserID` und `MemberID`. Beide Dateien stehen in `.gitignore`.
-  - Die App übernimmt den Schlüssel beim Start in den Keychain und ist verbunden. Es gibt keine Eingabefelder und keine Anmeldung. Die Einstellungen zeigen nur Status und „Daten jetzt abrufen“.
-  - `--disconnect` widerruft den Zugang und entfernt den Schlüssel, nach dem nächsten Bauen ist auch die App getrennt. `--check` ruft testweise den Puls von heute ab.
-- **App Store/TestFlight:** Der Schlüsseltausch ist austauschbar (`PolarTokenExchanging`). Jetzt läuft er einmalig über das Skript am Mac. Für andere Nutzer braucht es später einen kleinen Server, der nur das Secret hält, und eine Anmeldung in der App.
+- **Anmeldedienst (Cloudflare Worker, `server/polar-worker/`):**
+  - Der Worker ist die einzige Redirect-URL bei Polar (`…/polar/callback`). Er leitet den Code an `muki://polar-callback` weiter, bei `state` „cli-…“ an `http://localhost:8765/callback` (Mac-Skript).
+  - `POST /polar/token` tauscht den Code gegen den Schlüssel. Nur der Worker kennt das Client Secret (Cloudflare-Secret). Er speichert nichts und sieht keine Gesundheitsdaten.
+  - In der App stehen `MUKIPolarService` (Worker-Adresse) und `MUKIPolarClientID` (öffentlich) in `Info.plist`, das Secret nie.
+- **In der App:** Ohne Verbindung zeigt Einstellungen → Polar nur „Mit Polar anmelden“ (`webAuthenticationSession`, ephemeral, State-Prüfung, ohne `redirect_uri`). Mit Verbindung gibt es Status, „Daten jetzt abrufen“ und „Polar trennen“. Antwortet Polar mit 401/403 (Zugang widerrufen), trennt MUKI automatisch.
+- **Eigenes iPhone ohne Anmeldung:** `python3 scripts/polar_connect.py` holt den Schlüssel am Mac (Client-Daten in `.polar-client.plist`) und schreibt ihn in `MUKI/PolarSecrets.plist`. Beides steht in `.gitignore`. Nur Debug-Builds lesen die Datei, TestFlight und App Store nie. Der Schlüssel liegt danach im Keychain und übersteht Updates. Vor einem Archiv für TestFlight die Datei löschen, sonst läge sie lesbar im App-Paket. `--check` testet, `--disconnect` widerruft.
 - **Zusammenführen** (`PolarAugmentedHealthService` umhüllt `HealthKitService`, Logik in `MUKICore/PolarAccessLink.swift`):
   - Polar-Puls füllt Lücken im Apple-Health-Puls, Apple Health hat im 5-Minuten-Fenster Vorrang.
   - Ruhepuls (Ø Puls der Nacht) und Atemfrequenz füllen nur Tage ohne Apple-Health-Wert.
   - HRV (RMSSD) kommt nur, wenn Apple Health gar keine HRV hat, und ist als „RMSSD, Polar“ gekennzeichnet.
-- **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher, es gibt keinen Server und keine Webhooks.
-- **Trennen:** über das Skript (`--disconnect`). Polar wird als Quelle genannt (Lizenz §3.1.5).
+- **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher. Es gibt keine Webhooks, der Worker dient nur der Anmeldung.
+- **Trennen:** in der App oder per Skript (`--disconnect`), jeweils mit Widerruf bei Polar. Polar wird als Quelle genannt (Lizenz §3.1.5).

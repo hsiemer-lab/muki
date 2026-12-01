@@ -260,4 +260,4 @@ Quelle: https://www.polar.com/accesslink-api/ und die Polar-API-Lizenz (Stand 22
 - **Anmeldung:** OAuth2. Der Schlüsseltausch braucht Client-ID und Secret (HTTP Basic). Der Schlüssel läuft nicht ab und kommt ohne Refresh-Token. Danach muss der Nutzer einmal registriert werden (`POST /v3/users`, 409 = schon registriert).
 - **Zusammenführen:** Ein Polar-Wert steht für die folgenden 5 Minuten. Gibt es darin einen Wert aus Apple Health, etwa dichten Trainingspuls, hat Apple Health Vorrang.
 - **Lizenz:** Die Nutzung ist kostenlos. Polar muss als Quelle genannt werden, und beim Trennen müssen Zugang und Daten gelöscht werden. Einen konkurrierenden Dienst zu Polar darf man damit nicht bauen.
-- **App Store/TestFlight:** Das Secret darf nicht in die App. Ein kleiner Server übernimmt dann nur den Schlüsseltausch (`PolarTokenExchanging`), die Daten laufen weiter direkt von Polar zum iPhone.
+- **Secret nie in der App:** Ein Cloudflare Worker (`server/polar-worker/`) ist Redirect-URL und übernimmt nur den Schlüsseltausch (`ServicePolarTokenExchanger`). Die Daten laufen weiter direkt von Polar zum iPhone. Die Client-ID ist öffentlich, sie steht in jeder Anmeldeadresse.

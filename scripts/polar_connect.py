@@ -4,8 +4,8 @@
 Ablauf:
   1. Client-ID und Secret stehen in .polar-client.plist (nur auf dem Mac, in .gitignore).
      Fehlen sie, fragt das Skript danach (Secret verdeckt).
-  2. Der Browser öffnet die Polar-Freigabe. Polar schickt dich an http://localhost:8765/callback zurück,
-     das Skript nimmt den Code dort entgegen.
+  2. Der Browser öffnet die Polar-Freigabe. Polar schickt dich an die hinterlegte Redirect-URL
+     (MUKI-Anmeldedienst, leitet bei state „cli-…“ an http://localhost:8765/callback weiter), das Skript nimmt den Code dort entgegen.
   3. Das Skript holt den Zugangsschlüssel (läuft nicht ab), registriert dich bei Polar und schreibt
      nur Schlüssel und Nutzer-ID nach MUKI/PolarSecrets.plist. Das Secret kommt nicht in die App.
 
@@ -149,14 +149,15 @@ def wait_for_code(state):
 
 def connect():
     client_id, client_secret = client_credentials()
-    state = secrets.token_urlsafe(16)
+    # „cli-“: der MUKI-Anmeldedienst leitet dann an localhost statt an die App weiter.
+    state = "cli-" + secrets.token_urlsafe(16)
     # Standard: ohne redirect_uri/scope – Polar nimmt die beim Client hinterlegte Redirect-URL.
     # Eine minimal abweichende Schreibweise führt sonst zu Polars Seite „Hoppla, es ist irgendwo ein Fehler aufgetreten“.
     params = {"response_type": "code", "client_id": client_id, "state": state}
     if SEND_REDIRECT:
         params.update({"redirect_uri": REDIRECT, "scope": "accesslink.read_all"})
     url = AUTH_URL + "?" + urllib.parse.urlencode(params)
-    print(f"Bei admin.polaraccesslink.com muss als Redirect-URL genau {REDIRECT} stehen.")
+    print("Redirect-URL bei Polar: die Adresse des MUKI-Anmeldedienstes (…/polar/callback) oder direkt " + REDIRECT)
     print("Der Browser öffnet die Polar-Freigabe. Melde dich an und erlaube den Zugriff …")
     print(f"(Falls nichts passiert, diese Adresse öffnen: {url})")
     webbrowser.open(url)
