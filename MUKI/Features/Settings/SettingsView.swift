@@ -146,6 +146,7 @@ struct SettingsView: View {
                     Button("Health-App öffnen") {
                         if let url = URL(string: "x-apple-health://") { openURL(url) }
                     }
+                    NavigationLink("Daten heute prüfen") { HealthDiagnosticsView() }
                 }
                 Section {
                     Text("MUKI ersetzt keine ärztliche oder ernährungsmedizinische Beratung.")

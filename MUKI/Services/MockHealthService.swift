@@ -192,6 +192,14 @@ struct MockHealthService: HealthService {
         UUID()
     }
 
+    func sourceDiagnostics(from: Date, to: Date) async -> [SourceDiagnostic] {
+        [
+            SourceDiagnostic(kind: .steps, source: "Polar Flow", count: 48, value: 7837, latest: .now),
+            SourceDiagnostic(kind: .steps, source: "iPhone", count: 12, value: 385, latest: .now),
+            SourceDiagnostic(kind: .heartRate, source: "Polar Flow", count: 230, value: 71, latest: .now),
+        ]
+    }
+
     func saveCardioWorkout(_ workout: CardioWorkoutSample) async throws -> UUID {
         UUID()
     }

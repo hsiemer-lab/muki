@@ -23,6 +23,22 @@ enum HealthServiceError: LocalizedError {
     }
 }
 
+/// Eine Zeile der Datenprüfung.
+struct SourceDiagnostic: Sendable, Identifiable {
+    enum Kind: String, Sendable, CaseIterable {
+        case steps, activeEnergy, heartRate, sleep
+    }
+
+    let kind: Kind
+    let source: String
+    let count: Int
+    /// Summe (Schritte, kcal), Mittel (Puls) bzw. Stunden (Schlaf).
+    let value: Double
+    let latest: Date?
+
+    var id: String { "\(kind.rawValue)-\(source)" }
+}
+
 /// Eine Ausdauer-Einheit für Apple Health.
 struct CardioWorkoutSample: Sendable {
     let sessionID: UUID
@@ -77,6 +93,9 @@ protocol HealthService: Sendable {
 
     /// Grundumsatz + aktiver Verbrauch je Kalendertag im Zeitraum [from, to].
     func dailyEnergy(from: DayKey, to: DayKey, calendar: Calendar) async throws -> [DailyEnergy]
+
+    /// Datenprüfung: Was hat welche Quelle (Polar, Apple Watch, iPhone …) heute geliefert?
+    func sourceDiagnostics(from: Date, to: Date) async -> [SourceDiagnostic]
 
     /// Schritte je Kalendertag im Zeitraum [from, to].
     func dailySteps(from: DayKey, to: DayKey, calendar: Calendar) async throws -> [DayKey: Double]

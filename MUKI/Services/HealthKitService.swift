@@ -346,6 +346,43 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         return workout.uuid
     }
 
+    func sourceDiagnostics(from: Date, to: Date) async -> [SourceDiagnostic] {
+        let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        var result: [SourceDiagnostic] = []
+        let quantities: [(SourceDiagnostic.Kind, HKQuantityTypeIdentifier, HKUnit, Bool)] = [
+            (.steps, .stepCount, .count(), true),
+            (.activeEnergy, .activeEnergyBurned, .kilocalorie(), true),
+            (.heartRate, .heartRate, Self.beatsPerMinute, false),
+        ]
+        for (kind, identifier, unit, isSum) in quantities {
+            let descriptor = HKSampleQueryDescriptor(
+                predicates: [.quantitySample(type: HKQuantityType(identifier), predicate: predicate)],
+                sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+            )
+            let samples = (try? await descriptor.result(for: store)) ?? []
+            let grouped = Dictionary(grouping: samples) { $0.sourceRevision.source.name }
+            for (source, items) in grouped {
+                let values = items.map { $0.quantity.doubleValue(for: unit) }
+                let total = values.reduce(0, +)
+                result.append(SourceDiagnostic(
+                    kind: kind, source: source, count: items.count,
+                    value: isSum ? total : total / Double(max(values.count, 1)),
+                    latest: items.map(\.endDate).max()
+                ))
+            }
+        }
+        let sleepDescriptor = HKSampleQueryDescriptor(
+            predicates: [.categorySample(type: HKCategoryType(.sleepAnalysis), predicate: HKQuery.predicateForSamples(withStart: from.addingTimeInterval(-12 * 3600), end: to))],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let sleep = (try? await sleepDescriptor.result(for: store)) ?? []
+        for (source, items) in Dictionary(grouping: sleep, by: { $0.sourceRevision.source.name }) {
+            let hours = items.reduce(0) { $0 + $1.endDate.timeIntervalSince($1.startDate) } / 3600
+            result.append(SourceDiagnostic(kind: .sleep, source: source, count: items.count, value: hours, latest: items.map(\.endDate).max()))
+        }
+        return result
+    }
+
     func saveCardioWorkout(_ workout: CardioWorkoutSample) async throws -> UUID {
         guard isAvailable else { throw HealthServiceError.notAvailable }
         let configuration = HKWorkoutConfiguration()

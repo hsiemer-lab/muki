@@ -26,6 +26,10 @@ struct HeartCard: View {
                     }
                     if pulseCurve.count >= 2 || heart.todayHourly.count >= 2 {
                         HeartDayChart(heart: heart, curve: pulseCurve).frame(height: 130)
+                    } else if heart.todayAverage == nil {
+                        Label("Heute noch keine Pulsdaten in Apple Health. Öffne kurz \(AppSettings.tracker.companionApp), dann synchronisiert dein Tracker.", systemImage: "arrow.triangle.2.circlepath")
+                            .font(.footnote).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     details
                     if let note = trendNote {

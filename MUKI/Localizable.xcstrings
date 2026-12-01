@@ -142,6 +142,16 @@
         }
       }
     },
+    "%@ Einträge · zuletzt %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ entries · last %@"
+          }
+        }
+      }
+    },
     "%@ Eiweiß": {
       "localizations": {
         "en": {
@@ -878,6 +888,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Active heart minutes this week (WHO)"
+          }
+        }
+      }
+    },
+    "Aktive Kalorien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active calories"
           }
         }
       }
@@ -2254,6 +2274,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Data"
+          }
+        }
+      }
+    },
+    "Daten heute": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's data"
+          }
+        }
+      }
+    },
+    "Daten heute prüfen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check today's data"
           }
         }
       }
@@ -3830,6 +3870,16 @@
         }
       }
     },
+    "Fehlt hier dein Tracker, öffne kurz seine App (z. B. Polar Flow) – erst dann landen die Daten in Apple Health. Liefern mehrere Quellen Schritte oder Kalorien, nimmt Apple Health die Quelle mit der höchsten Priorität: Health-App → Teilen/Daten → z. B. Schritte → Datenquellen & Zugriff → Bearbeiten, deinen Tracker nach oben ziehen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If your tracker is missing here, briefly open its app (e.g. Polar Flow) – only then does the data reach Apple Health. If several sources provide steps or calories, Apple Health uses the one with the highest priority: Health app → Browse → e.g. Steps → Data Sources & Access → Edit, drag your tracker to the top."
+          }
+        }
+      }
+    },
     "Fertig": {
       "localizations": {
         "en": {
@@ -5177,12 +5227,32 @@
         }
       }
     },
+    "Heute noch keine Pulsdaten in Apple Health. Öffne kurz %@, dann synchronisiert dein Tracker.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No heart-rate data in Apple Health yet today. Briefly open %@ so your tracker syncs."
+          }
+        }
+      }
+    },
     "Heute noch keine Waagen-Messung": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "No weigh-in yet today"
+          }
+        }
+      }
+    },
+    "Heute noch nichts angekommen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing received yet today"
           }
         }
       }
@@ -8278,6 +8348,16 @@
         }
       }
     },
+    "Puls": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate"
+          }
+        }
+      }
+    },
     "Puls heute": {
       "localizations": {
         "en": {
@@ -8838,6 +8918,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sleep"
+          }
+        }
+      }
+    },
+    "Schlaf (letzte Nacht)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep (last night)"
           }
         }
       }
