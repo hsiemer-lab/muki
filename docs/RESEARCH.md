@@ -234,3 +234,19 @@ Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen 
 ## 21. Cardio Load ohne Schwelle
 
 Auf Wunsch zählt jede Minute über dem Ruhepuls. Banisters ursprüngliches TRIMP kennt keine Schwelle, die Gewichtung e^(b·HRR) macht niedrige Pulse ohnehin klein. Polar und andere Anbieter blenden Alltagspuls teils aus, deshalb können die Werte von deren Apps abweichen.
+
+## 22. Welche Tracker geben Puls an Apple Health weiter?
+
+Stand Dezember 2026, aus Hersteller-Support und Erfahrungsberichten. Hersteller-Apps ändern sich, deshalb steht die Zuordnung zentral in `FitnessTracker.pulseSharing`.
+
+| Tracker | Puls in Apple Health | Quelle |
+|---|---|---|
+| Apple Watch | durchgehend, dazu Ruhepuls, HRV, VO₂max | Apple |
+| Garmin | Tagespuls und Ruhepuls; aus Trainings teils nur Hoch/Tief | the5krunner 2025, Garmin-Forum |
+| Withings-Uhr | durchgehend | Withings |
+| Polar | **nur aus Trainings** („Continuous heart rate is not synced“) | support.polar.com |
+| WHOOP | nur zu Trainings und Schlaf, Ruhepuls ja, HRV nein | WHOOP Community, DC Rainmaker 2022 |
+| Oura | teilweise, meist nachts (nicht selbst geprüft) | – |
+| Fitbit, Samsung | nicht direkt, nur über Zusatz-Apps | – |
+
+Die Herz-Karte erklärt fehlende Pulswerte je nach Tracker. Bei Polar und WHOOP heißt das: Es liegt am Hersteller, nicht an MUKI oder der Berechtigung. Eine zusätzlich getragene Apple Watch liefert den Verlauf. Nur bei Geräten mit durchgehendem Puls deutet eine Woche ohne Puls auf einen fehlenden Lesezugriff hin.

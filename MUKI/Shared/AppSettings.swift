@@ -122,6 +122,30 @@ enum FitnessTracker: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Wie viel Puls das Gerät an Apple Health weitergibt (Stand der Hersteller-Apps, siehe RESEARCH.md).
+    enum PulseSharing {
+        /// Puls über den ganzen Tag (Apple Watch, Garmin, Withings).
+        case continuous
+        /// Nur Puls aus Trainings (Polar) bzw. Trainings und Schlaf (WHOOP).
+        case workoutsOnly
+        /// Teilweise, meist nachts (Oura).
+        case partial
+        /// Gar nicht direkt (Fitbit, Samsung).
+        case none
+        /// Unbekanntes Gerät.
+        case unknown
+    }
+
+    var pulseSharing: PulseSharing {
+        switch self {
+        case .appleWatch, .garmin, .withings: .continuous
+        case .polar, .whoop: .workoutsOnly
+        case .oura: .partial
+        case .fitbit, .samsung: .none
+        case .other: .unknown
+        }
+    }
+
     /// App, über die das Gerät mit Apple Health synchronisiert.
     var companionApp: String {
         switch self {

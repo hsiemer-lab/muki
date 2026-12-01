@@ -14,20 +14,43 @@ struct HeartCard: View {
     var lastPulseDate: Date?
     let onTap: () -> Void
 
-    /// Erklärt, warum kein Verlauf da ist: noch nicht synchronisiert oder kein Lesezugriff.
+    /// Erklärt je nach Tracker, warum kein Verlauf da ist: Gerät gibt keinen Tagespuls weiter,
+    /// noch nicht synchronisiert oder kein Lesezugriff.
     private var missingPulseHint: some View {
-        Group {
-            if AppSettings.tracker == .polar {
-                // Polar Flow gibt nur den Trainingspuls an Apple Health weiter, nicht den Tagesverlauf.
-                Label("Polar Flow gibt den Puls nur aus Trainings an Apple Health weiter, nicht den Tagesverlauf aus der Polar-App. Nach deinem nächsten Training erscheint er hier.", systemImage: "info.circle")
-            } else if let last = lastPulseDate {
-                Label("Heute noch kein Puls in Apple Health, der letzte ist von \(last.formatted(.dateTime.weekday(.abbreviated).hour().minute().locale(Fmt.locale))). Öffne kurz \(AppSettings.tracker.companionApp), dann synchronisiert dein Tracker.", systemImage: "arrow.triangle.2.circlepath")
-            } else {
-                Label("MUKI sieht in den letzten 7 Tagen keinen Puls. Steht er in der Health-App, fehlt der Lesezugriff: iPhone-Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → „Herzfrequenz“ einschalten.", systemImage: "lock.open")
+        let tracker = AppSettings.tracker
+        let lastText = lastPulseDate?.formatted(.dateTime.weekday(.abbreviated).hour().minute().locale(Fmt.locale))
+        return Group {
+            switch tracker.pulseSharing {
+            case .workoutsOnly:
+                if tracker == .whoop {
+                    Label("WHOOP gibt den Puls nur aus Trainings und Schlaf an Apple Health weiter, nicht den Tagesverlauf. Nach dem nächsten Training oder der nächsten Nacht erscheint er hier. Trägst du zusätzlich eine Apple Watch, liefert sie den Verlauf.", systemImage: "info.circle")
+                } else {
+                    Label("\(tracker.displayName) gibt den Puls nur aus Trainings an Apple Health weiter, nicht den Tagesverlauf. Nach deinem nächsten Training erscheint er hier. Trägst du zusätzlich eine Apple Watch, liefert sie den Verlauf.", systemImage: "info.circle")
+                }
+            case .partial:
+                Label("\(tracker.displayName) gibt den Puls nur teilweise an Apple Health weiter, meist nachts. Der Tagesverlauf bleibt deshalb oft leer oder lückenhaft.", systemImage: "info.circle")
+            case .none:
+                Label("\(tracker.displayName) schreibt keinen Puls in Apple Health. Dafür braucht es eine Zusatz-App, die die Daten überträgt.", systemImage: "info.circle")
+            case .continuous where tracker == .appleWatch:
+                if let lastText {
+                    Label("Heute noch kein Puls von der Apple Watch, der letzte ist von \(lastText). Sie misst ihn automatisch, sobald du sie trägst.", systemImage: "applewatch")
+                } else {
+                    noAccessHint
+                }
+            case .continuous, .unknown:
+                if let lastText {
+                    Label("Heute noch kein Puls in Apple Health, der letzte ist von \(lastText). Öffne kurz \(tracker.companionApp), dann synchronisiert dein Tracker.", systemImage: "arrow.triangle.2.circlepath")
+                } else {
+                    noAccessHint
+                }
             }
         }
         .foregroundStyle(.secondary)
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var noAccessHint: some View {
+        Label("MUKI sieht in den letzten 7 Tagen keinen Puls. Steht er in der Health-App, fehlt der Lesezugriff: iPhone-Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → „Herzfrequenz“ einschalten.", systemImage: "lock.open")
     }
 
     var body: some View {
