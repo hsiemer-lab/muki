@@ -2156,12 +2156,12 @@
         }
       }
     },
-    "Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten.": {
+    "Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten. Liegt beim Bauen eine PolarSecrets.plist im Ordner MUKI, sind die Felder schon ausgefüllt.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The client ID and secret are stored only in this iPhone's keychain, not in backups or exports."
+            "value": "The client ID and secret are stored only in this iPhone's keychain, not in backups or exports. If a PolarSecrets.plist is in the MUKI folder when building, the fields are already filled in."
           }
         }
       }

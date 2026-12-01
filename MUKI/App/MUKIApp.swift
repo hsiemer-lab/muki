@@ -31,6 +31,8 @@ struct MUKIApp: App {
         #endif
         // Datensicherung bzw. vorgemerkte Wiederherstellung – bevor die Datenbank geöffnet wird.
         BackupService.runAtLaunch()
+        // Polar-Zugangsdaten aus der lokalen PolarSecrets.plist (falls vorhanden) in den Keychain.
+        PolarSecretsImporter.importIfPresent()
         do {
             container = try ModelContainer(for: MUKISchema.schema)
         } catch {

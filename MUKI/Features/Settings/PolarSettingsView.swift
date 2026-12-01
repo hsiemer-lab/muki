@@ -69,7 +69,7 @@ struct PolarSettingsView: View {
                 } header: {
                     Text("Zugangsdaten")
                 } footer: {
-                    Text("Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten.")
+                    Text("Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten. Liegt beim Bauen eine PolarSecrets.plist im Ordner MUKI, sind die Felder schon ausgefüllt.")
                 }
             } else {
                 Section {

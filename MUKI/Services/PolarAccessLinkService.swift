@@ -18,6 +18,25 @@ enum PolarSettings {
     }
 }
 
+/// Übernimmt Client-ID und Secret aus `MUKI/PolarSecrets.plist` in den Keychain.
+/// Die Datei liegt nur lokal auf dem Mac (in .gitignore), landet beim Bauen in der App
+/// und erspart das Abtippen in den Einstellungen. Ohne Datei passiert nichts.
+enum PolarSecretsImporter {
+    static func importIfPresent(bundle: Bundle = .main) {
+        guard let url = bundle.url(forResource: "PolarSecrets", withExtension: "plist"),
+              let values = NSDictionary(contentsOf: url) as? [String: String],
+              let clientID = values["ClientID"]?.trimmingCharacters(in: .whitespacesAndNewlines), !clientID.isEmpty,
+              let secret = values["ClientSecret"]?.trimmingCharacters(in: .whitespacesAndNewlines), !secret.isEmpty
+        else { return }
+        if Keychain.string(PolarSettings.KeychainAccount.clientID) != clientID {
+            Keychain.set(clientID, for: PolarSettings.KeychainAccount.clientID)
+        }
+        if Keychain.string(PolarSettings.KeychainAccount.clientSecret) != secret {
+            Keychain.set(secret, for: PolarSettings.KeychainAccount.clientSecret)
+        }
+    }
+}
+
 /// Tauscht den Anmelde-Code gegen den Zugangsschlüssel. Austauschbar: jetzt direkt mit deinem eigenen
 /// Client Secret aus dem Keychain, später (App Store/TestFlight) über einen kleinen Server, der das Secret hält.
 protocol PolarTokenExchanging: Sendable {

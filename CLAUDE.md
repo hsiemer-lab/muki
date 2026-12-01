@@ -430,3 +430,4 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - HRV (RMSSD) kommt nur, wenn Apple Health gar keine HRV hat, und ist als „RMSSD, Polar“ gekennzeichnet.
 - **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher, es gibt keinen Server und keine Webhooks.
 - **Trennen:** widerruft bei Polar (`DELETE /v3/users/{id}`) und löscht den Schlüssel. Polar wird als Quelle genannt (Lizenz §3.1.5).
+- **Zugangsdaten ohne Abtippen:** Eine lokale `MUKI/PolarSecrets.plist` (Schlüssel `ClientID`, `ClientSecret`, steht in `.gitignore`) wird beim Bauen mitgenommen und beim Start in den Keychain übernommen. Fehlt die Datei, gibt man die Daten in den Einstellungen ein. Die Werte stehen nie im Repo.
