@@ -36,6 +36,21 @@ struct HealthDiagnosticsView: View {
                         if let url = URL(string: "x-apple-health://") { openURL(url) }
                     }
                 }
+                Section {
+                    Text("Siehst du Daten in der Health-App, aber hier nicht? Dann darf MUKI sie nicht lesen. iOS meldet das einer App nicht – es kommen einfach keine Daten. Prüfe: Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → alle Kategorien einschalten (v. a. Herzfrequenz, Schritte, Aktive Energie, Ruheenergie, Schlaf).")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    Button("Einstellungen öffnen") {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }
+                    Button("Zugriff erneut anfragen") {
+                        Task {
+                            try? await health.requestAuthorization()
+                            await load()
+                        }
+                    }
+                } header: {
+                    Text("Daten fehlen?")
+                }
             } else {
                 ProgressView().frame(maxWidth: .infinity)
             }

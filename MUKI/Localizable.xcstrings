@@ -2278,6 +2278,16 @@
         }
       }
     },
+    "Daten fehlen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data missing?"
+          }
+        }
+      }
+    },
     "Daten heute": {
       "localizations": {
         "en": {
@@ -3375,6 +3385,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        }
+      }
+    },
+    "Einstellungen öffnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
           }
         }
       }
@@ -9208,6 +9228,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backup not possible."
+          }
+        }
+      }
+    },
+    "Siehst du Daten in der Health-App, aber hier nicht? Dann darf MUKI sie nicht lesen. iOS meldet das einer App nicht – es kommen einfach keine Daten. Prüfe: Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → alle Kategorien einschalten (v. a. Herzfrequenz, Schritte, Aktive Energie, Ruheenergie, Schlaf).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you see data in the Health app but not here? Then MUKI isn't allowed to read it. iOS doesn't tell an app – simply no data arrives. Check: Settings → Apps → Health → Data Access & Devices → MUKI → turn on all categories (especially Heart Rate, Steps, Active Energy, Resting Energy, Sleep)."
           }
         }
       }
