@@ -93,9 +93,10 @@ struct CardioLoadTests {
         #expect(abs(load - 60.7) < 0.2)
     }
 
-    @Test("Unter 30 % HRR keine Last, Lücken begrenzt, höherer Puls = mehr Last")
+    @Test("Ohne Schwelle: am Ruhepuls keine Last, darüber jede Minute; Lücken begrenzt; höherer Puls = mehr Last")
     func thresholdsAndGaps() {
-        #expect(CardioLoad.trimp(samples: samples(bpm: 90, minutes: 60), restingHR: 60, maxHR: 180, sex: .male) == 0)
+        #expect(CardioLoad.trimp(samples: samples(bpm: 60, minutes: 60), restingHR: 60, maxHR: 180, sex: .male) == 0)
+        #expect(CardioLoad.trimp(samples: samples(bpm: 90, minutes: 60), restingHR: 60, maxHR: 180, sex: .male) > 0)
         let gap = [MeasuredValue(date: DayKey.at(0).date(hour: 8), value: 150), MeasuredValue(date: DayKey.at(0).date(hour: 12), value: 150)]
         let gapLoad = CardioLoad.trimp(samples: gap, restingHR: 60, maxHR: 180, sex: .male)
         #expect(gapLoad < 20) // höchstens 5 + 1 Minute gezählt
@@ -114,3 +115,23 @@ struct CardioLoadTests {
         #expect(CardioLoad.level(today: 40, sevenDayAverage: nil) == .noBaseline)
     }
 }
+
+@Suite("Pulsverlauf")
+struct PulseCurveTests {
+    @Test("Minuten → 5-Minuten-Mittel, Spitzen mit Abstand")
+    func curve() {
+        let start = DayKey.at(0).date(hour: 6)
+        let minutes = (0..<120).map { minute -> MeasuredValue in
+            // Training 7:00–7:20 mit Spitze ~145, sonst ~70
+            let value: Double = (60...80).contains(minute) ? 140 + Double(minute % 6) : 70
+            return MeasuredValue(date: start.addingTimeInterval(Double(minute) * 60), value: value)
+        }
+        let bins = PulseCurve.bins(minutes)
+        #expect(bins.count == 24)
+        #expect(bins.allSatisfy { $0.value >= 70 && $0.value <= 146 })
+        let peaks = PulseCurve.peaks(bins, average: 80)
+        #expect(peaks.count == 1) // alle hohen Abschnitte liegen innerhalb einer Stunde
+        #expect(peaks[0].value > 140)
+    }
+}
+

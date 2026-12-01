@@ -383,11 +383,10 @@ struct TodayView: View {
                     }
                 case .training: trainingCard
                 case .heart:
-                    HeartCard(heart: snapshot.heart, today: day, cardioLoad: snapshot.cardioLoadToday, cardioLoadAverage7: snapshot.cardioLoadAverage7) {
+                    HeartCard(heart: snapshot.heart, today: day, cardioLoad: snapshot.cardioLoadToday, cardioLoadAverage7: snapshot.cardioLoadAverage7, pulseCurve: snapshot.pulseCurveToday) {
                         explanation = HeartCard.explanation(
                             snapshot.heart, cardioLoad: snapshot.cardioLoadToday, cardioLoadAverage7: snapshot.cardioLoadAverage7,
-                            pulseMinutes: snapshot.pulseMinutesToday, minutesAboveThreshold: snapshot.pulseMinutesAboveThreshold,
-                            thresholdBpm: snapshot.cardioLoadThresholdBpm
+                            pulseMinutes: snapshot.pulseMinutesToday
                         )
                     }
                 case .steps: stepsCard(snapshot)

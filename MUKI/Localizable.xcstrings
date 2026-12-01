@@ -397,16 +397,6 @@
     "%@, %@": {
       "shouldTranslate": false
     },
-    "%@, davon %@ darüber": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, of which %@ above"
-          }
-        }
-      }
-    },
     "%@: %@": {
       "shouldTranslate": false
     },
@@ -2056,16 +2046,7 @@
         }
       }
     },
-    "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Erst ab 30 % der Reserve zählt es. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cardio load: cardiovascular strain using the TRIMP method (Banister), as used by Polar – minutes × share of heart rate reserve × a weighting that rises steeply with heart rate. It only counts from 30 % of the reserve. Max heart rate estimated as 208 − 0.7 × age (Tanaka). MUKI calculates it from your heart rate data, so values can differ from the Polar app."
-          }
-        }
-      }
-    },
+    "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Jede Minute über deinem Ruhepuls zählt mit – je höher der Puls, desto stärker. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen.": {},
     "Cardio-Fitness (VO₂max)": {
       "localizations": {
         "en": {
@@ -11640,16 +11621,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Count half in weekly volume."
-          }
-        }
-      }
-    },
-    "Zählt ab Puls": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Counts from heart rate"
           }
         }
       }

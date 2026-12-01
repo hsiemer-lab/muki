@@ -230,3 +230,7 @@ Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen 
 - **Rezepte:** Nährwerte bleiben beim Kochen weitgehend erhalten, das Gewicht ändert sich aber durch Wasser. Deshalb werden die Werte pro 100 g auf das fertige Gewicht bezogen (gängige Praxis, z. B. USDA-Hinweise zu Yield Factors). Ohne Kochgewicht sind die Werte pro 100 g nur eine Näherung, pro Portion bleiben sie richtig.
 - **Aufwärmen:** Ansteigende Sätze mit wenigen Wiederholungen vor schweren Sätzen sind gängige Praxis (NSCA Essentials, 4. Aufl.). Wichtig ist, nicht zu ermüden, deshalb sinken die Wiederholungen mit steigendem Gewicht.
 - **Deload:** Ein internationaler Delphi-Konsens (Bell et al. 2023, Sports Med Open) beschreibt Deloads meist als geplant alle 4–8 Wochen oder reaktiv bei Stagnation und Ermüdung. Üblich sind 30–50 % weniger Umfang bei ähnlicher Intensität. MUKI schlägt nach 6 Wochen oder bei mehreren stagnierenden Übungen vor, ohne Zwang.
+
+## 21. Cardio Load ohne Schwelle
+
+Auf Wunsch zählt jede Minute über dem Ruhepuls. Banisters ursprüngliches TRIMP kennt keine Schwelle, die Gewichtung e^(b·HRR) macht niedrige Pulse ohnehin klein. Polar und andere Anbieter blenden Alltagspuls teils aus, deshalb können die Werte von deren Apps abweichen.

@@ -8,6 +8,8 @@ struct HeartCard: View {
     let today: DayKey
     var cardioLoad: Double?
     var cardioLoadAverage7: Double?
+    /// Echter Pulsverlauf heute (5-Minuten-Schritte).
+    var pulseCurve: [MeasuredValue] = []
     let onTap: () -> Void
 
     var body: some View {
@@ -22,8 +24,8 @@ struct HeartCard: View {
                         averageValue.frame(maxWidth: .infinity, alignment: .leading)
                         loadValue.frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    if heart.todayHourly.count >= 2 {
-                        HeartDayChart(heart: heart).frame(height: 120)
+                    if pulseCurve.count >= 2 || heart.todayHourly.count >= 2 {
+                        HeartDayChart(heart: heart, curve: pulseCurve).frame(height: 130)
                     }
                     details
                     if let note = trendNote {
@@ -104,7 +106,7 @@ struct HeartCard: View {
         }
     }
 
-    static func explanation(_ heart: HeartSummary, cardioLoad: Double? = nil, cardioLoadAverage7: Double? = nil, pulseMinutes: Int? = nil, minutesAboveThreshold: Int? = nil, thresholdBpm: Double? = nil) -> Explanation {
+    static func explanation(_ heart: HeartSummary, cardioLoad: Double? = nil, cardioLoadAverage7: Double? = nil, pulseMinutes: Int? = nil) -> Explanation {
         var rows: [Explanation.Row] = []
         if let resting = heart.latestResting {
             rows.append(.init(label: String(localized: "Ruhepuls (\(Fmt.date(resting.day.startDate(in: .current))))"), value: "\(Fmt.number(resting.bpm)) bpm", emphasized: true))
@@ -121,11 +123,8 @@ struct HeartCard: View {
         if let cardioLoadAverage7 {
             rows.append(.init(label: String(localized: "Cardio Load Ø 7 Tage"), value: Fmt.number(cardioLoadAverage7)))
         }
-        if let thresholdBpm {
-            rows.append(.init(label: String(localized: "Zählt ab Puls"), value: "\(Fmt.number(thresholdBpm)) bpm"))
-        }
         if let pulseMinutes {
-            rows.append(.init(label: String(localized: "Minuten mit Pulsdaten heute"), value: String(localized: "\(String(pulseMinutes)), davon \(String(minutesAboveThreshold ?? 0)) darüber")))
+            rows.append(.init(label: String(localized: "Minuten mit Pulsdaten heute"), value: String(pulseMinutes)))
         }
         return Explanation(
             title: String(localized: "Herz"),
@@ -133,7 +132,7 @@ struct HeartCard: View {
             rows: rows,
             notes: [
                 String(localized: "Ruhepuls: MUKI vergleicht die letzten 3 Tage mit deinem eigenen Mittel der 30 Tage davor. Ab 5 Schlägen mehr gibt es einen freundlichen Hinweis – das ist kein Befund, nur ein Blick auf deinen Trend."),
-                String(localized: "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Erst ab 30 % der Reserve zählt es. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen."),
+                String(localized: "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Jede Minute über deinem Ruhepuls zählt mit – je höher der Puls, desto stärker. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen."),
                 String(localized: "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf."),
                 String(localized: "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV."),
                 String(localized: "MUKI stellt keine Diagnose. Bei Beschwerden bitte ärztlich abklären lassen."),
@@ -173,25 +172,40 @@ struct ScaleReminderPopup: View {
 }
 
 
-/// Puls heute: Stunden-Durchschnitt als Fläche, Tagesschnitt als Linie, Spitzen als Punkte.
+/// Puls heute so, wie er war: 5-Minuten-Werte als Linie, Tagesschnitt gestrichelt, Spitzen als Punkte.
+/// Die Skala richtet sich nach deinen Werten (keine feste Untergrenze).
+/// Ohne Minutenwerte (ältere Daten) dienen die Stundenwerte als Ersatz.
 struct HeartDayChart: View {
     let heart: HeartSummary
+    var curve: [MeasuredValue] = []
+
+    /// Kurve: echte Werte, sonst Stunden-Mittel.
+    private var points: [MeasuredValue] {
+        curve.count >= 2 ? curve : heart.todayHourly.map { MeasuredValue(date: $0.hour, value: $0.average) }
+    }
+
+    private var peakPoints: [MeasuredValue] {
+        guard let average = heart.todayAverage else { return [] }
+        if curve.count >= 2 { return PulseCurve.peaks(curve, average: average) }
+        return heart.peaks().map { MeasuredValue(date: $0.hour, value: $0.max) }
+    }
 
     var body: some View {
-        let peaks = heart.peaks()
-        let upper = max((heart.todayHourly.map(\.max).max() ?? 100) + 15, 100)
+        let points = points
+        let peaks = peakPoints
+        let low = max((points.map(\.value).min() ?? 50) - 8, 30)
+        let high = max(points.map(\.value).max() ?? 100, peaks.map(\.value).max() ?? 0) + 15
         Chart {
-            ForEach(heart.todayHourly, id: \.hour) { point in
+            ForEach(points, id: \.date) { point in
                 AreaMark(
-                    x: .value("Uhrzeit", point.hour, unit: .hour),
-                    yStart: .value("Basis", 40),
-                    yEnd: .value("Ø Puls", point.average)
+                    x: .value("Uhrzeit", point.date),
+                    yStart: .value("Basis", low),
+                    yEnd: .value("Puls", point.value)
                 )
-                .foregroundStyle(.linearGradient(colors: [.pink.opacity(0.35), .pink.opacity(0.05)], startPoint: .top, endPoint: .bottom))
-                .interpolationMethod(.monotone)
-                LineMark(x: .value("Uhrzeit", point.hour, unit: .hour), y: .value("Ø Puls", point.average))
+                .foregroundStyle(.linearGradient(colors: [.pink.opacity(0.3), .pink.opacity(0.03)], startPoint: .top, endPoint: .bottom))
+                LineMark(x: .value("Uhrzeit", point.date), y: .value("Puls", point.value))
                     .foregroundStyle(.pink)
-                    .interpolationMethod(.monotone)
+                    .lineStyle(StrokeStyle(lineWidth: 1.5))
             }
             if let average = heart.todayAverage {
                 RuleMark(y: .value("Tagesschnitt", average))
@@ -201,16 +215,16 @@ struct HeartDayChart: View {
                         Text("Ø \(Fmt.number(average))").font(.caption2).foregroundStyle(.secondary)
                     }
             }
-            ForEach(peaks, id: \.hour) { peak in
-                PointMark(x: .value("Uhrzeit", peak.hour, unit: .hour), y: .value("Spitze", peak.max))
+            ForEach(peaks, id: \.date) { peak in
+                PointMark(x: .value("Uhrzeit", peak.date), y: .value("Spitze", peak.value))
                     .foregroundStyle(.pink)
                     .symbolSize(36)
                     .annotation(position: .top) {
-                        Text(Fmt.number(peak.max)).font(.caption2.weight(.semibold)).monospacedDigit()
+                        Text(Fmt.number(peak.value)).font(.caption2.weight(.semibold)).monospacedDigit()
                     }
             }
         }
-        .chartYScale(domain: 40...upper)
+        .chartYScale(domain: low...high)
         .chartXAxis {
             AxisMarks(values: .stride(by: .hour, count: 6)) { _ in
                 AxisValueLabel(format: .dateTime.hour())
@@ -221,11 +235,11 @@ struct HeartDayChart: View {
         .accessibilityValue(accessibilityText(peaks))
     }
 
-    private func accessibilityText(_ peaks: [HourlyHeartRate]) -> String {
+    private func accessibilityText(_ peaks: [MeasuredValue]) -> String {
         var parts: [String] = []
         if let average = heart.todayAverage { parts.append(String(localized: "Durchschnitt \(Fmt.number(average)) Schläge pro Minute")) }
-        if let top = peaks.first {
-            parts.append(String(localized: "Spitze \(Fmt.number(top.max)) um \(Fmt.time(top.hour))"))
+        if let top = peaks.max(by: { $0.value < $1.value }) {
+            parts.append(String(localized: "Spitze \(Fmt.number(top.value)) um \(Fmt.time(top.date))"))
         }
         return parts.joined(separator: ", ")
     }
