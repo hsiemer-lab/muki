@@ -5,6 +5,9 @@ import SwiftUI
 /// Einstieg „Essen hinzufügen“: Barcode, Favoriten, Zuletzt, Gestern wiederholen, eigene Mahlzeiten, manuell.
 struct AddFoodSheet: View {
     let day: DayKey
+    /// Für „Passt heute noch“: Restbudget und fehlendes Eiweiß (nur heute).
+    var remainingKcal: Double?
+    var proteinGapGrams: Double?
     @State private var meal: MealType
 
     @Environment(\.dismiss) private var dismiss
@@ -32,13 +35,16 @@ struct AddFoodSheet: View {
         case templates
         case ai(AIMealCaptureView.Mode)
         case supplements
+        case recipes
     }
 
     /// - Parameters:
     ///   - day: Tag, für den erfasst wird.
     ///   - meal: vorgewählte Mahlzeit; ohne Angabe die Hauptmahlzeit nach Uhrzeit (Früh/Mittag/Abend, nie Snack).
-    init(day: DayKey, meal: MealType? = nil) {
+    init(day: DayKey, meal: MealType? = nil, remainingKcal: Double? = nil, proteinGapGrams: Double? = nil) {
         self.day = day
+        self.remainingKcal = remainingKcal
+        self.proteinGapGrams = proteinGapGrams
         _meal = State(initialValue: meal ?? AppSettings.mealWindows().mainMeal(at: .now, calendar: .current))
     }
 
@@ -82,6 +88,7 @@ struct AddFoodSheet: View {
                     if !isToday { Text("Für \(Fmt.weekday(day.startDate(in: calendar)))") }
                 }
                 if search.isEmpty {
+                    fitSection
                     captureSection
                     drinksSection
                     quickSection
@@ -142,6 +149,8 @@ struct AddFoodSheet: View {
                     AIMealCaptureView(mode: mode, meal: $meal, date: entryDate, onSaved: finish)
                 case .supplements:
                     SupplementCheckList(day: day)
+                case .recipes:
+                    RecipeListView { item in path.append(Destination.portion(item.persistentModelID)) }
                 }
             }
             .alert("Gestern wiederholen", isPresented: Binding(get: { repeatMessage != nil }, set: { if !$0 { repeatMessage = nil } })) {
@@ -163,6 +172,9 @@ struct AddFoodSheet: View {
             }
             NavigationLink(value: Destination.ai(.text)) {
                 Label("Text / Diktat", systemImage: "text.bubble")
+            }
+            NavigationLink(value: Destination.ai(.restaurant)) {
+                Label("Auswärts / Restaurant", systemImage: "fork.knife.circle")
             }
             NavigationLink(value: Destination.newItem) {
                 Label("Selbst eintragen", systemImage: "square.and.pencil")
@@ -254,9 +266,63 @@ struct AddFoodSheet: View {
             NavigationLink(value: Destination.templates) {
                 Label("Eigene Mahlzeiten (\(templates.count))", systemImage: "square.stack")
             }
+            NavigationLink(value: Destination.recipes) {
+                Label("Rezepte", systemImage: "book.closed")
+            }
             NavigationLink(value: Destination.supplements) {
                 Label("Supplements abhaken", systemImage: "pills")
             }
+        }
+    }
+
+    // MARK: - Passt heute noch
+
+    private var fitSuggestions: [FitSuggestions.Suggestion] {
+        guard isToday, let remainingKcal else { return [] }
+        let cutoff = Date.now.addingTimeInterval(-60 * 86_400)
+        var candidates: [FitSuggestions.Candidate] = []
+        var ownCatalogIDs = Set<String>()
+        let known = Set(favorites.map(\.id)).union(recent.map(\.id))
+        for item in allItems where known.contains(item.id) || item.source == .recipe {
+            guard item.source != .drink, item.source != .supplement else { continue }
+            if let catalogID = item.catalogID { ownCatalogIDs.insert(catalogID) }
+            let portion = item.lastUsedGrams ?? item.servingGrams ?? 100
+            candidates.append(.init(
+                id: "item:\(item.id.uuidString)", name: item.displayName, portionGrams: portion,
+                per100g: item.per100g, timesEaten: item.entries.filter { $0.date >= cutoff }.count
+            ))
+        }
+        for food in FoodCatalog.all where food.category != .drink && !ownCatalogIDs.contains(food.id) {
+            guard let portion = food.portion else { continue }
+            candidates.append(.init(id: "cat:\(food.id)", name: food.name(languageCode: FoodSources.languageCode), portionGrams: portion.grams, per100g: food.per100g, timesEaten: 0))
+        }
+        return FitSuggestions.rank(candidates, remainingKcal: remainingKcal, proteinGapGrams: proteinGapGrams ?? 0, limit: 6)
+    }
+
+    @ViewBuilder
+    private var fitSection: some View {
+        let suggestions = fitSuggestions
+        if !suggestions.isEmpty {
+            Section {
+                ForEach(suggestions) { suggestion in
+                    Button { openSuggestion(suggestion) } label: { FitSuggestionRow(suggestion: suggestion) }
+                        .buttonStyle(.plain)
+                }
+            } header: {
+                Text("Passt heute noch")
+            } footer: {
+                Text("Aus deinen Favoriten, zuletzt Gegessenem, Rezepten und der Basisliste – sortiert danach, wie gut es in dein Restbudget (\(Fmt.kcal(remainingKcal ?? 0))) passt\((proteinGapGrams ?? 0) > 5 ? String(localized: " und die Eiweißlücke schließt") : "").")
+            }
+        }
+    }
+
+    private func openSuggestion(_ suggestion: FitSuggestions.Suggestion) {
+        let id = suggestion.candidate.id
+        if id.hasPrefix("item:"), let uuid = UUID(uuidString: String(id.dropFirst(5))),
+           let item = allItems.first(where: { $0.id == uuid }) {
+            path.append(Destination.portion(item.persistentModelID))
+        } else if id.hasPrefix("cat:"), let food = FoodCatalog.all.first(where: { $0.id == String(id.dropFirst(4)) }) {
+            openCatalog(food)
         }
     }
 
@@ -384,4 +450,44 @@ struct FoodItemRow: View {
 #Preview {
     AddFoodSheet(day: DayKey(.now, calendar: .current))
         .modelContainer(PreviewData.container)
+}
+
+/// Zeile in „Passt heute noch“: Name, Portion, kcal, Eiweiß, Gründe.
+struct FitSuggestionRow: View {
+    let suggestion: FitSuggestions.Suggestion
+
+    var body: some View {
+        let portion = suggestion.candidate.portion
+        HStack {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(suggestion.candidate.name).lineLimit(1)
+                HStack(spacing: 6) {
+                    ForEach(Array(suggestion.reasons.prefix(2).enumerated()), id: \.offset) { _, reason in
+                        Text(Self.title(reason))
+                            .font(.caption2.weight(.medium))
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background(Theme.accent.opacity(0.12), in: .capsule)
+                            .foregroundStyle(Theme.accent)
+                    }
+                }
+            }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(Fmt.kcal(portion.kcal)).font(.subheadline.weight(.semibold)).monospacedDigit()
+                Text("\(Fmt.grams(portion.proteinGrams)) Eiweiß · \(Fmt.number(suggestion.candidate.portionGrams)) g")
+                    .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            }
+        }
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+
+    static func title(_ reason: FitSuggestions.Reason) -> String {
+        switch reason {
+        case .proteinRich: String(localized: "eiweißreich")
+        case .fitsBudget: String(localized: "passt ins Budget")
+        case .light: String(localized: "leicht")
+        case .favorite: String(localized: "isst du oft")
+        }
+    }
 }

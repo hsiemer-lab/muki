@@ -4,7 +4,7 @@ import SwiftUI
 
 /// Essen per Foto oder Text (KI auf dem iPhone) → Vorschläge prüfen → übernehmen.
 struct AIMealCaptureView: View {
-    enum Mode: Hashable { case photo, text }
+    enum Mode: Hashable { case photo, text, restaurant }
 
     let mode: Mode
     @Binding var meal: MealType
@@ -34,19 +34,29 @@ struct AIMealCaptureView: View {
                 input
             }
         }
-        .navigationTitle(mode == .photo ? "Foto" : "Text / Diktat")
+        .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .task { availability = await ai.availability() }
     }
 
     private var input: some View {
         Form {
-            if let availability, !availability.isAvailable, mode == .text {
+            if let availability, !availability.isAvailable, mode != .photo {
                 Section {
                     Label(availability.explanation, systemImage: "info.circle").font(.callout)
                 }
             }
             switch mode {
+            case .restaurant:
+                Section {
+                    TextField("z. B. Schnitzel mit Pommes und Salat, großer Teller", text: $text, axis: .vertical)
+                        .lineLimit(3...8)
+                        .focused($textFocused)
+                } header: {
+                    Text("Was gab es?")
+                } footer: {
+                    Text("Restaurantportionen sind oft größer und fetter als zu Hause – MUKI schätzt deshalb eher großzügig. Es bleibt eine Schätzung: Mengen kannst du gleich anpassen.")
+                }
             case .text:
                 Section {
                     TextField("z. B. 200 g Magerquark, eine Banane und ein Kaffee mit Milch", text: $text, axis: .vertical)
@@ -102,12 +112,20 @@ struct AIMealCaptureView: View {
             .padding()
             .background(.bar)
         }
-        .onAppear { if mode == .text { textFocused = true } }
+        .onAppear { if mode != .photo { textFocused = true } }
+    }
+
+    private var title: String {
+        switch mode {
+        case .photo: String(localized: "Foto")
+        case .text: String(localized: "Text / Diktat")
+        case .restaurant: String(localized: "Auswärts gegessen")
+        }
     }
 
     private var canAnalyze: Bool {
         switch mode {
-        case .text: text.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2
+        case .text, .restaurant: text.trimmingCharacters(in: .whitespacesAndNewlines).count >= 2
         case .photo: image != nil
         }
     }
@@ -123,6 +141,9 @@ struct AIMealCaptureView: View {
                 switch mode {
                 case .text:
                     components = try await ai.parseMeal(text: text)
+                case .restaurant:
+                    // Hinweis für die KI: typische Restaurantportion inkl. Öl, Butter und Soßen.
+                    components = try await ai.parseMeal(text: "Im Restaurant gegessen, typische Restaurantportion inklusive Öl, Butter und Soßen: " + text)
                 case .photo:
                     guard let cgImage = image?.preparedCGImage() else { return }
                     components = try await ai.analyzeMeal(image: cgImage, hint: hint)

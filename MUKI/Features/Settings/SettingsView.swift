@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage(AppSettings.Key.writeNutritionToHealth) private var writeNutrition = true
     @AppStorage(AppSettings.Key.writeStrengthWorkouts) private var writeStrength = false
     @AppStorage(AppSettings.Key.writeCardioWorkouts) private var writeCardio = true
+    @AppStorage(DeloadSettings.enabledKey) private var deloadSuggestions = true
     @AppStorage(AppSettings.Key.defaultRestSeconds) private var restSeconds = 90
     @AppStorage(AppSettings.Key.showRIR) private var showRIR = false
     @AppStorage(AppSettings.Key.weeklyBudget) private var weeklyBudget = true
@@ -91,6 +92,7 @@ struct SettingsView: View {
                     Toggle("„Reserve“ pro Satz erfassen", isOn: $showRIR)
                     Toggle("Krafttraining in Apple Health speichern", isOn: $writeStrength)
                     Toggle("Ausdauer (mit Strecke) in Apple Health speichern", isOn: $writeCardio)
+                    Toggle("Leichtere Woche vorschlagen (Deload)", isOn: $deloadSuggestions)
                 } header: {
                     Text("Training")
                 } footer: {
@@ -130,6 +132,9 @@ struct SettingsView: View {
                     Text("Betrittst du dein Studio, fragt MUKI, ob du das nächste Training starten möchtest – höchstens einmal am Tag.")
                 }
                 Section {
+                    NavigationLink { BackupSettingsView() } label: {
+                        LabeledContent("Datensicherung", value: BackupService.hasFolder ? String(localized: "an") : String(localized: "aus"))
+                    }
                     NavigationLink("Datenexport (CSV / JSON)") { ExportView() }
                 } header: {
                     Text("Daten")

@@ -259,9 +259,21 @@ private struct ExerciseCard: View {
     let onEditSetup: () -> Void
 
     @Environment(\.modelContext) private var context
+    @State private var showsGuide = false
+    @State private var warmUpDone: Set<Int> = []
 
     private var step: Double {
         block.machine?.stepKg ?? 2.5
+    }
+
+    /// Aufwärmen nur vor der ersten Übung je Muskelgruppe und solange noch kein Arbeitssatz erledigt ist.
+    private var warmUp: [WarmUp.Step] {
+        guard let exercise = block.exercise, !exercise.isBodyweight,
+              !block.sets.contains(where: \.isCompleted),
+              let working = block.sets.first?.weightKg else { return [] }
+        let earlier = session.exerciseBlocks.filter { $0.order < block.order }
+        guard !earlier.contains(where: { $0.exercise?.primaryMuscle == exercise.primaryMuscle }) else { return [] }
+        return WarmUp.sets(workingWeightKg: working, stepKg: block.machine?.stepKg)
     }
 
     private var suggestion: ProgressionSuggestion? {
@@ -276,6 +288,7 @@ private struct ExerciseCard: View {
         VStack(alignment: .leading, spacing: 12) {
             header
             if let suggestion { SuggestionBanner(suggestion: suggestion, isBodyweight: block.exercise?.isBodyweight ?? false) }
+            if !warmUp.isEmpty { warmUpList }
             ForEach(block.sets) { set in
                 SetRow(
                     set: set,
@@ -309,9 +322,44 @@ private struct ExerciseCard: View {
         }
     }
 
+    private var warmUpList: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label("Aufwärmen (optional)", systemImage: "flame").font(.subheadline.weight(.semibold))
+            ForEach(Array(warmUp.enumerated()), id: \.offset) { index, step in
+                Button {
+                    if warmUpDone.contains(index) { warmUpDone.remove(index) } else { warmUpDone.insert(index) }
+                } label: {
+                    HStack {
+                        Image(systemName: warmUpDone.contains(index) ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(warmUpDone.contains(index) ? Theme.accent : .secondary)
+                        Text("\(Fmt.weight(step.weightKg)) × \(String(step.reps))").monospacedDigit()
+                        Spacer()
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+            Text("Leichte Sätze mit kurzer Pause – sie zählen nicht zu Volumen und Bestleistungen.")
+                .font(.caption2).foregroundStyle(.secondary)
+        }
+        .font(.subheadline)
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background.tertiary, in: .rect(cornerRadius: 12))
+        .sensoryFeedback(.selection, trigger: warmUpDone)
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(block.name).font(.title3.weight(.semibold))
+            HStack(alignment: .firstTextBaseline) {
+                Text(block.name).font(.title3.weight(.semibold))
+                Spacer()
+                if let exercise = block.exercise {
+                    Button("Anleitung", systemImage: "info.circle") { showsGuide = true }
+                        .labelStyle(.iconOnly)
+                        .font(.title3)
+                        .sheet(isPresented: $showsGuide) { ExerciseGuideView(exercise: exercise) }
+                }
+            }
             // Ein Text statt HStack: bricht bei langen Gerätenamen um, statt die Karte zu verbreitern.
             Text(goalLine)
                 .font(.subheadline)
@@ -377,7 +425,7 @@ private struct SuggestionBanner: View {
                 Label("Gleiches Gewicht, versuch je Satz 1 Wiederholung mehr als letztes Mal (Ziel \(suggestion.targetReps)).", systemImage: "arrow.right.circle")
             }
             if suggestion.isStalled {
-                Label("Seit \(suggestion.sessionsWithoutProgress) Trainings keine Steigerung. Tipp: mehr schlafen und essen, 5–10 % leichter neu aufbauen oder die Übung wechseln.", systemImage: "pause.circle")
+                Label("Seit \(suggestion.sessionsWithoutProgress) Trainings keine Steigerung – ganz normal. Ideen: 5–10 % leichter neu aufbauen, einen anderen Wiederholungsbereich (z. B. 6–8 statt 8–12) oder eine ähnliche Übung im Plan tauschen. Schlaf und Eiweiß helfen auch.", systemImage: "pause.circle")
                     .foregroundStyle(Theme.over)
             }
         }

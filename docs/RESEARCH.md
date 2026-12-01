@@ -224,3 +224,9 @@ Die Zitate habe ich aus dem Gedächtnis zusammengestellt und, wo es ging, gegen 
   Formel: kcal ≈ MET × kg × h, brutto inkl. Ruheumsatz. Für Einzelpersonen ist das eine Schätzung mit ± 20–30 % Fehler, deshalb hat der Tracker-Wert Vorrang.
 - **GPS:** Punkte mit horizontaler Genauigkeit > 25 m und Sprünge über der plausiblen Höchstgeschwindigkeit (Laufen 10 m/s, Rad 25 m/s, sonst 6 m/s) werden verworfen. Die Distanz wird per Haversine berechnet. Höhenmeter zählen mit 3-m-Hysterese gegen GPS-Rauschen; die Höhe aus GPS ist ungenauer als die Lage.
 - **Doppelzählung vermeiden:** Der Tracker (z. B. Polar Loop 2) misst die Aktivität über den Tag ohnehin. Deshalb schreibt MUKI keine Energie nach Apple Health, nur Workout, Distanz und Route.
+
+## 20. Rezepte, Aufwärmen, Deload
+
+- **Rezepte:** Nährwerte bleiben beim Kochen weitgehend erhalten, das Gewicht ändert sich aber durch Wasser. Deshalb werden die Werte pro 100 g auf das fertige Gewicht bezogen (gängige Praxis, z. B. USDA-Hinweise zu Yield Factors). Ohne Kochgewicht sind die Werte pro 100 g nur eine Näherung, pro Portion bleiben sie richtig.
+- **Aufwärmen:** Ansteigende Sätze mit wenigen Wiederholungen vor schweren Sätzen sind gängige Praxis (NSCA Essentials, 4. Aufl.). Wichtig ist, nicht zu ermüden, deshalb sinken die Wiederholungen mit steigendem Gewicht.
+- **Deload:** Ein internationaler Delphi-Konsens (Bell et al. 2023, Sports Med Open) beschreibt Deloads meist als geplant alle 4–8 Wochen oder reaktiv bei Stagnation und Ermüdung. Üblich sind 30–50 % weniger Umfang bei ähnlicher Intensität. MUKI schlägt nach 6 Wochen oder bei mehreren stagnierenden Übungen vor, ohne Zwang.

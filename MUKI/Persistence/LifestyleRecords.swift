@@ -22,15 +22,6 @@ final class PlannedTreat {
     var day: DayKey? { DayKey(string: dayKey) }
 }
 
-extension DayKey {
-    /// Aus „2026-12-05“.
-    init?(string: String) {
-        let parts = string.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3 else { return nil }
-        self.init(year: parts[0], month: parts[1], day: parts[2])
-    }
-}
-
 // MARK: - Supplements
 
 enum SupplementForm: String, CaseIterable, Identifiable {

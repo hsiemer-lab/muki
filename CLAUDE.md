@@ -372,3 +372,27 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - Schritte vom Vortag für den Schritte-Tipp
   - WHO-Herzminuten im Wochenrückblick (aus allen Pulsmessungen der Woche)
   - Ausdauer-Einheiten in der Trainingskarte auf „Heute“ und als Trainingstag
+
+## 20. Entscheidungen (Datensicherung, Essen smarter, Training smarter)
+
+- **Datensicherung ohne bezahltes Konto:** Echter iCloud-Sync (CloudKit) braucht das Apple Developer Program, deshalb vorerst nicht.
+  - **Ordner-Backup:** in einen selbst gewählten Ordner (Security-Scoped Bookmark, z. B. iCloud Drive in der Dateien-App).
+  - **Ablauf:** einmal täglich beim Start, bevor die Datenbank geöffnet wird. Gesichert werden die SQLite-Dateien inkl. WAL/SHM und die Einstellungen (`settings.plist`, ohne `backup.*`). Ordner heißen `MUKI-Backup-JJJJ-MM-TT`, die letzten 14 bleiben, fremde Ordner werden nie gelöscht.
+  - **„Jetzt sichern“** speichert vorher den Kontext.
+  - **Wiederherstellen:** Die Sicherung wird vorgemerkt und beim nächsten Start eingesetzt. Der bisherige Stand bleibt in `MUKI-vor-Wiederherstellung-…` erhalten.
+  - **Device-Backup:** Das iCloud-Backup des iPhones enthält MUKIs Daten ohnehin.
+- **Rezepte:** Zutaten (roh, aus eigenen Lebensmitteln oder der Basisliste), Portionen und optional das Gewicht fertig gekocht. Daraus ergeben sich die Werte pro 100 g fertiges Gericht und pro Portion. Ohne Kochgewicht gilt die Summe der Zutaten. Ergebnis ist ein normales `FoodItem` (Quelle `recipe`).
+- **„Was passt heute noch?“** (Knopf in der Tagesbilanz und Abschnitt in „Essen hinzufügen“):
+  - **Kandidaten:** Favoriten, Zuletzt, Rezepte, Basisliste (mit Portion, ohne Getränke). Keine KI-Vorschläge.
+  - **Zielportion:** Restbudget, höchstens 650 kcal. Portionen über Rest + 50 kcal fallen raus.
+  - **Sortierung:** Eiweißdichte und -deckung (stärker gewichtet ab 15 g Lücke), Passung zur Zielportion, Vertrautheit.
+  - **Kennzeichen:** eiweißreich, passt ins Budget, leicht, isst du oft.
+- **Auswärts / Restaurant:** Freitext an die On-Device-KI mit dem Hinweis „typische Restaurantportion inkl. Öl, Butter, Soßen“, danach die gleiche Bestätigungsansicht.
+- **Übungsanleitungen:** für alle Bibliotheksübungen Einrichten, 3 Schritte und 2 häufige Fehler, dazu ein allgemeiner Atmungshinweis und ein SF-Symbol, auf Deutsch und Englisch (`ExerciseGuides.swift`). Keine fremden Fotos oder Videos. Im Live-Training per ⓘ, eigene Übungen zeigen die Notiz.
+- **Aufwärmen:** 50 % × 8, 70 % × 4, 85 % × 2 des ersten Arbeitsgewichts (unter 30 kg nur der erste Satz, unter 10 kg keiner), gerundet auf die Gerätestufe. Das gilt nur vor der ersten Übung je Muskelgruppe und bis zum ersten erledigten Satz. Die Sätze stehen als Abhakliste da und werden **nicht** gespeichert, zählen also nicht zu Volumen oder Bestleistungen.
+- **Leichtere Woche (Deload):**
+  - **Vorschlag:** nach ≥ 6 Wochen am Stück mit ≥ 2 Trainings oder wenn ≥ 2 Übungen (≥ 50 % der verfolgten) stagnieren.
+  - **Annehmen:** gilt bis Sonntag, mit gleichen Gewichten und Sätzen × 0,6 (mind. 1).
+  - **„Nicht jetzt“:** 14 Tage Ruhe. Abschaltbar.
+  - Quelle: Bell et al. 2023 (Delphi-Konsens).
+- **Stillstand-Hinweis:** Konkrete Ideen sind leichter neu aufbauen, ein anderer Wiederholungsbereich oder eine ähnliche Übung tauschen, dazu Schlaf und Eiweiß.

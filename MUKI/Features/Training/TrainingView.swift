@@ -13,6 +13,7 @@ struct TrainingView: View {
     @State private var showsCardioStart = false
     @State private var showsCardioLive = false
     @State private var recorder = CardioRecorder.shared
+    @State private var deloadRefresh = 0
     @AppStorage(AppSettings.sportsKey) private var sportsRaw = ""
 
     private var running: WorkoutSession? { sessions.first { $0.isRunning } }
@@ -29,6 +30,7 @@ struct TrainingView: View {
         NavigationStack {
             List {
                 Section { startCard }
+                deloadSection
                 Section {
                     cardioCard
                 } header: {
@@ -77,6 +79,55 @@ struct TrainingView: View {
                     recorder.resume(running)
                 }
             }
+        }
+    }
+
+    // MARK: - Leichtere Woche
+
+    @ViewBuilder
+    private var deloadSection: some View {
+        let _ = deloadRefresh
+        if DeloadSettings.isActive() {
+            Section {
+                Label("Leichtere Woche: gleiche Gewichte, etwa 40 % weniger Sätze. Nächste Woche geht's normal weiter.", systemImage: "leaf")
+                    .foregroundStyle(Theme.accent)
+                Button("Doch normal trainieren") {
+                    DeloadSettings.stop()
+                    deloadRefresh += 1
+                }
+            }
+        } else if running == nil, let reason = DeloadSettings.advice(sessions: sessions, plan: nextPlan) {
+            Section {
+                VStack(alignment: .leading, spacing: 8) {
+                    Label("Zeit für eine leichtere Woche?", systemImage: "leaf").font(.headline)
+                    Text(Self.deloadText(reason)).font(.subheadline).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack {
+                        Button("Ja, diese Woche") {
+                            DeloadSettings.start()
+                            deloadRefresh += 1
+                        }
+                        .buttonStyle(.borderedProminent)
+                        Button("Nicht jetzt") {
+                            DeloadSettings.snooze()
+                            deloadRefresh += 1
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+                .padding(.vertical, 4)
+            } footer: {
+                Text("Kurze Entlastung (gleiche Gewichte, weniger Sätze) hilft vielen, danach wieder zuzulegen. Abschaltbar in den Einstellungen.")
+            }
+        }
+    }
+
+    static func deloadText(_ reason: DeloadAdvisor.Reason) -> String {
+        switch reason {
+        case .longBlock(let weeks):
+            String(localized: "Du trainierst seit \(weeks) Wochen am Stück richtig fleißig. Eine Woche mit weniger Sätzen gibt Muskeln, Sehnen und Kopf Zeit aufzuholen.")
+        case .stalls(let count):
+            String(localized: "Bei \(count) Übungen geht es gerade nicht weiter. Oft hilft eine leichtere Woche – danach klappt die nächste Steigerung leichter.")
         }
     }
 

@@ -85,7 +85,12 @@ struct TodayView: View {
                 }
             }
             .sheet(isPresented: $showsAddFood) {
-                AddFoodSheet(day: day)
+                let balance = model.snapshot?.withIntake(intake).balance
+                AddFoodSheet(
+                    day: day,
+                    remainingKcal: balance?.remainingKcal,
+                    proteinGapGrams: balance?.protein.map { max(0, $0.grams - intake.proteinGrams) }
+                )
             }
             .navigationTitle(dayTitle)
             .simultaneousGesture(daySwipe)
@@ -417,6 +422,15 @@ struct TodayView: View {
                         active: snapshot.activeTodayKcal, activityGoal: snapshot.activityGoalKcal
                     )
                     .onTapGesture { explanation = TodayExplanations.activity(snapshot) }
+                    if isToday, (balance.remainingKcal ?? 0) > 60 {
+                        Button {
+                            showsAddFood = true
+                        } label: {
+                            Label("Was passt heute noch?", systemImage: "sparkle.magnifyingglass")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                    }
                     if let plan = balance.weekPlan {
                         Button { explanation = TodayExplanations.week(balance) } label: {
                             WeekStrip(plan: plan, eatenToday: balance.eatenKcal)

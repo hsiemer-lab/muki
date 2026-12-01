@@ -28,6 +28,8 @@ struct MUKIApp: App {
         foodAI = OnDeviceFoodAI()
         trainingAI = OnDeviceTrainingAI()
         #endif
+        // Datensicherung bzw. vorgemerkte Wiederherstellung – bevor die Datenbank geöffnet wird.
+        BackupService.runAtLaunch()
         do {
             container = try ModelContainer(for: MUKISchema.schema)
         } catch {

@@ -14,6 +14,8 @@ enum FoodItemSource: String, Codable, CaseIterable {
     case supplement
     /// Getränk aus dem Getränkezähler.
     case drink
+    /// Eigenes Rezept (aus Zutaten berechnet).
+    case recipe
 }
 
 /// Wie ein Eintrag erfasst wurde.
@@ -112,6 +114,7 @@ final class FoodItem {
         case .aiEstimate: String(localized: "KI-Schätzung auf dem iPhone – bitte prüfen")
         case .supplement: String(localized: "Supplement")
         case .drink: String(localized: "Getränkezähler")
+        case .recipe: String(localized: "Eigenes Rezept (aus den Zutaten berechnet)")
         }
     }
 

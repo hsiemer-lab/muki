@@ -41,6 +41,67 @@ enum TrainingHistory {
     }
 }
 
+/// Leichtere Woche (Deload): Vorschlag, Annahme, Pause.
+enum DeloadSettings {
+    static let enabledKey = "training.deloadSuggestions"
+    static let activeUntilKey = "training.deloadUntil"
+    static let lastWeekKey = "training.lastDeloadWeek"
+    static let snoozeKey = "training.deloadSnooze"
+
+    private static func day(_ key: String) -> DayKey? {
+        UserDefaults.standard.string(forKey: key).flatMap(DayKey.init(string:))
+    }
+
+    static var isEnabled: Bool { UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true }
+
+    /// Läuft gerade eine leichtere Woche?
+    static func isActive(today: DayKey = DayKey(.now, calendar: .current)) -> Bool {
+        day(activeUntilKey).map { today <= $0 } ?? false
+    }
+
+    static var lastDeloadWeek: DayKey? { day(lastWeekKey) }
+    static var snoozedUntil: DayKey? { day(snoozeKey) }
+
+    /// Diese Woche (bis Sonntag) leichter trainieren.
+    static func start(today: DayKey = DayKey(.now, calendar: .current), calendar: Calendar = .current) {
+        let week = WeeklyBudget.weekStart(of: today, calendar: calendar)
+        UserDefaults.standard.set(week.adding(days: 6, calendar: calendar).description, forKey: activeUntilKey)
+        UserDefaults.standard.set(week.description, forKey: lastWeekKey)
+    }
+
+    static func stop() {
+        UserDefaults.standard.removeObject(forKey: activeUntilKey)
+    }
+
+    /// „Nicht jetzt“: 2 Wochen Ruhe.
+    static func snooze(today: DayKey = DayKey(.now, calendar: .current), calendar: Calendar = .current) {
+        UserDefaults.standard.set(today.adding(days: 14, calendar: calendar).description, forKey: snoozeKey)
+    }
+
+    /// Vorschlag für heute (nur wenn eingeschaltet und gerade keine leichte Woche läuft).
+    @MainActor
+    static func advice(sessions: [WorkoutSession], plan: WorkoutPlan?, today: DayKey = DayKey(.now, calendar: .current), calendar: Calendar = .current) -> DeloadAdvisor.Reason? {
+        guard isEnabled, !isActive(today: today) else { return nil }
+        var perWeek: [DayKey: Int] = [:]
+        for session in sessions where !session.isRunning {
+            perWeek[WeeklyBudget.weekStart(of: DayKey(session.startedAt, calendar: calendar), calendar: calendar), default: 0] += 1
+        }
+        let weeks = DeloadAdvisor.consecutiveWeeks(
+            sessionsPerWeek: perWeek, currentWeek: WeeklyBudget.weekStart(of: today, calendar: calendar),
+            lastDeloadWeek: lastDeloadWeek, calendar: calendar
+        )
+        var stalled = 0, tracked = 0
+        for planned in plan?.sortedExercises ?? [] {
+            guard let exercise = planned.exercise else { continue }
+            let suggestion = TrainingHistory.suggestion(exercise: exercise, machine: planned.machine, repRange: planned.repRange, targetSets: planned.targetSets)
+            guard suggestion.reason != .firstTime else { continue }
+            tracked += 1
+            if suggestion.isStalled { stalled += 1 }
+        }
+        return DeloadAdvisor.advise(consecutiveWeeks: weeks, stalledExercises: stalled, trackedExercises: tracked, snoozedUntil: snoozedUntil, today: today)
+    }
+}
+
 /// Startet Trainings und legt die vorbefüllten Sätze an.
 @MainActor
 enum WorkoutStarter {
@@ -48,11 +109,13 @@ enum WorkoutStarter {
         let session = WorkoutSession(plan: plan)
         session.restDuration = Double(AppSettings.defaultRestSeconds)
         context.insert(session)
+        // In der leichteren Woche: gleiche Gewichte, etwa 40 % weniger Sätze.
+        let deload = DeloadSettings.isActive()
         for planned in plan?.sortedExercises ?? [] {
             guard let exercise = planned.exercise, !exercise.isArchived else { continue }
             addExercise(
                 exercise, machine: planned.machine, to: session, order: planned.position,
-                targetSets: planned.targetSets, repRange: planned.repRange,
+                targetSets: deload ? DeloadAdvisor.deloadSets(planned.targetSets) : planned.targetSets, repRange: planned.repRange,
                 restSeconds: planned.restSeconds, supersetGroup: planned.supersetGroup, in: context
             )
         }
