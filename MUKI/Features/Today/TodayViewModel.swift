@@ -140,10 +140,24 @@ final class TodayViewModel {
         // Schlaf ist Zusatzinfo: fehlt die Berechtigung, bleibt der Rest trotzdem nutzbar.
         let sleepStart = today.adding(days: -sleepHistoryDays, calendar: calendar).startDate(in: calendar)
         let sleepSegments = (try? await health.sleepSegments(from: sleepStart, to: now)) ?? []
-        let heart = (try? await health.heartSummary(today: today, days: 35, calendar: calendar)) ?? HeartSummary()
-        // Cardio Load: Pulsmessungen der letzten 8 Tage, je Tag ausgewertet.
+        let heartSummary = (try? await health.heartSummary(today: today, days: 35, calendar: calendar)) ?? HeartSummary()
+        // Cardio Load: heute minutengenau, die 7 Tage davor in 5-Minuten-Schritten (zwei kleine statt einer großen Abfrage).
+        let todayStart = today.startDate(in: calendar)
         let loadStart = today.adding(days: -7, calendar: calendar).startDate(in: calendar)
-        let pulseSamples = (try? await health.heartRateSamples(from: loadStart, to: now)) ?? []
+        async let todayPulse = health.heartRateSamples(from: todayStart, to: now)
+        async let earlierPulse = health.heartRateSamples(from: loadStart, to: todayStart)
+        let todayPulseSamples = (try? await todayPulse) ?? []
+        let pulseSamples = ((try? await earlierPulse) ?? []) + todayPulseSamples
+        // Fehlt der Tagesschnitt aus der Einzelabfrage, aus dem Verlauf rechnen.
+        var heart = heartSummary
+        if heart.todayAverage == nil, !todayPulseSamples.isEmpty {
+            let values = todayPulseSamples.map(\.value)
+            heart = HeartSummary(
+                restingByDay: heart.restingByDay, hrvByDay: heart.hrvByDay,
+                todayMin: values.min(), todayAverage: values.reduce(0, +) / Double(values.count), todayMax: values.max(),
+                lastWorkoutAverage: heart.lastWorkoutAverage, todayHourly: heart.todayHourly
+            )
+        }
         let age = profile.age(in: today.year)
         let resting = heart.latestResting?.bpm ?? heart.todayMin.map { min($0, 70) } ?? 60
         var samplesByDay: [DayKey: [MeasuredValue]] = [:]

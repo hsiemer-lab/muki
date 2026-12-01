@@ -107,7 +107,10 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         async let todaySamples = quantitySamples(.heartRate, unit: Self.beatsPerMinute, from: today.startDate(in: calendar), to: end)
         async let recentWorkouts = workouts(from: today.adding(days: -14, calendar: calendar).startDate(in: calendar), to: end)
         async let hourly = hourlyHeartRate(from: today.startDate(in: calendar), to: end)
-        let (restingByDay, hrvByDay, pulse) = try await (resting, hrv, todaySamples)
+        // Einzeln abgesichert: Fehlt z. B. HRV, bleiben Puls und Ruhepuls trotzdem da.
+        let restingByDay = (try? await resting) ?? [:]
+        let hrvByDay = (try? await hrv) ?? [:]
+        let pulse = (try? await todaySamples) ?? []
         let todayHourly = (try? await hourly) ?? []
         let lastWorkout = (try? await recentWorkouts)?.last { $0.averageHeartRate != nil }
         return HeartSummary(
@@ -195,11 +198,13 @@ final class HealthKitService: HealthService, @unchecked Sendable {
     /// Die Statistik-Abfrage zerlegt Serien in ihre Messpunkte, deshalb minutenweise Mittelwerte.
     func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue] {
         let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
+        // Bis zu gut einem Tag minutengenau, längere Zeiträume in 5-Minuten-Schritten (schneller, für Wochenwerte genau genug).
+        let minutes = to.timeIntervalSince(from) > 26 * 3600 ? 5 : 1
         let descriptor = HKStatisticsCollectionQueryDescriptor(
             predicate: .quantitySample(type: HKQuantityType(.heartRate), predicate: predicate),
             options: .discreteAverage,
             anchorDate: Calendar.current.startOfDay(for: from),
-            intervalComponents: DateComponents(minute: 1)
+            intervalComponents: DateComponents(minute: minutes)
         )
         let collection = try await descriptor.result(for: store)
         return collection.statistics().compactMap { statistics in
