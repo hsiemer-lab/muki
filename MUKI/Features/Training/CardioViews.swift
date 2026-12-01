@@ -93,7 +93,7 @@ final class CardioRecorder {
     private var updatesTask: Task<Void, Never>?
     private var serviceSession: CLServiceSession?
     private var backgroundSession: CLBackgroundActivitySession?
-    private var liveActivity: Activity<CardioActivityAttributes>?
+    private var hasLiveActivity = false
     private var lastActivityUpdate: Date = .distantPast
     private let announcer = DistanceAnnouncer()
     private var announces = false
@@ -234,33 +234,46 @@ final class CardioRecorder {
         )
     }
 
+    // Wie beim Pausen-Timer: Activities immer innerhalb des Tasks holen (Activity ist nicht Sendable).
     private func startLiveActivity(_ session: CardioSession) {
-        guard ActivityAuthorizationInfo().areActivitiesEnabled, liveActivity == nil else { return }
-        // Es gibt immer nur eine Ausdauer-Activity.
-        for old in Activity<CardioActivityAttributes>.activities {
-            Task { await old.end(nil, dismissalPolicy: .immediate) }
-        }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled, !hasLiveActivity else { return }
+        hasLiveActivity = true
         let attributes = CardioActivityAttributes(
             title: session.activity.title, systemImage: session.activity.systemImage,
             usesRoute: session.usesRoute, showsSpeed: session.activity.showsSpeed
         )
-        liveActivity = try? Activity.request(attributes: attributes, content: ActivityContent(state: contentState(), staleDate: nil))
+        let content = ActivityContent(state: contentState(), staleDate: nil)
         lastActivityUpdate = .now
+        Task {
+            // Es gibt immer nur eine Ausdauer-Activity.
+            for old in Activity<CardioActivityAttributes>.activities {
+                await old.end(nil, dismissalPolicy: .immediate)
+            }
+            _ = try? Activity.request(attributes: attributes, content: content)
+        }
     }
 
     /// Höchstens alle 10 Sekunden (die Uhr läuft im System selbst weiter).
     private func updateLiveActivity(force: Bool) {
-        guard let liveActivity, force || Date.now.timeIntervalSince(lastActivityUpdate) >= 10 else { return }
+        guard hasLiveActivity, force || Date.now.timeIntervalSince(lastActivityUpdate) >= 10 else { return }
         lastActivityUpdate = .now
-        let content = ActivityContent(state: contentState(), staleDate: nil)
-        Task { await liveActivity.update(content) }
+        let state = contentState()
+        Task {
+            for activity in Activity<CardioActivityAttributes>.activities {
+                await activity.update(ActivityContent(state: state, staleDate: nil))
+            }
+        }
     }
 
     private func endLiveActivity() {
-        guard let liveActivity else { return }
-        let content = ActivityContent(state: contentState(), staleDate: nil)
-        Task { await liveActivity.end(content, dismissalPolicy: .after(.now.addingTimeInterval(15 * 60))) }
-        self.liveActivity = nil
+        guard hasLiveActivity else { return }
+        hasLiveActivity = false
+        let state = contentState()
+        Task {
+            for activity in Activity<CardioActivityAttributes>.activities {
+                await activity.end(ActivityContent(state: state, staleDate: nil), dismissalPolicy: .after(.now.addingTimeInterval(15 * 60)))
+            }
+        }
     }
 
     private func stopLocation() {
