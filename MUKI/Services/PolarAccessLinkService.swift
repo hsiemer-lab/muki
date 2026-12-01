@@ -18,22 +18,36 @@ enum PolarSettings {
     }
 }
 
-/// Übernimmt Client-ID und Secret aus `MUKI/PolarSecrets.plist` in den Keychain.
-/// Die Datei liegt nur lokal auf dem Mac (in .gitignore), landet beim Bauen in der App
-/// und erspart das Abtippen in den Einstellungen. Ohne Datei passiert nichts.
+/// Übernimmt den Polar-Zugang aus `MUKI/PolarSecrets.plist` in den Keychain.
+/// Die Datei schreibt `scripts/polar_connect.py` am Mac (in .gitignore). Sie enthält nur Zugangsschlüssel
+/// und Nutzer-ID – Client-ID und Secret bleiben auf dem Mac. So ist MUKI ohne Anmeldung in der App verbunden.
 enum PolarSecretsImporter {
+    private static let importedKey = "polar.tokenFromFile"
+
     static func importIfPresent(bundle: Bundle = .main) {
-        guard let url = bundle.url(forResource: "PolarSecrets", withExtension: "plist"),
-              let values = NSDictionary(contentsOf: url) as? [String: String],
-              let clientID = values["ClientID"]?.trimmingCharacters(in: .whitespacesAndNewlines), !clientID.isEmpty,
-              let secret = values["ClientSecret"]?.trimmingCharacters(in: .whitespacesAndNewlines), !secret.isEmpty
-        else { return }
-        // Immer die Werte aus der Datei: ein neues Secret gilt nach dem nächsten Bauen sofort.
-        if Keychain.string(PolarSettings.KeychainAccount.clientID) != clientID {
-            Keychain.set(clientID, for: PolarSettings.KeychainAccount.clientID)
-        }
-        if Keychain.string(PolarSettings.KeychainAccount.clientSecret) != secret {
-            Keychain.set(secret, for: PolarSettings.KeychainAccount.clientSecret)
+        let defaults = UserDefaults.standard
+        // Aufräumen: frühere Versionen legten Client-ID und Secret auf dem iPhone ab.
+        Keychain.set(nil, for: PolarSettings.KeychainAccount.clientID)
+        Keychain.set(nil, for: PolarSettings.KeychainAccount.clientSecret)
+
+        let values = bundle.url(forResource: "PolarSecrets", withExtension: "plist")
+            .flatMap { NSDictionary(contentsOf: $0) as? [String: Any] } ?? [:]
+        let token = (values["AccessToken"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let userID = (values["UserID"] as? String) ?? (values["UserID"] as? Int).map { String($0) } ?? ""
+
+        if !token.isEmpty {
+            if Keychain.string(PolarSettings.KeychainAccount.accessToken) != token {
+                Keychain.set(token, for: PolarSettings.KeychainAccount.accessToken)
+                Keychain.set(userID.isEmpty ? nil : userID, for: PolarSettings.KeychainAccount.userID)
+            }
+            defaults.set(true, forKey: importedKey)
+            defaults.set(true, forKey: PolarSettings.connectedKey)
+        } else if defaults.bool(forKey: importedKey) {
+            // Schlüssel wurde am Mac entfernt (--disconnect) → auch hier trennen.
+            Keychain.set(nil, for: PolarSettings.KeychainAccount.accessToken)
+            Keychain.set(nil, for: PolarSettings.KeychainAccount.userID)
+            defaults.set(false, forKey: importedKey)
+            defaults.set(false, forKey: PolarSettings.connectedKey)
         }
     }
 }
@@ -51,7 +65,7 @@ enum PolarError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingCredentials: String(localized: "Die Polar-Zugangsdaten fehlen (PolarSecrets.plist).")
+        case .missingCredentials: String(localized: "Polar ist nicht eingerichtet (scripts/polar_connect.py am Mac ausführen).")
         case .notConnected: String(localized: "Polar ist nicht verbunden.")
         case .http(let status, let path): String(localized: "Polar antwortet mit Fehler \(String(status)) (\(path)).")
         }

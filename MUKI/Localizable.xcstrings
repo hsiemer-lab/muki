@@ -2917,26 +2917,6 @@
         }
       }
     },
-    "Die Polar-Zugangsdaten fehlen (PolarSecrets.plist).": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Polar credentials are missing (PolarSecrets.plist)."
-          }
-        }
-      }
-    },
-    "Die Polar-Zugangsdaten fehlen in dieser App-Version (Datei PolarSecrets.plist im Ordner MUKI). Datei anlegen und die App neu bauen.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Polar credentials are missing in this app build (file PolarSecrets.plist in the MUKI folder). Create the file and rebuild the app."
-          }
-        }
-      }
-    },
     "Die Tagesbilanz ändert sich dadurch nicht – dein Verbrauch kommt weiter aus Apple Health.": {
       "localizations": {
         "en": {
@@ -6630,12 +6610,12 @@
         }
       }
     },
-    "MUKI fragt Polar beim Öffnen von „Heute“ ab. Polar hat neue Werte, sobald deine Polar-Flow-App synchronisiert hat.": {
+    "MUKI fragt Polar im Hintergrund ab, sobald „Heute“ lädt. Neue Werte gibt es, sobald deine Polar-Flow-App synchronisiert hat.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "MUKI asks Polar when you open “Today”. Polar has new values as soon as your Polar Flow app has synced."
+            "value": "MUKI queries Polar in the background whenever “Today” loads. New values arrive once your Polar Flow app has synced."
           }
         }
       }
@@ -7107,16 +7087,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "With Polar AccessLink, MUKI fills the heart rate curve with Polar's 5-minute values where Apple Health has none. If resting heart rate or HRV are missing in Apple Health, they come from Nightly Recharge (night average heart rate and HRV)."
-          }
-        }
-      }
-    },
-    "Mit Polar anmelden": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in with Polar"
           }
         }
       }
@@ -8378,6 +8348,7 @@
         }
       }
     },
+    "Polar": {},
     "Polar Flow gibt an Apple Health nur den Trainingspuls weiter. Über Polar AccessLink holt MUKI zusätzlich deinen Tagespuls (alle 5 Minuten) und Nightly Recharge (HRV, Ø Puls und Atmung der Nacht). Die Daten gehen nur von Polar auf dein iPhone.": {
       "localizations": {
         "en": {
@@ -8398,22 +8369,12 @@
         }
       }
     },
-    "Polar fragt einmal, ob MUKI deine Daten lesen darf. Danach bleibt die Verbindung bestehen.": {
+    "Polar ist nicht eingerichtet (scripts/polar_connect.py am Mac ausführen).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Polar asks once whether MUKI may read your data. After that the connection stays."
-          }
-        }
-      }
-    },
-    "Polar hat die Anmeldung abgelehnt oder du hast sie abgebrochen.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Polar declined the sign-in or you cancelled it."
+            "value": "Polar is not set up (run scripts/polar_connect.py on the Mac)."
           }
         }
       }
@@ -8428,32 +8389,12 @@
         }
       }
     },
-    "Polar trennen": {
+    "Polar wird einmalig am Mac eingerichtet: im Projektordner „python3 scripts/polar_connect.py“ ausführen, danach die App neu bauen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disconnect Polar"
-          }
-        }
-      }
-    },
-    "Polar trennen?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disconnect Polar?"
-          }
-        }
-      }
-    },
-    "Polar verbinden": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connect Polar"
+            "value": "Polar is set up once on the Mac: run “python3 scripts/polar_connect.py” in the project folder, then rebuild the app."
           }
         }
       }
@@ -10417,26 +10358,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trend weight"
-          }
-        }
-      }
-    },
-    "Trennen": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disconnect"
-          }
-        }
-      }
-    },
-    "Trennen widerruft den Zugang bei Polar und löscht den Schlüssel von diesem iPhone.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disconnecting revokes access at Polar and deletes the key from this iPhone."
           }
         }
       }

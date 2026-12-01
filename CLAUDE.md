@@ -419,16 +419,15 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 ## 22. Entscheidungen (Polar AccessLink)
 
 - **Warum:** Polar Flow gibt an Apple Health nur Trainingspuls weiter. Über Polar AccessLink holt MUKI deshalb den Tagespuls (5-Minuten-Werte) und Nightly Recharge. Das ist die erste direkte Hersteller-Schnittstelle und liegt bewusst neben Apple Health, nicht an dessen Stelle.
-- **Zugang (privat):**
-  - Eigener Client unter admin.polaraccesslink.com, Redirect `muki://polar-callback`.
-  - Client-ID und Secret sowie der Zugangsschlüssel liegen nur im Keychain (`Keychain.swift`, nur dieses Gerät).
-  - Die Anmeldung läuft über `webAuthenticationSession` (ephemeral) mit State-Prüfung. `redirect_uri` und `scope` werden nicht mitgeschickt, Polar nimmt die beim Client hinterlegte Redirect-URL. So führt keine abweichende Schreibweise zu Polars Fehlerseite.
-  - In der App gibt es nur „Mit Polar anmelden“, keine Eingabefelder. Client-ID und Secret kommen ausschließlich aus `PolarSecrets.plist`.
+- **Zugang (privat), ohne Anmeldung in der App:**
+  - Einmalig am Mac `python3 scripts/polar_connect.py` ausführen. Das Skript öffnet die Polar-Freigabe im Browser und nimmt den Code über `http://localhost:8765/callback` entgegen (so als Redirect-URL bei admin.polaraccesslink.com eintragen). Dann holt es den Schlüssel, der nicht abläuft, und registriert den Nutzer.
+  - Client-ID und Secret liegen nur in `.polar-client.plist` am Mac. In `MUKI/PolarSecrets.plist` stehen nur `AccessToken`, `UserID` und `MemberID`. Beide Dateien stehen in `.gitignore`.
+  - Die App übernimmt den Schlüssel beim Start in den Keychain und ist verbunden. Es gibt keine Eingabefelder und keine Anmeldung. Die Einstellungen zeigen nur Status und „Daten jetzt abrufen“.
+  - `--disconnect` widerruft den Zugang und entfernt den Schlüssel, nach dem nächsten Bauen ist auch die App getrennt. `--check` ruft testweise den Puls von heute ab.
 - **App Store/TestFlight:** Der Schlüsseltausch ist austauschbar (`PolarTokenExchanging`). Jetzt läuft er direkt mit dem Secret aus dem Keychain, später über einen kleinen Server, der nur das Secret hält.
 - **Zusammenführen** (`PolarAugmentedHealthService` umhüllt `HealthKitService`, Logik in `MUKICore/PolarAccessLink.swift`):
   - Polar-Puls füllt Lücken im Apple-Health-Puls, Apple Health hat im 5-Minuten-Fenster Vorrang.
   - Ruhepuls (Ø Puls der Nacht) und Atemfrequenz füllen nur Tage ohne Apple-Health-Wert.
   - HRV (RMSSD) kommt nur, wenn Apple Health gar keine HRV hat, und ist als „RMSSD, Polar“ gekennzeichnet.
 - **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher, es gibt keinen Server und keine Webhooks.
-- **Trennen:** widerruft bei Polar (`DELETE /v3/users/{id}`) und löscht den Schlüssel. Polar wird als Quelle genannt (Lizenz §3.1.5).
-- **Zugangsdaten ohne Abtippen:** Eine lokale `MUKI/PolarSecrets.plist` (Schlüssel `ClientID`, `ClientSecret`, steht in `.gitignore`) wird beim Bauen mitgenommen und beim Start in den Keychain übernommen. Fehlt die Datei, zeigt die App einen Hinweis. Nach einem neuen Secret genügt es, die Datei zu ändern und neu zu bauen. Die Werte stehen nie im Repo.
+- **Trennen:** über das Skript (`--disconnect`). Polar wird als Quelle genannt (Lizenz §3.1.5).

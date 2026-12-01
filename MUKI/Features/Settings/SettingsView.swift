@@ -150,7 +150,7 @@ struct SettingsView: View {
                 }
                 Section {
                     NavigationLink { PolarSettingsView() } label: {
-                        LabeledContent("Polar verbinden", value: PolarSettings.isConnected ? String(localized: "Verbunden") : String(localized: "Aus"))
+                        LabeledContent("Polar", value: PolarSettings.isConnected ? String(localized: "Verbunden") : String(localized: "Aus"))
                     }
                 } footer: {
                     Text("Tagespuls und Nightly Recharge direkt von Polar (AccessLink).")
