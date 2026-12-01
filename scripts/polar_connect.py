@@ -25,6 +25,7 @@ import json
 import os
 import plistlib
 import secrets
+import socket
 import sys
 import threading
 import urllib.error
@@ -86,29 +87,63 @@ def request(url, method="GET", headers=None, body=None):
 
 
 def wait_for_code(state):
+    """Wartet auf den Rücksprung von Polar – über localhost (IPv4 und IPv6) oder per Einfügen im Terminal."""
     result = {}
+    done = threading.Event()
+
+    def accept(query):
+        if done.is_set():
+            return
+        result.update({k: v[0] for k, v in query.items()})
+        done.set()
 
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
-            query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             if not self.path.startswith("/callback"):
                 self.send_response(404)
                 self.end_headers()
                 return
-            result.update({k: v[0] for k, v in query.items()})
-            ok = "code" in result and result.get("state") == state
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            ok = "code" in query and query.get("state", [""])[0] == state
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
             text = "MUKI ist mit Polar verbunden. Du kannst dieses Fenster schließen." if ok else "Anmeldung fehlgeschlagen – siehe Terminal."
             self.wfile.write(f"<html><body style='font-family:-apple-system;padding:40px'><h2>{text}</h2></body></html>".encode())
-            threading.Thread(target=server.shutdown, daemon=True).start()
+            accept(query)
 
         def log_message(self, *args):
             pass
 
-    server = http.server.HTTPServer(("127.0.0.1", PORT), Handler)
-    server.serve_forever()
+    class IPv6Server(http.server.HTTPServer):
+        address_family = socket.AF_INET6
+
+    servers = []
+    for cls, host in ((http.server.HTTPServer, "127.0.0.1"), (IPv6Server, "::1")):
+        try:
+            server = cls((host, PORT), Handler)
+        except OSError:
+            continue
+        servers.append(server)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    if not servers:
+        print(f"Port {PORT} ist belegt – läuft das Skript noch in einem anderen Fenster?")
+
+    def read_terminal():
+        try:
+            line = input("Falls der Browser nach „OK“ hängen bleibt: Adresse aus der Adresszeile hier einfügen und Enter drücken.\n> ")
+        except EOFError:
+            return
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(line.strip()).query)
+        if "code" in query or "error" in query:
+            accept(query)
+        else:
+            print("In dieser Adresse steht kein Code. Warte weiter auf den Browser …")
+
+    threading.Thread(target=read_terminal, daemon=True).start()
+    done.wait()
+    for server in servers:
+        server.shutdown()
     return result
 
 
