@@ -34,6 +34,8 @@ struct TodaySnapshot: Sendable {
     var pulseMinutesToday: Int = 0
     /// Pulsverlauf heute in 5-Minuten-Schritten (so wie er ist, ohne Schwelle).
     var pulseCurveToday: [MeasuredValue] = []
+    /// Letzter Pulswert der letzten 7 Tage (für den Hinweis, wenn heute noch nichts da ist).
+    var lastPulseDate: Date?
 
     /// Aktivitätsziel (kcal aktiv) für den zweiten Ring; `nil`, solange es keinen Vergleichswert gibt.
     let activityGoalKcal: Double?
@@ -259,6 +261,7 @@ final class TodayViewModel {
             cardioLoadAverage7: cardioLoadAverage7,
             pulseMinutesToday: todaySamples.count,
             pulseCurveToday: PulseCurve.bins(todaySamples),
+            lastPulseDate: pulseSamples.map(\.date).max(),
             activityGoalKcal: ActivityGoal.goal(manual: local.manualActivityGoal, energy: energyDays, today: today, calendar: calendar)
                 .map { local.manualActivityGoal == nil ? $0 * balance.wearableCorrectionFactor : $0 },
             activityGoalIsAutomatic: local.manualActivityGoal == nil,

@@ -10,15 +10,29 @@ struct HeartCard: View {
     var cardioLoadAverage7: Double?
     /// Echter Pulsverlauf heute (5-Minuten-Schritte).
     var pulseCurve: [MeasuredValue] = []
+    /// Letzter Pulswert der letzten 7 Tage; `nil` = MUKI sieht gar keinen Puls.
+    var lastPulseDate: Date?
     let onTap: () -> Void
+
+    /// Erklärt, warum kein Verlauf da ist: noch nicht synchronisiert oder kein Lesezugriff.
+    private var missingPulseHint: some View {
+        Group {
+            if let last = lastPulseDate {
+                Label("Heute noch kein Puls in Apple Health, der letzte ist von \(last.formatted(.dateTime.weekday(.abbreviated).hour().minute().locale(Fmt.locale))). Öffne kurz \(AppSettings.tracker.companionApp), dann synchronisiert dein Tracker.", systemImage: "arrow.triangle.2.circlepath")
+            } else {
+                Label("MUKI sieht in den letzten 7 Tagen keinen Puls. Steht er in der Health-App, fehlt der Lesezugriff: iPhone-Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → „Herzfrequenz“ einschalten.", systemImage: "lock.open")
+            }
+        }
+        .foregroundStyle(.secondary)
+        .fixedSize(horizontal: false, vertical: true)
+    }
 
     var body: some View {
         Card(action: onTap) {
             VStack(alignment: .leading, spacing: 10) {
                 CardHeader(title: String(localized: "Herz"), systemImage: "heart")
                 if heart.isEmpty && cardioLoad == nil {
-                    Text("Keine Pulsdaten in Apple Health. Viele Tracker übertragen den Puls nur während des Trainings.")
-                        .font(.callout).foregroundStyle(.secondary)
+                    missingPulseHint.font(.callout)
                 } else {
                     HStack(alignment: .top, spacing: Theme.spacing) {
                         averageValue.frame(maxWidth: .infinity, alignment: .leading)
@@ -27,9 +41,7 @@ struct HeartCard: View {
                     if pulseCurve.count >= 2 || heart.todayHourly.count >= 2 {
                         HeartDayChart(heart: heart, curve: pulseCurve).frame(height: 130)
                     } else if heart.todayAverage == nil {
-                        Label("Heute noch keine Pulsdaten in Apple Health. Öffne kurz \(AppSettings.tracker.companionApp), dann synchronisiert dein Tracker.", systemImage: "arrow.triangle.2.circlepath")
-                            .font(.footnote).foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
+                        missingPulseHint.font(.footnote)
                     }
                     details
                     if let note = trendNote {

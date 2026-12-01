@@ -5247,12 +5247,12 @@
         }
       }
     },
-    "Heute noch keine Pulsdaten in Apple Health. Öffne kurz %@, dann synchronisiert dein Tracker.": {
+    "Heute noch kein Puls in Apple Health, der letzte ist von %@. Öffne kurz %@, dann synchronisiert dein Tracker.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No heart-rate data in Apple Health yet today. Briefly open %@ so your tracker syncs."
+            "value": "No heart rate in Apple Health today yet, the last one is from %@. Briefly open %@ so your tracker syncs."
           }
         }
       }
@@ -5918,16 +5918,6 @@
         }
       }
     },
-    "Keine Pulsdaten in Apple Health. Viele Tracker übertragen den Puls nur während des Trainings.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No heart rate data in Apple Health. Many trackers only transfer heart rate during workouts."
-          }
-        }
-      }
-    },
     "Keine Sätze": {
       "localizations": {
         "en": {
@@ -6566,6 +6556,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "MUKI suggests the plans in order. To reorder, tap “Edit” and drag."
+          }
+        }
+      }
+    },
+    "MUKI sieht in den letzten 7 Tagen keinen Puls. Steht er in der Health-App, fehlt der Lesezugriff: iPhone-Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → „Herzfrequenz“ einschalten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI sees no heart rate in the last 7 days. If the Health app shows it, read access is missing: iPhone Settings → Apps → Health → Data Access & Devices → MUKI → turn on “Heart Rate”."
           }
         }
       }

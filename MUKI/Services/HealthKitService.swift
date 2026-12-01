@@ -207,10 +207,27 @@ final class HealthKitService: HealthService, @unchecked Sendable {
             intervalComponents: DateComponents(minute: minutes)
         )
         let collection = try await descriptor.result(for: store)
-        return collection.statistics().compactMap { statistics in
+        let values = collection.statistics().compactMap { statistics in
             statistics.averageQuantity().map {
                 MeasuredValue(date: statistics.startDate, value: $0.doubleValue(for: Self.beatsPerMinute))
             }
+        }
+        if !values.isEmpty { return values }
+        // Ersatzweg: einzelne Messungen lesen und selbst in Zeitschritte mitteln.
+        let raw = HKSampleQueryDescriptor(
+            predicates: [.quantitySample(type: HKQuantityType(.heartRate), predicate: predicate)],
+            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        )
+        let samples = try await raw.result(for: store)
+        let step = Double(minutes * 60)
+        var buckets: [Date: [Double]] = [:]
+        for sample in samples {
+            let start = Date(timeIntervalSince1970: (sample.startDate.timeIntervalSince1970 / step).rounded(.down) * step)
+            buckets[start, default: []].append(sample.quantity.doubleValue(for: Self.beatsPerMinute))
+        }
+        return buckets.keys.sorted().map { key in
+            let list = buckets[key] ?? []
+            return MeasuredValue(date: key, value: list.reduce(0, +) / Double(list.count))
         }
     }
 
@@ -434,8 +451,10 @@ final class HealthKitService: HealthService, @unchecked Sendable {
     }
 
     func changes() -> AsyncStream<Void> {
-        AsyncStream { continuation in
-            let queries = Self.observedTypes.map { type in
+        // Nur den neuesten Hinweis puffern: viele Änderungen hintereinander = ein Neuladen.
+        AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
+            // Puls nur im Vordergrund beobachten (keine Hintergrund-Zustellung, spart Akku).
+            let queries = (Self.observedTypes + [HKQuantityType(.heartRate)]).map { type in
                 HKObserverQuery(sampleType: type, predicate: nil) { _, completionHandler, _ in
                     continuation.yield(())
                     completionHandler()
