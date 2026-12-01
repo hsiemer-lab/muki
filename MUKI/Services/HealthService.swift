@@ -69,6 +69,8 @@ struct BloodPressureReading: Sendable, Equatable {
 struct HeartHealthData: Sendable {
     var restingByDay: [DayKey: Double] = [:]
     var hrvByDay: [DayKey: Double] = [:]
+    /// HRV aus Polar Nightly Recharge (RMSSD) statt Apple Health (SDNN).
+    var hrvIsRMSSD = false
     /// Ø Puls beim Gehen (Apple Watch).
     var walkingByDay: [DayKey: Double] = [:]
     /// Atemfrequenz (meist im Schlaf gemessen).

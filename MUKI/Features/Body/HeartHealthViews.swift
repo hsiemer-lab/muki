@@ -104,7 +104,9 @@ enum HeartHealthBuilder {
                     notes: [
                         String(localized: "HRV ist sehr individuell und hängt stark von Alter und Gerät ab. Allgemeine Grenzwerte gibt es nicht – MUKI vergleicht nur mit deinem eigenen Schnitt der letzten Wochen."),
                         String(localized: "Niedrige HRV hängt in Studien mit höherem Herz-Kreislauf-Risiko zusammen; kurzfristig sinkt sie nach hartem Training, Alkohol, wenig Schlaf oder Stress."),
-                        String(localized: "Apple Health speichert SDNN aus kurzen Messungen – Werte anderer Apps (RMSSD) sind nicht direkt vergleichbar."),
+                        data.hrvIsRMSSD
+                            ? String(localized: "Diese Werte kommen aus Polar Nightly Recharge (RMSSD, Ø der Nacht). Sie sind nicht direkt mit SDNN-Werten aus Apple Health vergleichbar.")
+                            : String(localized: "Apple Health speichert SDNN aus kurzen Messungen – Werte anderer Apps (RMSSD) sind nicht direkt vergleichbar."),
                     ],
                     source: String(localized: "Hillebrand S. et al., Europace 2013")
                 )

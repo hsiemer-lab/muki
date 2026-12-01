@@ -18,9 +18,11 @@ struct HeartCard: View {
     /// noch nicht synchronisiert oder kein Lesezugriff.
     private var missingPulseHint: some View {
         let tracker = AppSettings.tracker
+        // Mit Polar AccessLink kommt der Tagespuls direkt von Polar.
+        let sharing: FitnessTracker.PulseSharing = PolarSettings.isConnected ? .continuous : tracker.pulseSharing
         let lastText = lastPulseDate?.formatted(.dateTime.weekday(.abbreviated).hour().minute().locale(Fmt.locale))
         return Group {
-            switch tracker.pulseSharing {
+            switch sharing {
             case .workoutsOnly:
                 if tracker == .whoop {
                     Label("WHOOP gibt den Puls nur aus Trainings und Schlaf an Apple Health weiter, nicht den Tagesverlauf. Nach dem nächsten Training oder der nächsten Nacht erscheint er hier. Trägst du zusätzlich eine Apple Watch, liefert sie den Verlauf.", systemImage: "info.circle")
@@ -154,7 +156,7 @@ struct HeartCard: View {
             rows.append(.init(label: String(localized: "Ruhepuls (\(Fmt.date(resting.day.startDate(in: .current))))"), value: "\(Fmt.number(resting.bpm)) bpm", emphasized: true))
         }
         if let hrv = heart.latestHRV {
-            rows.append(.init(label: String(localized: "HRV (SDNN)"), value: "\(Fmt.number(hrv.ms)) ms"))
+            rows.append(.init(label: heart.hrvIsRMSSD ? String(localized: "HRV (RMSSD, Polar)") : String(localized: "HRV (SDNN)"), value: "\(Fmt.number(hrv.ms)) ms"))
         }
         if let low = heart.todayMin, let average = heart.todayAverage, let high = heart.todayMax {
             rows.append(.init(label: String(localized: "Puls heute (min/Ø/max)"), value: "\(Fmt.number(low)) / \(Fmt.number(average)) / \(Fmt.number(high))"))
@@ -176,10 +178,14 @@ struct HeartCard: View {
                 String(localized: "Ruhepuls: MUKI vergleicht die letzten 3 Tage mit deinem eigenen Mittel der 30 Tage davor. Ab 5 Schlägen mehr gibt es einen freundlichen Hinweis – das ist kein Befund, nur ein Blick auf deinen Trend."),
                 String(localized: "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Jede Minute über deinem Ruhepuls zählt mit – je höher der Puls, desto stärker. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen."),
                 String(localized: "HRV (Herzfrequenzvariabilität) schwankt stark von Tag zu Tag und zwischen Menschen. Aussagekräftig ist nur dein eigener Verlauf."),
-                String(localized: "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV."),
+                PolarSettings.isConnected
+                    ? String(localized: "Mit Polar AccessLink ergänzt MUKI den Pulsverlauf um Polars 5-Minuten-Werte, wo Apple Health nichts hat. Fehlen Ruhepuls oder HRV in Apple Health, kommen sie aus Nightly Recharge (Ø Puls und HRV der Nacht).")
+                    : String(localized: "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV."),
                 String(localized: "MUKI stellt keine Diagnose. Bei Beschwerden bitte ärztlich abklären lassen."),
             ],
-            source: String(localized: "Apple Health (\(AppSettings.tracker.displayName))")
+            source: PolarSettings.isConnected
+                ? String(localized: "Apple Health (\(AppSettings.tracker.displayName)) und Polar AccessLink (Polar Flow)")
+                : String(localized: "Apple Health (\(AppSettings.tracker.displayName))")
         )
     }
 }

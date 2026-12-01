@@ -415,3 +415,18 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - **Aktionen:** Getränk und Satz laufen auf dem iPhone durch die gleiche Logik (Pause, Supersatz-Reihenfolge, Live Activity).
   - **Ohne MUKICore** auf der Uhr: nur Foundation/SwiftUI. Werte von einem anderen Tag werden nicht gezeigt.
 - **Puls je Tracker:** `FitnessTracker.pulseSharing` hält fest, was ein Gerät an Apple Health gibt: durchgehend (Apple Watch, Garmin, Withings), nur Training (Polar; WHOOP zusätzlich Schlaf), teilweise (Oura) oder gar nicht (Fitbit, Samsung). Fehlt heute der Puls, erklärt die Herz-Karte das passend zum Gerät. Den Hinweis auf fehlenden Lesezugriff zeigt sie nur bei Geräten mit durchgehendem Puls oder unbekanntem Gerät. Puls-Änderungen laden „Heute“ im Vordergrund neu. Details in RESEARCH.md §22.
+
+## 22. Entscheidungen (Polar AccessLink)
+
+- **Warum:** Polar Flow gibt an Apple Health nur Trainingspuls weiter. Über Polar AccessLink holt MUKI deshalb den Tagespuls (5-Minuten-Werte) und Nightly Recharge. Das ist die erste direkte Hersteller-Schnittstelle und liegt bewusst neben Apple Health, nicht an dessen Stelle.
+- **Zugang (privat):**
+  - Eigener Client unter admin.polaraccesslink.com, Redirect `muki://polar-callback`.
+  - Client-ID und Secret sowie der Zugangsschlüssel liegen nur im Keychain (`Keychain.swift`, nur dieses Gerät).
+  - Die Anmeldung läuft über `webAuthenticationSession` (ephemeral) mit State-Prüfung.
+- **App Store/TestFlight:** Der Schlüsseltausch ist austauschbar (`PolarTokenExchanging`). Jetzt läuft er direkt mit dem Secret aus dem Keychain, später über einen kleinen Server, der nur das Secret hält.
+- **Zusammenführen** (`PolarAugmentedHealthService` umhüllt `HealthKitService`, Logik in `MUKICore/PolarAccessLink.swift`):
+  - Polar-Puls füllt Lücken im Apple-Health-Puls, Apple Health hat im 5-Minuten-Fenster Vorrang.
+  - Ruhepuls (Ø Puls der Nacht) und Atemfrequenz füllen nur Tage ohne Apple-Health-Wert.
+  - HRV (RMSSD) kommt nur, wenn Apple Health gar keine HRV hat, und ist als „RMSSD, Polar“ gekennzeichnet.
+- **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher, es gibt keinen Server und keine Webhooks.
+- **Trennen:** widerruft bei Polar (`DELETE /v3/users/{id}`) und löscht den Schlüssel. Polar wird als Quelle genannt (Lizenz §3.1.5).

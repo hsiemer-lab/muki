@@ -154,11 +154,9 @@ final class TodayViewModel {
         var heart = heartSummary
         if heart.todayAverage == nil, !todayPulseSamples.isEmpty {
             let values = todayPulseSamples.map(\.value)
-            heart = HeartSummary(
-                restingByDay: heart.restingByDay, hrvByDay: heart.hrvByDay,
-                todayMin: values.min(), todayAverage: values.reduce(0, +) / Double(values.count), todayMax: values.max(),
-                lastWorkoutAverage: heart.lastWorkoutAverage, todayHourly: heart.todayHourly
-            )
+            heart.todayMin = values.min()
+            heart.todayAverage = values.reduce(0, +) / Double(values.count)
+            heart.todayMax = values.max()
         }
         let age = profile.age(in: today.year)
         let resting = heart.latestResting?.bpm ?? heart.todayMin.map { min($0, 70) } ?? 60

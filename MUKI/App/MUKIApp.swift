@@ -22,7 +22,8 @@ struct MUKIApp: App {
         trainingAI = MockTrainingAI()
         #else
         let healthKit = HealthKitService()
-        health = healthKit
+        // Apple Health plus (falls verbunden) Polar AccessLink für Tagespuls und Nightly Recharge.
+        health = PolarAugmentedHealthService(base: healthKit, polar: .shared)
         // Guten-Morgen-Mitteilung: Apple Health weckt MUKI, wenn neue Schlafdaten da sind.
         healthKit.startSleepObserver { await MorningNotifier.handleSleepUpdate(health: healthKit) }
         foodAI = OnDeviceFoodAI()

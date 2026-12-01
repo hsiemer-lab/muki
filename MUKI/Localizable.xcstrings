@@ -1364,6 +1364,16 @@
     },
     "Apple Health": {},
     "Apple Health (%@)": {},
+    "Apple Health (%@) und Polar AccessLink (Polar Flow)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Health (%@) and Polar AccessLink (Polar Flow)"
+          }
+        }
+      }
+    },
     "Apple Health ist auf diesem Gerät nicht verfügbar.": {
       "localizations": {
         "en": {
@@ -1520,6 +1530,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warm-up (optional)"
+          }
+        }
+      }
+    },
+    "Aus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
           }
         }
       }
@@ -2006,6 +2026,16 @@
         }
       }
     },
+    "Bitte zuerst Client-ID und Client Secret eintragen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please enter the client ID and client secret first."
+          }
+        }
+      }
+    },
     "Bizeps": {
       "localizations": {
         "en": {
@@ -2096,13 +2126,42 @@
         }
       }
     },
-    "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Jede Minute über deinem Ruhepuls zählt mit – je höher der Puls, desto stärker. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen.": {},
+    "Cardio Load: Herz-Kreislauf-Belastung nach dem TRIMP-Verfahren (Banister), wie Polar es nutzt – Minuten × Anteil der Herzfrequenz-Reserve × Gewichtung, die mit dem Puls stark steigt. Jede Minute über deinem Ruhepuls zählt mit – je höher der Puls, desto stärker. Maximalpuls geschätzt mit 208 − 0,7 × Alter (Tanaka). MUKI rechnet selbst aus deinen Pulsdaten, deshalb können die Werte von der Polar-App abweichen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cardio load: cardiovascular strain using the TRIMP method (Banister), as Polar uses it – minutes × share of heart rate reserve × a weighting that rises steeply with heart rate. Every minute above your resting heart rate counts – the higher the heart rate, the more. Maximum heart rate estimated as 208 − 0.7 × age (Tanaka). MUKI calculates it from your heart rate data, so values may differ from the Polar app."
+          }
+        }
+      }
+    },
     "Cardio-Fitness (VO₂max)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Cardio fitness (VO₂max)"
+          }
+        }
+      }
+    },
+    "Client-ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client ID"
+          }
+        }
+      }
+    },
+    "Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The client ID and secret are stored only in this iPhone's keychain, not in backups or exports."
           }
         }
       }
@@ -2338,12 +2397,32 @@
         }
       }
     },
+    "Daten jetzt abrufen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetch data now"
+          }
+        }
+      }
+    },
     "Daten konnten nicht geladen werden": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Data couldn't be loaded"
+          }
+        }
+      }
+    },
+    "Daten: Polar Flow über Polar AccessLink.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data: Polar Flow via Polar AccessLink."
           }
         }
       }
@@ -2938,6 +3017,16 @@
         }
       }
     },
+    "Diese Werte kommen aus Polar Nightly Recharge (RMSSD, Ø der Nacht). Sie sind nicht direkt mit SDNN-Werten aus Apple Health vergleichbar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These values come from Polar Nightly Recharge (RMSSD, night average). They are not directly comparable with SDNN values from Apple Health."
+          }
+        }
+      }
+    },
     "Diese Woche": {
       "localizations": {
         "en": {
@@ -3375,6 +3464,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Once a day when you open it, MUKI backs up your database and settings to this folder and keeps the last 14 days. Tip: choose a folder in iCloud Drive in the Files app – then the backup is stored outside your iPhone too."
+          }
+        }
+      }
+    },
+    "Einmalig: eigenen Zugang anlegen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One time: create your own access"
           }
         }
       }
@@ -4986,6 +5085,7 @@
         }
       }
     },
+    "HRV (RMSSD, Polar)": {},
     "HRV (SDNN)": {},
     "HRV ist sehr individuell und hängt stark von Alter und Gerät ab. Allgemeine Grenzwerte gibt es nicht – MUKI vergleicht nur mit deinem eigenen Schnitt der letzten Wochen.": {
       "localizations": {
@@ -6019,6 +6119,26 @@
         }
       }
     },
+    "Kopiere Client-ID und Client Secret hierher und tippe auf „Mit Polar anmelden“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the client ID and client secret here and tap “Sign in with Polar”."
+          }
+        }
+      }
+    },
+    "Kopieren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
     "Korrekturfaktor": {
       "localizations": {
         "en": {
@@ -6339,6 +6459,16 @@
         }
       }
     },
+    "Lege einen neuen Client an. Name z. B. „MUKI privat“.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a new client, e.g. named “MUKI private”."
+          }
+        }
+      }
+    },
     "Leicht": {
       "localizations": {
         "en": {
@@ -6546,6 +6676,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "MUKI doesn't replace medical or nutritional advice."
+          }
+        }
+      }
+    },
+    "MUKI fragt Polar beim Öffnen von „Heute“ ab. Polar hat neue Werte, sobald deine Polar-Flow-App synchronisiert hat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI asks Polar when you open “Today”. Polar has new values as soon as your Polar Flow app has synced."
           }
         }
       }
@@ -7007,6 +7147,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "With map, distance and pace. The route stays on your iPhone (and in Apple Health if MUKI saves the workout there)."
+          }
+        }
+      }
+    },
+    "Mit Polar AccessLink ergänzt MUKI den Pulsverlauf um Polars 5-Minuten-Werte, wo Apple Health nichts hat. Fehlen Ruhepuls oder HRV in Apple Health, kommen sie aus Nightly Recharge (Ø Puls und HRV der Nacht).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Polar AccessLink, MUKI fills the heart rate curve with Polar's 5-minute values where Apple Health has none. If resting heart rate or HRV are missing in Apple Health, they come from Nightly Recharge (night average heart rate and HRV)."
+          }
+        }
+      }
+    },
+    "Mit Polar anmelden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Polar"
           }
         }
       }
@@ -7498,6 +7658,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not now"
+          }
+        }
+      }
+    },
+    "Nicht verbunden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
           }
         }
       }
@@ -8258,6 +8428,76 @@
         }
       }
     },
+    "Polar Flow gibt an Apple Health nur den Trainingspuls weiter. Über Polar AccessLink holt MUKI zusätzlich deinen Tagespuls (alle 5 Minuten) und Nightly Recharge (HRV, Ø Puls und Atmung der Nacht). Die Daten gehen nur von Polar auf dein iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar Flow only passes workout heart rate to Apple Health. Via Polar AccessLink, MUKI also fetches your all-day heart rate (every 5 minutes) and Nightly Recharge (HRV, night average heart rate and breathing). Data only travels from Polar to your iPhone."
+          }
+        }
+      }
+    },
+    "Polar antwortet mit Fehler %@ (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar responded with error %@ (%@)."
+          }
+        }
+      }
+    },
+    "Polar hat die Anmeldung abgelehnt oder du hast sie abgebrochen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar declined the sign-in or you cancelled it."
+          }
+        }
+      }
+    },
+    "Polar ist nicht verbunden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar is not connected."
+          }
+        }
+      }
+    },
+    "Polar trennen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect Polar"
+          }
+        }
+      }
+    },
+    "Polar trennen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect Polar?"
+          }
+        }
+      }
+    },
+    "Polar verbinden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Polar"
+          }
+        }
+      }
+    },
     "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV.": {
       "localizations": {
         "en": {
@@ -8434,6 +8674,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heart rate today (min/avg/max)"
+          }
+        }
+      }
+    },
+    "Puls heute: %@ Werte · letzte 7 Tage: %@ Werte · Nightly Recharge: %@ Nächte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate today: %@ values · last 7 days: %@ values · Nightly Recharge: %@ nights"
           }
         }
       }
@@ -9798,6 +10048,16 @@
         }
       }
     },
+    "Tagespuls und Nightly Recharge direkt von Polar (AccessLink).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All-day heart rate and Nightly Recharge directly from Polar (AccessLink)."
+          }
+        }
+      }
+    },
     "Tagessumme": {
       "localizations": {
         "en": {
@@ -9964,6 +10224,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap to add one. Long-press to undo."
+          }
+        }
+      }
+    },
+    "Trage als Redirect-URL genau diese Adresse ein:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter exactly this address as the redirect URL:"
           }
         }
       }
@@ -10201,6 +10471,26 @@
         }
       }
     },
+    "Trennen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        }
+      }
+    },
+    "Trennen widerruft den Zugang bei Polar und löscht den Schlüssel von diesem iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnecting revokes access at Polar and deletes the key from this iPhone."
+          }
+        }
+      }
+    },
     "Trizeps": {
       "localizations": {
         "en": {
@@ -10398,6 +10688,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Energy, BMR, steps and workouts (fitness tracker)"
+          }
+        }
+      }
+    },
+    "Verbunden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
           }
         }
       }
@@ -11625,6 +11925,16 @@
         }
       }
     },
+    "Zugangsdaten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credentials"
+          }
+        }
+      }
+    },
     "Zugkraft (Latzug, Klimmzug) überträgt sich auf den Armzug, Sprünge auf Start und Wende. Außenrotation und Face Pulls beugen der typischen Schwimmer-Schulter vor.": {
       "localizations": {
         "en": {
@@ -11851,6 +12161,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fast"
+          }
+        }
+      }
+    },
+    "admin.polaraccesslink.com öffnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open admin.polaraccesslink.com"
           }
         }
       }
@@ -12258,6 +12578,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "See a doctor"
+          }
+        }
+      }
+    },
+    "Öffne admin.polaraccesslink.com und melde dich mit deinem Polar-Konto an.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open admin.polaraccesslink.com and sign in with your Polar account."
           }
         }
       }

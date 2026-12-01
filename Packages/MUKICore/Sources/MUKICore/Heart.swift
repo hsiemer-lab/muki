@@ -15,6 +15,8 @@ public struct HeartSummary: Sendable, Equatable {
     public var lastWorkoutAverage: Double?
     /// Puls heute je Stunde (Durchschnitt und Spitze), älteste zuerst.
     public var todayHourly: [HourlyHeartRate]
+    /// HRV stammt aus Polar Nightly Recharge (RMSSD) statt aus Apple Health (SDNN).
+    public var hrvIsRMSSD = false
 
     public init(
         restingByDay: [DayKey: Double] = [:], hrvByDay: [DayKey: Double] = [:],

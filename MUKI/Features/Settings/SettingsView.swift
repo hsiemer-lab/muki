@@ -149,6 +149,13 @@ struct SettingsView: View {
                     NavigationLink("Daten heute prüfen") { HealthDiagnosticsView() }
                 }
                 Section {
+                    NavigationLink { PolarSettingsView() } label: {
+                        LabeledContent("Polar verbinden", value: PolarSettings.isConnected ? String(localized: "Verbunden") : String(localized: "Aus"))
+                    }
+                } footer: {
+                    Text("Tagespuls und Nightly Recharge direkt von Polar (AccessLink).")
+                }
+                Section {
                     Text("MUKI ersetzt keine ärztliche oder ernährungsmedizinische Beratung.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
