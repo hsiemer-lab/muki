@@ -17,7 +17,10 @@ struct HeartCard: View {
     /// Erklärt, warum kein Verlauf da ist: noch nicht synchronisiert oder kein Lesezugriff.
     private var missingPulseHint: some View {
         Group {
-            if let last = lastPulseDate {
+            if AppSettings.tracker == .polar {
+                // Polar Flow gibt nur den Trainingspuls an Apple Health weiter, nicht den Tagesverlauf.
+                Label("Polar Flow gibt den Puls nur aus Trainings an Apple Health weiter, nicht den Tagesverlauf aus der Polar-App. Nach deinem nächsten Training erscheint er hier.", systemImage: "info.circle")
+            } else if let last = lastPulseDate {
                 Label("Heute noch kein Puls in Apple Health, der letzte ist von \(last.formatted(.dateTime.weekday(.abbreviated).hour().minute().locale(Fmt.locale))). Öffne kurz \(AppSettings.tracker.companionApp), dann synchronisiert dein Tracker.", systemImage: "arrow.triangle.2.circlepath")
             } else {
                 Label("MUKI sieht in den letzten 7 Tagen keinen Puls. Steht er in der Health-App, fehlt der Lesezugriff: iPhone-Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → „Herzfrequenz“ einschalten.", systemImage: "lock.open")

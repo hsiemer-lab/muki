@@ -8218,6 +8218,16 @@
         }
       }
     },
+    "Polar Flow gibt den Puls nur aus Trainings an Apple Health weiter, nicht den Tagesverlauf aus der Polar-App. Nach deinem nächsten Training erscheint er hier.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar Flow only passes heart rate from workouts to Apple Health, not the all-day curve from the Polar app. It will appear here after your next workout."
+          }
+        }
+      }
+    },
     "Polar überträgt je nach Gerät den Puls oft nur während des Trainings. Dann fehlen Ruhepuls und HRV.": {
       "localizations": {
         "en": {
