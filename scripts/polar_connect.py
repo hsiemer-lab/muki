@@ -13,6 +13,7 @@ Aufruf (im Projektordner):
   python3 scripts/polar_connect.py               # verbinden
   python3 scripts/polar_connect.py --disconnect  # Zugang bei Polar widerrufen und Schlüssel entfernen
   python3 scripts/polar_connect.py --check       # Puls von heute testweise abrufen
+  python3 scripts/polar_connect.py --with-redirect  # redirect_uri und scope ausdrücklich mitschicken
 
 Nur Python-Standardbibliothek, keine Abhängigkeiten.
 """
@@ -40,6 +41,7 @@ REDIRECT = f"http://localhost:{PORT}/callback"
 AUTH_URL = "https://flow.polar.com/oauth2/authorization"
 TOKEN_URL = "https://polarremote.com/v2/oauth2/token"
 API = "https://www.polaraccesslink.com/v3"
+SEND_REDIRECT = "--with-redirect" in sys.argv
 
 
 def load(path):
@@ -113,10 +115,13 @@ def wait_for_code(state):
 def connect():
     client_id, client_secret = client_credentials()
     state = secrets.token_urlsafe(16)
-    url = AUTH_URL + "?" + urllib.parse.urlencode({
-        "response_type": "code", "client_id": client_id, "redirect_uri": REDIRECT,
-        "scope": "accesslink.read_all", "state": state,
-    })
+    # Standard: ohne redirect_uri/scope – Polar nimmt die beim Client hinterlegte Redirect-URL.
+    # Eine minimal abweichende Schreibweise führt sonst zu Polars Seite „Hoppla, es ist irgendwo ein Fehler aufgetreten“.
+    params = {"response_type": "code", "client_id": client_id, "state": state}
+    if SEND_REDIRECT:
+        params.update({"redirect_uri": REDIRECT, "scope": "accesslink.read_all"})
+    url = AUTH_URL + "?" + urllib.parse.urlencode(params)
+    print(f"Bei admin.polaraccesslink.com muss als Redirect-URL genau {REDIRECT} stehen.")
     print("Der Browser öffnet die Polar-Freigabe. Melde dich an und erlaube den Zugriff …")
     print(f"(Falls nichts passiert, diese Adresse öffnen: {url})")
     webbrowser.open(url)
@@ -131,7 +136,9 @@ def connect():
         "Authorization": f"Basic {basic}",
         "Content-Type": "application/x-www-form-urlencoded",
         "Accept": "application/json;charset=UTF-8",
-    }, urllib.parse.urlencode({"grant_type": "authorization_code", "code": result["code"], "redirect_uri": REDIRECT}).encode())
+    }, urllib.parse.urlencode(
+        {"grant_type": "authorization_code", "code": result["code"], **({"redirect_uri": REDIRECT} if SEND_REDIRECT else {})}
+    ).encode())
     if status != 200:
         sys.exit(f"Schlüsseltausch fehlgeschlagen ({status}): {body.decode(errors='replace')[:300]}")
     token = json.loads(body)
