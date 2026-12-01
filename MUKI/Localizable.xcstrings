@@ -397,6 +397,16 @@
     "%@, %@": {
       "shouldTranslate": false
     },
+    "%@, davon %@ darüber": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, of which %@ above"
+          }
+        }
+      }
+    },
     "%@: %@": {
       "shouldTranslate": false
     },
@@ -6860,6 +6870,16 @@
         }
       }
     },
+    "Minuten mit Pulsdaten heute": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes with heart-rate data today"
+          }
+        }
+      }
+    },
     "Mit KI schätzen": {
       "localizations": {
         "en": {
@@ -11620,6 +11640,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Count half in weekly volume."
+          }
+        }
+      }
+    },
+    "Zählt ab Puls": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts from heart rate"
           }
         }
       }

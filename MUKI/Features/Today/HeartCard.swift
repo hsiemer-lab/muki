@@ -104,7 +104,7 @@ struct HeartCard: View {
         }
     }
 
-    static func explanation(_ heart: HeartSummary, cardioLoad: Double? = nil, cardioLoadAverage7: Double? = nil) -> Explanation {
+    static func explanation(_ heart: HeartSummary, cardioLoad: Double? = nil, cardioLoadAverage7: Double? = nil, pulseMinutes: Int? = nil, minutesAboveThreshold: Int? = nil, thresholdBpm: Double? = nil) -> Explanation {
         var rows: [Explanation.Row] = []
         if let resting = heart.latestResting {
             rows.append(.init(label: String(localized: "Ruhepuls (\(Fmt.date(resting.day.startDate(in: .current))))"), value: "\(Fmt.number(resting.bpm)) bpm", emphasized: true))
@@ -120,6 +120,12 @@ struct HeartCard: View {
         }
         if let cardioLoadAverage7 {
             rows.append(.init(label: String(localized: "Cardio Load Ø 7 Tage"), value: Fmt.number(cardioLoadAverage7)))
+        }
+        if let thresholdBpm {
+            rows.append(.init(label: String(localized: "Zählt ab Puls"), value: "\(Fmt.number(thresholdBpm)) bpm"))
+        }
+        if let pulseMinutes {
+            rows.append(.init(label: String(localized: "Minuten mit Pulsdaten heute"), value: String(localized: "\(String(pulseMinutes)), davon \(String(minutesAboveThreshold ?? 0)) darüber")))
         }
         return Explanation(
             title: String(localized: "Herz"),

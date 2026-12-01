@@ -190,14 +190,22 @@ final class HealthKitService: HealthService, @unchecked Sendable {
         return try await descriptor.result(for: store).map(\.startDate)
     }
 
+    /// Puls als Minuten-Mittel. Viele Tracker (z. B. Polar) speichern Serien: ein Sample über eine längere
+    /// Zeit mit vielen Messpunkten. Dessen `quantity` ist nur ein Wert – Spitzen im Training gingen verloren.
+    /// Die Statistik-Abfrage zerlegt Serien in ihre Messpunkte, deshalb minutenweise Mittelwerte.
     func heartRateSamples(from: Date, to: Date) async throws -> [MeasuredValue] {
         let predicate = HKQuery.predicateForSamples(withStart: from, end: to)
-        let descriptor = HKSampleQueryDescriptor(
-            predicates: [.quantitySample(type: HKQuantityType(.heartRate), predicate: predicate)],
-            sortDescriptors: [SortDescriptor(\.startDate, order: .forward)]
+        let descriptor = HKStatisticsCollectionQueryDescriptor(
+            predicate: .quantitySample(type: HKQuantityType(.heartRate), predicate: predicate),
+            options: .discreteAverage,
+            anchorDate: Calendar.current.startOfDay(for: from),
+            intervalComponents: DateComponents(minute: 1)
         )
-        return try await descriptor.result(for: store).map {
-            MeasuredValue(date: $0.startDate, value: $0.quantity.doubleValue(for: Self.beatsPerMinute))
+        let collection = try await descriptor.result(for: store)
+        return collection.statistics().compactMap { statistics in
+            statistics.averageQuantity().map {
+                MeasuredValue(date: statistics.startDate, value: $0.doubleValue(for: Self.beatsPerMinute))
+            }
         }
     }
 

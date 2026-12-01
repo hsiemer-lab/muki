@@ -30,6 +30,10 @@ struct TodaySnapshot: Sendable {
     /// Cardio Load (TRIMP) heute und Ø der 7 Tage davor (nur Tage mit Pulsdaten).
     let cardioLoadToday: Double?
     let cardioLoadAverage7: Double?
+    /// Minuten mit Pulsdaten heute und ab welchem Puls Cardio Load zählt (für die Erklärung).
+    var pulseMinutesToday: Int = 0
+    var pulseMinutesAboveThreshold: Int = 0
+    var cardioLoadThresholdBpm: Double?
 
     /// Aktivitätsziel (kcal aktiv) für den zweiten Ring; `nil`, solange es keinen Vergleichswert gibt.
     let activityGoalKcal: Double?
@@ -149,6 +153,9 @@ final class TodayViewModel {
             return CardioLoad.trimp(samples: samples, restingHR: resting, maxHR: CardioLoad.maxHeartRate(ageYears: age), sex: profile.sex)
         }
         let cardioLoadToday = load(today)
+        let maxHR = CardioLoad.maxHeartRate(ageYears: age)
+        let threshold = resting + CardioLoad.minimumReserveFraction * (maxHR - resting)
+        let todaySamples = samplesByDay[today] ?? []
         let pastLoads = (1...7).compactMap { load(today.adding(days: -$0, calendar: calendar)) }
         let cardioLoadAverage7 = pastLoads.isEmpty ? nil : pastLoads.reduce(0, +) / Double(pastLoads.count)
 
@@ -238,6 +245,9 @@ final class TodayViewModel {
             heart: heart,
             cardioLoadToday: cardioLoadToday,
             cardioLoadAverage7: cardioLoadAverage7,
+            pulseMinutesToday: todaySamples.count,
+            pulseMinutesAboveThreshold: todaySamples.filter { $0.value >= threshold }.count,
+            cardioLoadThresholdBpm: maxHR > resting ? threshold : nil,
             activityGoalKcal: ActivityGoal.goal(manual: local.manualActivityGoal, energy: energyDays, today: today, calendar: calendar)
                 .map { local.manualActivityGoal == nil ? $0 * balance.wearableCorrectionFactor : $0 },
             activityGoalIsAutomatic: local.manualActivityGoal == nil,
