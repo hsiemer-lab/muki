@@ -6,9 +6,12 @@ import Testing
 struct PolarAccessLinkTests {
     let calendar = TestCalendar.utc
 
-    @Test("Anmeldeadresse enthält Client, Rücksprung, Scope und State")
+    @Test("Anmeldeadresse: Standard ohne Rücksprung (Polar nimmt die hinterlegte), auf Wunsch mit")
     func authorizationURL() {
-        let url = PolarAccessLink.authorizationRequest(clientID: "abc", state: "xyz")
+        let plain = PolarAccessLink.authorizationRequest(clientID: "abc", state: "xyz")
+        let plainItems = URLComponents(url: plain, resolvingAgainstBaseURL: false)!.queryItems!
+        #expect(plainItems.map(\.name) == ["response_type", "client_id", "state"])
+        let url = PolarAccessLink.authorizationRequest(clientID: "abc", state: "xyz", sendRedirectURI: true)
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!
         func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
         #expect(url.host() == "flow.polar.com")
@@ -40,9 +43,9 @@ struct PolarAccessLinkTests {
     func tokenRequest() throws {
         #expect(PolarAccessLink.basicAuthorization(clientID: "id", clientSecret: "secret") == "Basic aWQ6c2VjcmV0")
         let body = String(decoding: PolarAccessLink.tokenRequestBody(code: "a b"), as: UTF8.self)
-        #expect(body.contains("grant_type=authorization_code"))
-        #expect(body.contains("code=a%20b"))
-        #expect(body.contains("redirect_uri=muki://polar-callback"))
+        #expect(body == "grant_type=authorization_code&code=a%20b")
+        let withRedirect = String(decoding: PolarAccessLink.tokenRequestBody(code: "c", sendRedirectURI: true), as: UTF8.self)
+        #expect(withRedirect.contains("redirect_uri=muki://polar-callback"))
         let json = Data(#"{"access_token":"T","token_type":"bearer","expires_in":31535999,"x_user_id":42}"#.utf8)
         let token = try JSONDecoder().decode(PolarAccessLink.Token.self, from: json)
         #expect(token == .init(accessToken: "T", userID: 42, expiresIn: 31535999))

@@ -28,6 +28,7 @@ enum PolarSecretsImporter {
               let clientID = values["ClientID"]?.trimmingCharacters(in: .whitespacesAndNewlines), !clientID.isEmpty,
               let secret = values["ClientSecret"]?.trimmingCharacters(in: .whitespacesAndNewlines), !secret.isEmpty
         else { return }
+        // Immer die Werte aus der Datei: ein neues Secret gilt nach dem nächsten Bauen sofort.
         if Keychain.string(PolarSettings.KeychainAccount.clientID) != clientID {
             Keychain.set(clientID, for: PolarSettings.KeychainAccount.clientID)
         }
@@ -50,7 +51,7 @@ enum PolarError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingCredentials: String(localized: "Bitte zuerst Client-ID und Client Secret eintragen.")
+        case .missingCredentials: String(localized: "Die Polar-Zugangsdaten fehlen (PolarSecrets.plist).")
         case .notConnected: String(localized: "Polar ist nicht verbunden.")
         case .http(let status, let path): String(localized: "Polar antwortet mit Fehler \(String(status)) (\(path)).")
         }

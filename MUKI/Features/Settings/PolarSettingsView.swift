@@ -2,20 +2,19 @@ import AuthenticationServices
 import MUKICore
 import SwiftUI
 
-/// Einstellungen → Polar verbinden: eigener AccessLink-Zugang, Anmeldung, Test und Trennen.
+/// Einstellungen → Polar verbinden: nur Anmelden, Test und Trennen.
+/// Client-ID und Secret kommen aus der lokalen `PolarSecrets.plist` (beim Start in den Keychain übernommen).
 struct PolarSettingsView: View {
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
-    @Environment(\.openURL) private var openURL
     @AppStorage(PolarSettings.connectedKey) private var isConnected = false
-    @State private var clientID = Keychain.string(PolarSettings.KeychainAccount.clientID) ?? ""
-    @State private var clientSecret = Keychain.string(PolarSettings.KeychainAccount.clientSecret) ?? ""
     @State private var isWorking = false
     @State private var message: String?
     @State private var testResult: String?
     @State private var confirmDisconnect = false
 
     private var hasCredentials: Bool {
-        !clientID.trimmingCharacters(in: .whitespaces).isEmpty && !clientSecret.trimmingCharacters(in: .whitespaces).isEmpty
+        Keychain.string(PolarSettings.KeychainAccount.clientID) != nil
+            && Keychain.string(PolarSettings.KeychainAccount.clientSecret) != nil
     }
 
     var body: some View {
@@ -30,46 +29,18 @@ struct PolarSettingsView: View {
 
             if !isConnected {
                 Section {
-                    step(1, String(localized: "Öffne admin.polaraccesslink.com und melde dich mit deinem Polar-Konto an."))
-                    step(2, String(localized: "Lege einen neuen Client an. Name z. B. „MUKI privat“."))
-                    step(3, String(localized: "Trage als Redirect-URL genau diese Adresse ein:"))
-                    HStack {
-                        Text(PolarAccessLink.redirectURI).font(.body.monospaced()).textSelection(.enabled)
-                        Spacer()
-                        Button {
-                            UIPasteboard.general.string = PolarAccessLink.redirectURI
-                        } label: {
-                            Image(systemName: "doc.on.doc")
-                        }
-                        .accessibilityLabel("Kopieren")
-                    }
-                    step(4, String(localized: "Kopiere Client-ID und Client Secret hierher und tippe auf „Mit Polar anmelden“."))
-                    Button("admin.polaraccesslink.com öffnen") {
-                        if let url = URL(string: "https://admin.polaraccesslink.com") { openURL(url) }
-                    }
-                } header: {
-                    Text("Einmalig: eigenen Zugang anlegen")
-                }
-
-                Section {
-                    TextField("Client-ID", text: $clientID)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .font(.body.monospaced())
-                    SecureField("Client Secret", text: $clientSecret)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .font(.body.monospaced())
                     Button {
                         Task { await signIn() }
                     } label: {
                         if isWorking { ProgressView() } else { Text("Mit Polar anmelden") }
                     }
                     .disabled(!hasCredentials || isWorking)
-                } header: {
-                    Text("Zugangsdaten")
                 } footer: {
-                    Text("Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten. Liegt beim Bauen eine PolarSecrets.plist im Ordner MUKI, sind die Felder schon ausgefüllt.")
+                    if hasCredentials {
+                        Text("Polar fragt einmal, ob MUKI deine Daten lesen darf. Danach bleibt die Verbindung bestehen.")
+                    } else {
+                        Text("Die Polar-Zugangsdaten fehlen in dieser App-Version (Datei PolarSecrets.plist im Ordner MUKI). Datei anlegen und die App neu bauen.")
+                    }
                 }
             } else {
                 Section {
@@ -115,25 +86,15 @@ struct PolarSettingsView: View {
         }
     }
 
-    private func step(_ number: Int, _ text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text(String(number)).font(.headline.monospacedDigit()).foregroundStyle(Theme.accent)
-            Text(text).fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
     private func signIn() async {
-        let id = clientID.trimmingCharacters(in: .whitespacesAndNewlines)
-        let secret = clientSecret.trimmingCharacters(in: .whitespacesAndNewlines)
-        Keychain.set(id, for: PolarSettings.KeychainAccount.clientID)
-        Keychain.set(secret, for: PolarSettings.KeychainAccount.clientSecret)
+        guard let clientID = Keychain.string(PolarSettings.KeychainAccount.clientID) else { return }
         isWorking = true
         message = nil
         defer { isWorking = false }
         let state = UUID().uuidString
         do {
             let callback = try await webAuthenticationSession.authenticate(
-                using: PolarAccessLink.authorizationRequest(clientID: id, state: state),
+                using: PolarAccessLink.authorizationRequest(clientID: clientID, state: state),
                 callbackURLScheme: PolarAccessLink.callbackScheme,
                 preferredBrowserSession: .ephemeral
             )
@@ -141,7 +102,7 @@ struct PolarSettingsView: View {
             try await PolarAccessLinkService.shared.connect(code: code)
             await test()
         } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
-            // Abgebrochen – nichts zu tun.
+            message = String(localized: "Anmeldung abgebrochen. Zeigt Polar „Hoppla, es ist ein Fehler aufgetreten“, prüfe unter admin.polaraccesslink.com, dass als Redirect-URL genau muki://polar-callback eingetragen ist.")
         } catch PolarAccessLink.CallbackError.denied {
             message = String(localized: "Polar hat die Anmeldung abgelehnt oder du hast sie abgebrochen.")
         } catch {
@@ -157,11 +118,7 @@ struct PolarSettingsView: View {
         let today = await PolarAccessLinkService.shared.heartRate(from: start, to: .now, calendar: calendar)
         let week = await PolarAccessLinkService.shared.heartRate(from: start.addingTimeInterval(-6 * 86_400), to: .now, calendar: calendar)
         let nights = await PolarAccessLinkService.shared.nightlyRecharge()
-        if let error = await PolarAccessLinkService.shared.lastError {
-            message = error
-        } else {
-            message = nil
-        }
+        message = await PolarAccessLinkService.shared.lastError
         testResult = String(localized: "Puls heute: \(String(today.count)) Werte · letzte 7 Tage: \(String(week.count)) Werte · Nightly Recharge: \(String(nights.count)) Nächte")
     }
 }

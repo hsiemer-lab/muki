@@ -2026,16 +2026,6 @@
         }
       }
     },
-    "Bitte zuerst Client-ID und Client Secret eintragen.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please enter the client ID and client secret first."
-          }
-        }
-      }
-    },
     "Bizeps": {
       "localizations": {
         "en": {
@@ -2142,26 +2132,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cardio fitness (VO₂max)"
-          }
-        }
-      }
-    },
-    "Client-ID": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Client ID"
-          }
-        }
-      }
-    },
-    "Client-ID und Secret liegen nur im Schlüsselbund dieses iPhones, nicht in Backups oder Exporten. Liegt beim Bauen eine PolarSecrets.plist im Ordner MUKI, sind die Felder schon ausgefüllt.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The client ID and secret are stored only in this iPhone's keychain, not in backups or exports. If a PolarSecrets.plist is in the MUKI folder when building, the fields are already filled in."
           }
         }
       }
@@ -2947,6 +2917,26 @@
         }
       }
     },
+    "Die Polar-Zugangsdaten fehlen (PolarSecrets.plist).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Polar credentials are missing (PolarSecrets.plist)."
+          }
+        }
+      }
+    },
+    "Die Polar-Zugangsdaten fehlen in dieser App-Version (Datei PolarSecrets.plist im Ordner MUKI). Datei anlegen und die App neu bauen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Polar credentials are missing in this app build (file PolarSecrets.plist in the MUKI folder). Create the file and rebuild the app."
+          }
+        }
+      }
+    },
     "Die Tagesbilanz ändert sich dadurch nicht – dein Verbrauch kommt weiter aus Apple Health.": {
       "localizations": {
         "en": {
@@ -3464,16 +3454,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Once a day when you open it, MUKI backs up your database and settings to this folder and keeps the last 14 days. Tip: choose a folder in iCloud Drive in the Files app – then the backup is stored outside your iPhone too."
-          }
-        }
-      }
-    },
-    "Einmalig: eigenen Zugang anlegen": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One time: create your own access"
           }
         }
       }
@@ -6119,26 +6099,6 @@
         }
       }
     },
-    "Kopiere Client-ID und Client Secret hierher und tippe auf „Mit Polar anmelden“.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy the client ID and client secret here and tap “Sign in with Polar”."
-          }
-        }
-      }
-    },
-    "Kopieren": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy"
-          }
-        }
-      }
-    },
     "Korrekturfaktor": {
       "localizations": {
         "en": {
@@ -6455,16 +6415,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set a target weight or target body fat in Settings, and MUKI will show here when you're likely to reach it."
-          }
-        }
-      }
-    },
-    "Lege einen neuen Client an. Name z. B. „MUKI privat“.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a new client, e.g. named “MUKI private”."
           }
         }
       }
@@ -8448,6 +8398,16 @@
         }
       }
     },
+    "Polar fragt einmal, ob MUKI deine Daten lesen darf. Danach bleibt die Verbindung bestehen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar asks once whether MUKI may read your data. After that the connection stays."
+          }
+        }
+      }
+    },
     "Polar hat die Anmeldung abgelehnt oder du hast sie abgebrochen.": {
       "localizations": {
         "en": {
@@ -10228,16 +10188,6 @@
         }
       }
     },
-    "Trage als Redirect-URL genau diese Adresse ein:": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter exactly this address as the redirect URL:"
-          }
-        }
-      }
-    },
     "Training": {},
     "Training & Eiweiß": {
       "localizations": {
@@ -11925,16 +11875,6 @@
         }
       }
     },
-    "Zugangsdaten": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Credentials"
-          }
-        }
-      }
-    },
     "Zugkraft (Latzug, Klimmzug) überträgt sich auf den Armzug, Sprünge auf Start und Wende. Außenrotation und Face Pulls beugen der typischen Schwimmer-Schulter vor.": {
       "localizations": {
         "en": {
@@ -12161,16 +12101,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fast"
-          }
-        }
-      }
-    },
-    "admin.polaraccesslink.com öffnen": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open admin.polaraccesslink.com"
           }
         }
       }
@@ -12578,16 +12508,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "See a doctor"
-          }
-        }
-      }
-    },
-    "Öffne admin.polaraccesslink.com und melde dich mit deinem Polar-Konto an.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open admin.polaraccesslink.com and sign in with your Polar account."
           }
         }
       }

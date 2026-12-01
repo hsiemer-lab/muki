@@ -14,16 +14,20 @@ public enum PolarAccessLink {
 
     // MARK: Anmeldung (OAuth2)
 
-    /// Adresse der Polar-Anmeldeseite.
-    public static func authorizationRequest(clientID: String, state: String) -> URL {
+    /// Adresse der Polar-Anmeldeseite. Ohne `redirect_uri` und `scope` nimmt Polar die beim Client
+    /// hinterlegte Redirect-URL – so kann keine abweichende Schreibweise zu „Hoppla, ein Fehler“ führen.
+    public static func authorizationRequest(clientID: String, state: String, sendRedirectURI: Bool = false) -> URL {
         var components = URLComponents(url: authorizationURL, resolvingAgainstBaseURL: false)!
-        components.queryItems = [
+        var items = [
             URLQueryItem(name: "response_type", value: "code"),
             URLQueryItem(name: "client_id", value: clientID),
-            URLQueryItem(name: "redirect_uri", value: redirectURI),
-            URLQueryItem(name: "scope", value: scope),
-            URLQueryItem(name: "state", value: state),
         ]
+        if sendRedirectURI {
+            items.append(URLQueryItem(name: "redirect_uri", value: redirectURI))
+            items.append(URLQueryItem(name: "scope", value: scope))
+        }
+        items.append(URLQueryItem(name: "state", value: state))
+        components.queryItems = items
         return components.url!
     }
 
@@ -50,14 +54,14 @@ public enum PolarAccessLink {
         "Basic " + Data("\(clientID):\(clientSecret)".utf8).base64EncodedString()
     }
 
-    /// Formular für den Schlüsseltausch.
-    public static func tokenRequestBody(code: String) -> Data {
+    /// Formular für den Schlüsseltausch. `redirect_uri` nur, wenn sie auch bei der Anmeldung mitgeschickt wurde.
+    public static func tokenRequestBody(code: String, sendRedirectURI: Bool = false) -> Data {
         var components = URLComponents()
         components.queryItems = [
             URLQueryItem(name: "grant_type", value: "authorization_code"),
             URLQueryItem(name: "code", value: code),
-            URLQueryItem(name: "redirect_uri", value: redirectURI),
         ]
+        if sendRedirectURI { components.queryItems?.append(URLQueryItem(name: "redirect_uri", value: redirectURI)) }
         return Data((components.percentEncodedQuery ?? "").utf8)
     }
 

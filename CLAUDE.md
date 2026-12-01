@@ -422,7 +422,8 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
 - **Zugang (privat):**
   - Eigener Client unter admin.polaraccesslink.com, Redirect `muki://polar-callback`.
   - Client-ID und Secret sowie der Zugangsschlüssel liegen nur im Keychain (`Keychain.swift`, nur dieses Gerät).
-  - Die Anmeldung läuft über `webAuthenticationSession` (ephemeral) mit State-Prüfung.
+  - Die Anmeldung läuft über `webAuthenticationSession` (ephemeral) mit State-Prüfung. `redirect_uri` und `scope` werden nicht mitgeschickt, Polar nimmt die beim Client hinterlegte Redirect-URL. So führt keine abweichende Schreibweise zu Polars Fehlerseite.
+  - In der App gibt es nur „Mit Polar anmelden“, keine Eingabefelder. Client-ID und Secret kommen ausschließlich aus `PolarSecrets.plist`.
 - **App Store/TestFlight:** Der Schlüsseltausch ist austauschbar (`PolarTokenExchanging`). Jetzt läuft er direkt mit dem Secret aus dem Keychain, später über einen kleinen Server, der nur das Secret hält.
 - **Zusammenführen** (`PolarAugmentedHealthService` umhüllt `HealthKitService`, Logik in `MUKICore/PolarAccessLink.swift`):
   - Polar-Puls füllt Lücken im Apple-Health-Puls, Apple Health hat im 5-Minuten-Fenster Vorrang.
@@ -430,4 +431,4 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - HRV (RMSSD) kommt nur, wenn Apple Health gar keine HRV hat, und ist als „RMSSD, Polar“ gekennzeichnet.
 - **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher, es gibt keinen Server und keine Webhooks.
 - **Trennen:** widerruft bei Polar (`DELETE /v3/users/{id}`) und löscht den Schlüssel. Polar wird als Quelle genannt (Lizenz §3.1.5).
-- **Zugangsdaten ohne Abtippen:** Eine lokale `MUKI/PolarSecrets.plist` (Schlüssel `ClientID`, `ClientSecret`, steht in `.gitignore`) wird beim Bauen mitgenommen und beim Start in den Keychain übernommen. Fehlt die Datei, gibt man die Daten in den Einstellungen ein. Die Werte stehen nie im Repo.
+- **Zugangsdaten ohne Abtippen:** Eine lokale `MUKI/PolarSecrets.plist` (Schlüssel `ClientID`, `ClientSecret`, steht in `.gitignore`) wird beim Bauen mitgenommen und beim Start in den Keychain übernommen. Fehlt die Datei, zeigt die App einen Hinweis. Nach einem neuen Secret genügt es, die Datei zu ändern und neu zu bauen. Die Werte stehen nie im Repo.
