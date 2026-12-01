@@ -101,6 +101,8 @@ final class CardioRecorder {
     static let announceKey = "cardio.announce"
 
     var isRecording: Bool { session != nil }
+    /// Von Siri gestartet: Live-Ansicht beim Öffnen zeigen.
+    var requestsLiveView = false
     var isPaused: Bool { clock?.isPaused ?? false }
 
     func movingTime(at date: Date) -> TimeInterval { clock?.movingTime(at: date) ?? 0 }

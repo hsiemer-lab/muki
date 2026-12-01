@@ -66,13 +66,20 @@ enum HomeWidgetBridge {
         value.save(to: defaults)
         lastSaved = value
         for kind in kinds { WidgetCenter.shared.reloadTimelines(ofKind: kind) }
+        WatchBridge.shared.refresh()
     }
 }
 
 /// Wird beim App-Start gesetzt: Knöpfe in Widgets und Live Activity landen hier (im App-Prozess).
 @MainActor
 enum SharedIntentSetup {
+    /// Für Siri & Kurzbefehle (laufen im App-Prozess).
+    private(set) static var container: ModelContainer?
+    private(set) static var health: (any HealthService)?
+
     static func register(container: ModelContainer, health: any HealthService) {
+        self.container = container
+        self.health = health
         SharedIntentHandlers.addDrink = { id in
             let context = container.mainContext
             guard let uuid = UUID(uuidString: id),

@@ -25,6 +25,7 @@ enum WidgetBridge {
         snapshot.save(to: UserDefaults(suiteName: WidgetSnapshot.appGroup))
         lastSaved = snapshot
         WidgetCenter.shared.reloadAllTimelines()
+        WatchBridge.shared.refresh()
     }
 }
 

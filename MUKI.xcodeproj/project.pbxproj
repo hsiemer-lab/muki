@@ -10,6 +10,7 @@
 		4D554B490000000000000010 /* MUKICore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D554B490000000000000011 /* MUKICore */; };
 		4D554B490000000000000048 /* MUKICore in Frameworks */ = {isa = PBXBuildFile; productRef = 4D554B490000000000000049 /* MUKICore */; };
 		4D554B49000000000000004A /* MUKIWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D554B490000000000000040 /* MUKIWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4D554B490000000000000070 /* MUKIWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 4D554B490000000000000071 /* MUKIWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -19,6 +20,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 4D554B490000000000000047;
 			remoteInfo = MUKIWidgets;
+		};
+		4D554B490000000000000072 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4D554B490000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4D554B490000000000000073;
+			remoteInfo = MUKIWatch;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -34,6 +42,17 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D554B490000000000000074 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				4D554B490000000000000070 /* MUKIWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -42,6 +61,7 @@
 		4D554B490000000000000014 /* MUKICore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = MUKICore; sourceTree = "<group>"; };
 		4D554B490000000000000040 /* MUKIWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MUKIWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D554B490000000000000041 /* MUKIWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MUKIWidgets.entitlements; sourceTree = "<group>"; };
+		4D554B490000000000000071 /* MUKIWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MUKIWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -83,6 +103,11 @@
 			path = MUKIWidgets;
 			sourceTree = "<group>";
 		};
+		4D554B490000000000000075 /* MUKIWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MUKIWatch;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,6 +127,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D554B490000000000000076 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -113,6 +145,7 @@
 				4D554B490000000000000002 /* MUKI */,
 				4D554B490000000000000042 /* MUKIWidgets */,
 				4D554B490000000000000061 /* MUKIShared */,
+				4D554B490000000000000075 /* MUKIWatch */,
 				4D554B490000000000000015 /* Packages */,
 				4D554B490000000000000005 /* Products */,
 			);
@@ -123,6 +156,7 @@
 			children = (
 				4D554B490000000000000001 /* MUKI.app */,
 				4D554B490000000000000040 /* MUKIWidgets.appex */,
+				4D554B490000000000000071 /* MUKIWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -146,11 +180,13 @@
 				4D554B490000000000000003 /* Frameworks */,
 				4D554B490000000000000008 /* Resources */,
 				4D554B49000000000000004B /* Embed Foundation Extensions */,
+				4D554B490000000000000074 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				4D554B49000000000000004D /* PBXTargetDependency */,
+				4D554B49000000000000007A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				4D554B490000000000000002 /* MUKI */,
@@ -188,6 +224,26 @@
 			productReference = 4D554B490000000000000040 /* MUKIWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		4D554B490000000000000073 /* MUKIWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D554B490000000000000079 /* Build configuration list for PBXNativeTarget "MUKIWatch" */;
+			buildPhases = (
+				4D554B490000000000000078 /* Sources */,
+				4D554B490000000000000076 /* Frameworks */,
+				4D554B490000000000000077 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4D554B490000000000000075 /* MUKIWatch */,
+			);
+			name = MUKIWatch;
+			productName = MUKIWatch;
+			productReference = 4D554B490000000000000071 /* MUKIWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -202,6 +258,9 @@
 						CreatedOnToolsVersion = 26.0;
 					};
 					4D554B490000000000000047 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					4D554B490000000000000073 = {
 						CreatedOnToolsVersion = 26.0;
 					};
 				};
@@ -226,6 +285,7 @@
 			targets = (
 				4D554B490000000000000006 /* MUKI */,
 				4D554B490000000000000047 /* MUKIWidgets */,
+				4D554B490000000000000073 /* MUKIWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -239,6 +299,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4D554B490000000000000046 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D554B490000000000000077 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -262,6 +329,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4D554B490000000000000078 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -269,6 +343,11 @@
 			isa = PBXTargetDependency;
 			target = 4D554B490000000000000047 /* MUKIWidgets */;
 			targetProxy = 4D554B49000000000000004C /* PBXContainerItemProxy */;
+		};
+		4D554B49000000000000007A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4D554B490000000000000073 /* MUKIWatch */;
+			targetProxy = 4D554B490000000000000072 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -484,6 +563,68 @@
 			};
 			name = Release;
 		};
+		4D554B49000000000000007B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L3V5NY7LB5;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.muki.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.muki.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		4D554B49000000000000007C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = L3V5NY7LB5;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MUKI;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.muki.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = de.muki.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -510,6 +651,15 @@
 			buildConfigurations = (
 				4D554B49000000000000004E /* Debug */,
 				4D554B49000000000000004F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4D554B490000000000000079 /* Build configuration list for PBXNativeTarget "MUKIWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D554B49000000000000007B /* Debug */,
+				4D554B49000000000000007C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

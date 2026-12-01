@@ -37,6 +37,8 @@ struct MUKIApp: App {
         }
         // Knöpfe im Getränke-Widget und in der Live Activity laufen im App-Prozess.
         SharedIntentSetup.register(container: container, health: health)
+        // Apple-Watch-App: Restbudget, Getränke, Training.
+        WatchBridge.shared.activate()
     }
 
     var body: some Scene {

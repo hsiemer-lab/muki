@@ -86,6 +86,7 @@ struct BodyView: View {
     @Query(sort: \SmokingEntry.date) private var smokingEntries: [SmokingEntry]
     @Environment(\.healthService) private var health
     @State private var recap: WeeklyRecapContent?
+    @State private var patterns: [PatternFinder.Pattern]?
 
     init(profile: UserProfile, health: any HealthService) {
         self.profile = profile
@@ -127,7 +128,10 @@ struct BodyView: View {
                 WeeklyRecapView(content: content) { recap = nil }
             }
         }
-        .task(id: profile) { await reload() }
+        .task(id: profile) {
+            await reload()
+            patterns = await PatternLoader.load(context: context, health: health)
+        }
     }
 
     private func reload() async {
@@ -167,6 +171,7 @@ struct BodyView: View {
             nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation, rangeDays: range.rawValue,
             onTap: { explanation = SleepTexts.explanation(nights: snapshot.today.sleepNights, evaluation: snapshot.today.sleepEvaluation) }
         )
+        PatternsCard(patterns: patterns) { explanation = $0 }
         recapButtons(snapshot)
         WeeklyReviewCard(intake: localIntake(), weightTrend: snapshot.weight, sessions: sessions)
     }

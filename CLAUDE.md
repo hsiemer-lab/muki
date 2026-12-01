@@ -396,3 +396,21 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - **„Nicht jetzt“:** 14 Tage Ruhe. Abschaltbar.
   - Quelle: Bell et al. 2023 (Delphi-Konsens).
 - **Stillstand-Hinweis:** Konkrete Ideen sind leichter neu aufbauen, ein anderer Wiederholungsbereich oder eine ähnliche Übung tauschen, dazu Schlaf und Eiweiß.
+
+## 21. Entscheidungen (Siri, Zusammenhänge, Apple Watch)
+
+- **Siri & Kurzbefehle** (`MUKI/Services/SiriIntents.swift`, `AppShortcutsProvider`, laufen im App-Prozess):
+  - „‹Getränk› in MUKI“ trägt eine Portion ein; die Getränke sind eine `AppEntity`, die Parameter werden beim Start aktualisiert.
+  - „Wie viel kann ich in MUKI noch essen“ beantwortet mit Restbudget und Eiweiß aus dem `WidgetSnapshot`.
+  - „Starte ‹Aktivität› in MUKI“ öffnet die App, startet die Aufzeichnung (Strecke nach letzter Einstellung) und zeigt die Live-Ansicht im Training-Tab.
+  - „‹Zigarette/Stick/Vape› in MUKI“ zählt im Rauch-Zähler.
+- **Zusammenhänge** (Körper-Tab, das deutlichste Muster auch im Wochenrückblick als „Gut zu wissen“):
+  - **Datenbasis:** die letzten 90 Tage.
+  - **Vergleiche:** kurze Nacht (< 6,5 h) gegen ≥ 7 h bei den kcal am Tag danach. Trainings- gegen Ruhetage bei Eiweiß und kcal. Wochenende gegen Werktage bei kcal. Alkohol (≥ 10 g) gegen keinen beim Schlaf danach, nur wenn Alkohol in „Dein Alltag“ an ist. ≥ 8000 gegen < 5000 Schritte beim Schlaf danach.
+  - **Schwellen:** nur bei ≥ 5 Tagen je Gruppe, einem spürbaren Unterschied (150 kcal, 10 g, 20 Min.) und Welch-|t| ≥ 2.
+  - **Ton:** wertungsfrei, mit dem Hinweis „Zusammenhang ≠ Ursache“.
+- **Apple-Watch-App** (Target `MUKIWatch`, watchOS 26, Bundle `de.muki.app.watchkitapp`, eingebettet in die iPhone-App):
+  - **Seiten:** Training (nur bei laufendem Krafttraining: Übung, Satz x/y, Gewicht × Wdh., „Satz erledigt“, Pausen-Countdown mit Antippen am Ende), Restbudget-Ring mit Eiweiß, Getränke +1.
+  - **Datenweg:** WatchConnectivity. Das iPhone schickt `updateApplicationContext` (JSON `WatchPayload`) bei Änderungen an Widgets und Training. Die Uhr schickt Aktionen per `sendMessage`, ohne Verbindung per `transferUserInfo` (kommt später an).
+  - **Aktionen:** Getränk und Satz laufen auf dem iPhone durch die gleiche Logik (Pause, Supersatz-Reihenfolge, Live Activity).
+  - **Ohne MUKICore** auf der Uhr: nur Foundation/SwiftUI. Werte von einem anderen Tag werden nicht gezeigt.

@@ -188,6 +188,7 @@ struct LiveWorkoutView: View {
         }
         try? context.save()
         scheduleRestAlarm()
+        WatchBridge.shared.refresh()
     }
 
     /// „Beinpresse – Satz 3“ für die Live Activity.
@@ -235,6 +236,7 @@ struct LiveWorkoutView: View {
         RestTimerActivity.stop()
         try? context.save()
         restAlarm?.cancel()
+        WatchBridge.shared.refresh()
         let finished = session
         Task {
             await WorkoutHealthSync(context: context, health: health).process(finished)

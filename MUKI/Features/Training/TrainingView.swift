@@ -73,6 +73,11 @@ struct TrainingView: View {
                 CardioStartSheet { showsCardioLive = true }
             }
             .fullScreenCover(isPresented: $showsCardioLive) { CardioLiveView() }
+            .onChange(of: recorder.requestsLiveView, initial: true) { _, requested in
+                guard requested else { return }
+                recorder.requestsLiveView = false
+                showsCardioLive = true
+            }
             .task {
                 // Nach einem Neustart: laufende Ausdauer-Einheit wieder aufnehmen.
                 if !recorder.isRecording, let running = cardioSessions.first(where: \.isRunning) {

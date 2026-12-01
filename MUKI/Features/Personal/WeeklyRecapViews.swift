@@ -14,6 +14,8 @@ struct WeeklyRecapContent: Identifiable, Equatable {
     let nextPlanName: String?
     /// Woche läuft noch (aus dem Körper-Tab geöffnet).
     var isRunningWeek = false
+    /// Deutlichstes persönliches Muster („Gut zu wissen“).
+    var pattern: PatternFinder.Pattern?
 
     var id: String { recap.weekStart.description }
 }
@@ -86,6 +88,7 @@ enum WeeklyRecapLoader {
         let lastPlanID = finished.first { $0.plan != nil }?.plan?.id
         let nextID = PlanRotation.next(orderedPlans: plans.map(\.id), lastCompleted: lastPlanID)
         let now = Date.now
+        let pattern = await PatternLoader.load(context: context, health: health, calendar: calendar).first
         return WeeklyRecapContent(
             recap: WeeklyRecap.build(input, calendar: calendar),
             nickname: PersonalSettings.nickname,
@@ -93,7 +96,8 @@ enum WeeklyRecapLoader {
             isChristmasTime: Season.isChristmasTime(now, calendar: calendar),
             trainingWeekdays: AppSettings.trainingWeekdays.sorted(),
             nextPlanName: plans.first { $0.id == nextID }?.name,
-            isRunningWeek: weekEnd >= DayKey(now, calendar: calendar)
+            isRunningWeek: weekEnd >= DayKey(now, calendar: calendar),
+            pattern: pattern
         )
     }
 }
@@ -222,6 +226,15 @@ struct WeeklyRecapView: View {
                     header
                     highlights
                     numbers
+                    if let pattern = content.pattern {
+                        RecapCard {
+                            Text("Gut zu wissen").font(.headline)
+                            Text(PatternTexts.headline(pattern)).foregroundStyle(.white.opacity(0.9))
+                            if let idea = PatternTexts.idea(pattern) {
+                                Text(idea).font(.footnote).foregroundStyle(.white.opacity(0.75))
+                            }
+                        }
+                    }
                     outlook
                     Text(WeeklyRecapTexts.closing(content))
                         .font(.title3.weight(.semibold))

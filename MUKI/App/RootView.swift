@@ -30,6 +30,7 @@ struct MainTabView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @State private var selection: AppTab = .today
+    @State private var cardioRecorder = CardioRecorder.shared
     /// Wechselt um Mitternacht, damit „Heute“ neu aufgebaut wird.
     @State private var today = DayKey(.now, calendar: .current)
     /// Auf „Heute“ angezeigter Tag (wischen: gestern, vorgestern …).
@@ -54,9 +55,15 @@ struct MainTabView: View {
             }
         }
         .seasonalOverlay()
+        // „Hey Siri, starte Laufen“: direkt zum Training-Tab mit Live-Ansicht.
+        .onChange(of: cardioRecorder.requestsLiveView, initial: true) { _, requested in
+            if requested { selection = .training }
+        }
         .task {
             ExerciseLibrary.seedIfNeeded(in: context)
             await SeasonalAppIcon.apply()
+            // Siri kennt deine Getränke-Namen („Kaffee in MUKI“).
+            MUKIShortcuts.updateAppShortcutParameters()
             await WeeklyRecapNotifier.reschedule(enabled: UserDefaults.standard.bool(forKey: PersonalSettings.recapNotifyKey))
             GymGeofence.shared.start(container: context.container)
             // Phase 2 braucht zusätzliche Berechtigungen (Ernährung schreiben, Workouts lesen).

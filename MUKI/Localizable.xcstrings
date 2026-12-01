@@ -363,6 +363,16 @@
     "%@ – %@": {
       "shouldTranslate": false
     },
+    "%@ – Satz %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – set %@"
+          }
+        }
+      }
+    },
     "%@ – Satz %lld": {
       "localizations": {
         "en": {
@@ -1092,6 +1102,26 @@
         }
       }
     },
+    "Am Wochenende isst du im Schnitt %@ mehr pro Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At weekends you eat %@ more per day on average."
+          }
+        }
+      }
+    },
+    "Am Wochenende isst du im Schnitt %@ weniger pro Tag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At weekends you eat %@ less per day on average."
+          }
+        }
+      }
+    },
     "Am besten im Studio auf den Button tippen. Der Ort bleibt nur auf deinem iPhone.": {
       "localizations": {
         "en": {
@@ -1118,6 +1148,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "On training days"
+          }
+        }
+      }
+    },
+    "An Trainingstagen isst du %@ mehr Eiweiß – stark.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On training days you eat %@ more protein – great."
+          }
+        }
+      }
+    },
+    "An Trainingstagen isst du %@ weniger Eiweiß als an Ruhetagen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On training days you eat %@ less protein than on rest days."
+          }
+        }
+      }
+    },
+    "An Trainingstagen isst du im Schnitt %@ mehr.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On training days you eat %@ more on average."
+          }
+        }
+      }
+    },
+    "An Trainingstagen isst du im Schnitt %@ weniger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On training days you eat %@ less on average."
           }
         }
       }
@@ -1450,6 +1520,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "From your favourites, recent foods, recipes and the base list – sorted by how well it fits your remaining budget (%@)%@."
+          }
+        }
+      }
+    },
+    "Aus deinen letzten 90 Tagen. MUKI zeigt nur Unterschiede, die deutlich sind und mit hoher Wahrscheinlichkeit nicht zufällig (Welch-t-Test, mindestens 5 Tage je Gruppe).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your last 90 days. MUKI only shows differences that are clear and very likely not due to chance (Welch t-test, at least 5 days per group)."
           }
         }
       }
@@ -1796,6 +1876,16 @@
         }
       }
     },
+    "Bewegung tagsüber scheint dir beim Schlafen gutzutun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving during the day seems to help your sleep."
+          }
+        }
+      }
+    },
     "Bewegung, weniger Salz und Alkohol sowie Gewichtsabnahme senken den Blutdruck messbar.": {
       "localizations": {
         "en": {
@@ -2093,6 +2183,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The weekly budget is turned off (Settings → Food)."
+          }
+        }
+      }
+    },
+    "Das Wochenbudget ist genau dafür da – das Wochenende darf mehr sein.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's exactly what the weekly budget is for – weekends can be more."
           }
         }
       }
@@ -3098,6 +3198,16 @@
         }
       }
     },
+    "Ein Zusammenhang ist keine Ursache – er zeigt nur, was bei dir oft gemeinsam auftritt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pattern isn't a cause – it only shows what often occurs together for you."
+          }
+        }
+      }
+    },
     "Ein deutlicher Anstieg gegenüber deinem Schnitt kann ein frühes Zeichen für einen Infekt sein.": {
       "localizations": {
         "en": {
@@ -3294,6 +3404,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Protein"
+          }
+        }
+      }
+    },
+    "Eiweiß %@ von %@ Gramm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protein %@ of %@ grams."
           }
         }
       }
@@ -4072,6 +4192,16 @@
         }
       }
     },
+    "Ganz normal – Schlafmangel macht hungrig. An solchen Tagen helfen eiweißreiche Mahlzeiten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completely normal – lack of sleep makes you hungry. Protein-rich meals help on those days."
+          }
+        }
+      }
+    },
     "Ganz ordentlich geschlafen.": {
       "localizations": {
         "en": {
@@ -4218,6 +4348,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Planned"
+          }
+        }
+      }
+    },
+    "Gerade nach dem Training lohnt sich eine Portion Eiweiß extra.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Especially after training, an extra portion of protein is worth it."
           }
         }
       }
@@ -4673,6 +4813,16 @@
         }
       }
     },
+    "Gut zu wissen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good to know"
+          }
+        }
+      }
+    },
     "Gut zu wissen: Alkohol macht zwar müde, die zweite Nachthälfte wird aber oft unruhiger. Ein Glas Wasser dazu hilft.": {
       "localizations": {
         "en": {
@@ -4886,6 +5036,16 @@
         }
       }
     },
+    "Heute %@ Kilokalorien mehr als geplant – das Wochenbudget gleicht das aus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today %@ kilocalories more than planned – the weekly budget balances that out."
+          }
+        }
+      }
+    },
     "Heute %@ l getrunken": {
       "localizations": {
         "en": {
@@ -4982,6 +5142,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A bit more than usual today – it happens. Tomorrow is a new day."
+          }
+        }
+      }
+    },
+    "Heute gegessen: %@ Kilokalorien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eaten today: %@ kilocalories."
           }
         }
       }
@@ -6860,6 +7030,16 @@
         }
       }
     },
+    "Mo–Fr": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon–Fri"
+          }
+        }
+      }
+    },
     "Multipresse": {
       "localizations": {
         "en": {
@@ -6890,6 +7070,46 @@
         }
       }
     },
+    "Nach Tagen mit Alkohol schläfst du im Schnitt %@ Minuten kürzer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After days with alcohol you sleep %@ minutes less on average."
+          }
+        }
+      }
+    },
+    "Nach Tagen mit Alkohol schläfst du im Schnitt %@ Minuten länger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After days with alcohol you sleep %@ minutes longer on average."
+          }
+        }
+      }
+    },
+    "Nach aktiven Tagen (≥ 8.000 Schritte) schläfst du %@ Minuten kürzer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After active days (≥ 8,000 steps) you sleep %@ minutes less."
+          }
+        }
+      }
+    },
+    "Nach aktiven Tagen (≥ 8.000 Schritte) schläfst du %@ Minuten länger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After active days (≥ 8,000 steps) you sleep %@ minutes longer."
+          }
+        }
+      }
+    },
     "Nach dem Training": {
       "localizations": {
         "en": {
@@ -6906,6 +7126,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "After your first workout with this exercise you'll see your progress here."
+          }
+        }
+      }
+    },
+    "Nach kurzen Nächten isst du im Schnitt %@ mehr.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After short nights you eat %@ more on average."
+          }
+        }
+      }
+    },
+    "Nach kurzen Nächten isst du im Schnitt %@ weniger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After short nights you eat %@ less on average."
           }
         }
       }
@@ -7181,6 +7421,16 @@
         }
       }
     },
+    "Noch %@ Kilokalorien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kilocalories left."
+          }
+        }
+      }
+    },
     "Noch %@ Min. bis zur Empfehlung – zügiges Gehen zählt schon.": {
       "localizations": {
         "en": {
@@ -7347,6 +7597,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "No weigh-in in Apple Health yet"
+          }
+        }
+      }
+    },
+    "Noch keine deutlichen Muster. Je länger du Essen, Schlaf und Training erfasst, desto eher zeigt MUKI hier, was bei dir zusammenhängt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No clear patterns yet. The longer you log food, sleep and training, the sooner MUKI shows what goes together for you."
           }
         }
       }
@@ -8441,6 +8701,16 @@
         }
       }
     },
+    "Ruhetage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest days"
+          }
+        }
+      }
+    },
     "Ruhiger Tag – gut für die Erholung": {
       "localizations": {
         "en": {
@@ -8477,6 +8747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        }
+      }
+    },
+    "Sa & So": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sat & Sun"
           }
         }
       }
@@ -10383,6 +10663,16 @@
         }
       }
     },
+    "Weiter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
     "Wenig Schlaf im Kaloriendefizit kostet eher Muskeln. Heute Abend vielleicht etwas früher ins Bett?": {
       "localizations": {
         "en": {
@@ -11224,6 +11514,26 @@
         }
       }
     },
+    "Zusammenhang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pattern"
+          }
+        }
+      }
+    },
+    "Zusammenhänge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Patterns"
+          }
+        }
+      }
+    },
     "Zusatz": {
       "localizations": {
         "en": {
@@ -11518,12 +11828,72 @@
         }
       }
     },
+    "nach < 5.000 Schritten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after < 5,000 steps"
+          }
+        }
+      }
+    },
+    "nach Nächten ab 7 h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after nights of 7 h or more"
+          }
+        }
+      }
+    },
+    "nach Nächten unter 6,5 h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after nights under 6.5 h"
+          }
+        }
+      }
+    },
+    "nach Tagen mit Alkohol": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after days with alcohol"
+          }
+        }
+      }
+    },
+    "nach Tagen ohne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after days without"
+          }
+        }
+      }
+    },
     "nach dem Training am %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "after the workout on %@"
+          }
+        }
+      }
+    },
+    "nach ≥ 8.000 Schritten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after ≥ 8,000 steps"
           }
         }
       }
