@@ -479,10 +479,10 @@ struct DrinkEditor: View {
         let text = name.lowercased()
         if alcoholic { return .glass }
         if text.contains("wasser") || text.contains("water") { return .water }
-        if ["kaffee", "coffee", "latte", "cappuccino", "espresso"].contains { text.contains($0) } { return .coffee }
+        if ["kaffee", "coffee", "latte", "cappuccino", "espresso"].contains(where: { text.contains($0) }) { return .coffee }
         if text.contains("tee") || text.contains("tea") { return .tea }
-        if ["saft", "juice", "schorle"].contains { text.contains($0) } { return .juice }
-        if ["cola", "coke", "limo", "fanta", "sprite", "energy", "pepsi", "spezi"].contains { text.contains($0) } { return .can }
+        if ["saft", "juice", "schorle"].contains(where: { text.contains($0) }) { return .juice }
+        if ["cola", "coke", "limo", "fanta", "sprite", "energy", "pepsi", "spezi"].contains(where: { text.contains($0) }) { return .can }
         return .bottle
     }
 

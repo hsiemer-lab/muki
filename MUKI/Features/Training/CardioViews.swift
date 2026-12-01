@@ -415,15 +415,7 @@ struct CardioLiveView: View {
     private func live(_ session: CardioSession) -> some View {
         VStack(spacing: 0) {
             if session.usesRoute {
-                Map(position: $camera) {
-                    UserAnnotation()
-                    ForEach(Array(recorder.segments.enumerated()), id: \.offset) { _, segment in
-                        if segment.count > 1 {
-                            MapPolyline(coordinates: segment.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) })
-                                .stroke(Theme.accent, lineWidth: 5)
-                        }
-                    }
-                }
+                CardioLiveMap(lines: CardioRouteLines.lines(recorder.segments), camera: $camera)
                 .mapStyle(.standard(elevation: .flat, pointsOfInterest: .excludingAll))
                 .frame(maxHeight: .infinity)
                 .overlay(alignment: .topLeading) { gpsBadge.padding(10) }
@@ -448,48 +440,64 @@ struct CardioLiveView: View {
     }
 
     private func stats(_ session: CardioSession) -> some View {
-        TimelineView(.periodic(from: .now, by: 1)) { timeline in
-            let moving = recorder.movingTime(at: timeline.date)
-            VStack(spacing: 16) {
-                Text(CardioFormat.time(moving))
-                    .font(.system(size: 56, weight: .semibold, design: .rounded))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .accessibilityLabel("Zeit \(CardioFormat.time(moving))")
-                if session.usesRoute {
-                    HStack {
-                        metric(String(localized: "Strecke"), CardioFormat.distance(recorder.distance))
-                        Divider().frame(height: 36)
-                        if session.activity.showsSpeed {
-                            metric(String(localized: "Ø Tempo"), CardioFormat.speed(RouteMath.speedKmh(distanceMeters: recorder.distance, movingTime: moving)))
-                        } else {
-                            metric(String(localized: "Ø Pace"), CardioFormat.pace(RouteMath.pace(distanceMeters: recorder.distance, movingTime: moving)))
-                        }
-                    }
-                }
-                HStack(spacing: 14) {
-                    Button {
-                        if recorder.isPaused { recorder.resume() } else { recorder.pause() }
-                    } label: {
-                        Label(recorder.isPaused ? "Weiter" : "Pause", systemImage: recorder.isPaused ? "play.fill" : "pause.fill")
-                            .frame(maxWidth: .infinity).padding(.vertical, 8)
-                    }
-                    .buttonStyle(.bordered)
-                    Button {
-                        confirmsEnd = true
-                    } label: {
-                        Label("Beenden", systemImage: "stop.fill").frame(maxWidth: .infinity).padding(.vertical, 8)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.over)
-                }
-                .controlSize(.large)
-                .font(.headline)
-                .sensoryFeedback(.impact, trigger: recorder.isPaused)
+        VStack(spacing: 16) {
+            TimelineView(.periodic(from: .now, by: 1)) { timeline in
+                liveNumbers(session, moving: recorder.movingTime(at: timeline.date))
             }
-            .padding()
-            .background(.bar)
+            controls
         }
+        .padding()
+        .background(.bar)
+    }
+
+    private func liveNumbers(_ session: CardioSession, moving: TimeInterval) -> some View {
+        let time = CardioFormat.time(moving)
+        let distance = CardioFormat.distance(recorder.distance)
+        let showsSpeed = session.activity.showsSpeed
+        let tempoTitle = showsSpeed ? String(localized: "Ø Tempo") : String(localized: "Ø Pace")
+        let tempo = showsSpeed
+            ? CardioFormat.speed(RouteMath.speedKmh(distanceMeters: recorder.distance, movingTime: moving))
+            : CardioFormat.pace(RouteMath.pace(distanceMeters: recorder.distance, movingTime: moving))
+        return VStack(spacing: 16) {
+            Text(time)
+                .font(.system(size: 56, weight: .semibold, design: .rounded))
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .accessibilityLabel(String(localized: "Zeit \(time)"))
+            if session.usesRoute {
+                HStack {
+                    metric(String(localized: "Strecke"), distance)
+                    Divider().frame(height: 36)
+                    metric(tempoTitle, tempo)
+                }
+            }
+        }
+    }
+
+    private var controls: some View {
+        let paused = recorder.isPaused
+        let pauseTitle = paused ? String(localized: "Weiter") : String(localized: "Pause")
+        let pauseIcon = paused ? "play.fill" : "pause.fill"
+        return HStack(spacing: 14) {
+            Button {
+                if recorder.isPaused { recorder.resume() } else { recorder.pause() }
+            } label: {
+                Label(pauseTitle, systemImage: pauseIcon)
+                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+            }
+            .buttonStyle(.bordered)
+            Button {
+                confirmsEnd = true
+            } label: {
+                Label(String(localized: "Beenden"), systemImage: "stop.fill")
+                    .frame(maxWidth: .infinity).padding(.vertical, 8)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Theme.over)
+        }
+        .controlSize(.large)
+        .font(.headline)
+        .sensoryFeedback(.impact, trigger: paused)
     }
 
     private func metric(_ title: String, _ value: String) -> some View {
@@ -538,24 +546,14 @@ struct CardioDetailView: View {
     @State private var explanation: Explanation?
 
     private var coordinates: [[CLLocationCoordinate2D]] {
-        session.route.map { $0.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) } }
+        CardioRouteLines.lines(session.route)
     }
 
     var body: some View {
         List {
             if !coordinates.joined().isEmpty {
                 Section {
-                    Map(initialPosition: .automatic, interactionModes: [.zoom, .pan]) {
-                        ForEach(Array(coordinates.enumerated()), id: \.offset) { _, segment in
-                            MapPolyline(coordinates: segment).stroke(Theme.accent, lineWidth: 4)
-                        }
-                        if let first = coordinates.first?.first {
-                            Annotation("Start", coordinate: first) { Circle().fill(.green).frame(width: 12, height: 12) }
-                        }
-                        if let last = coordinates.last?.last {
-                            Annotation("Ziel", coordinate: last) { Circle().fill(.red).frame(width: 12, height: 12) }
-                        }
-                    }
+                    CardioRouteMap(lines: coordinates)
                     .frame(height: 260)
                     .listRowInsets(EdgeInsets())
                 }
@@ -667,10 +665,12 @@ struct CardioHealthSync {
     let health: any HealthService
 
     func processFinished(now: Date = .now) async {
-        let descriptor = FetchDescriptor<CardioSession>(
-            predicate: #Predicate { $0.endedAt != nil && $0.linkedHKWorkoutUUID == nil && $0.exportedHKWorkoutUUID == nil }
-        )
-        let open = ((try? context.fetch(descriptor)) ?? []).filter { now.timeIntervalSince($0.startedAt) < WorkoutHealthSync.lookback }
+        // Bewusst ohne #Predicate: alle holen und in Swift filtern (eindeutige Typen, wenige Einträge).
+        let all: [CardioSession] = (try? context.fetch(FetchDescriptor<CardioSession>())) ?? []
+        let open = all.filter { session in
+            session.endedAt != nil && !session.isHandledInHealth
+                && now.timeIntervalSince(session.startedAt) < WorkoutHealthSync.lookback
+        }
         for session in open { await process(session, now: now) }
     }
 
@@ -704,5 +704,61 @@ struct CardioHealthSync {
         case .wait, .nothing:
             break
         }
+    }
+}
+
+// MARK: - Karten (einfach gehalten, damit der Compiler schnell bleibt)
+
+enum CardioRouteLines {
+    /// Abschnitte mit mindestens 2 Punkten als Koordinaten.
+    static func lines(_ segments: [[RoutePoint]]) -> [[CLLocationCoordinate2D]] {
+        segments.filter { $0.count > 1 }.map { segment in
+            segment.map { CLLocationCoordinate2D(latitude: $0.latitude, longitude: $0.longitude) }
+        }
+    }
+}
+
+private struct CardioLiveMap: View {
+    let lines: [[CLLocationCoordinate2D]]
+    @Binding var camera: MapCameraPosition
+
+    var body: some View {
+        Map(position: $camera) {
+            UserAnnotation()
+            ForEach(lines.indices, id: \.self) { index in
+                MapPolyline(coordinates: lines[index])
+                    .stroke(Theme.accent, lineWidth: 5)
+            }
+        }
+    }
+}
+
+private struct CardioRouteMap: View {
+    let lines: [[CLLocationCoordinate2D]]
+
+    private var start: CLLocationCoordinate2D? { lines.first?.first }
+    private var end: CLLocationCoordinate2D? { lines.last?.last }
+
+    var body: some View {
+        Map(initialPosition: .automatic, interactionModes: [.zoom, .pan]) {
+            ForEach(lines.indices, id: \.self) { index in
+                MapPolyline(coordinates: lines[index])
+                    .stroke(Theme.accent, lineWidth: 4)
+            }
+            if let start {
+                Annotation("Start", coordinate: start) { RouteDot(color: .green) }
+            }
+            if let end {
+                Annotation("Ziel", coordinate: end) { RouteDot(color: .red) }
+            }
+        }
+    }
+}
+
+private struct RouteDot: View {
+    let color: Color
+
+    var body: some View {
+        Circle().fill(color).frame(width: 12, height: 12)
     }
 }
