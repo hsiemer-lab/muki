@@ -431,3 +431,8 @@ Abgestimmt mit mir bzw. begründet in `docs/RESEARCH.md`. Diese Punkte gelten vo
   - HRV (RMSSD) kommt nur, wenn Apple Health gar keine HRV hat, und ist als „RMSSD, Polar“ gekennzeichnet.
 - **Abruf:** Beim Laden von „Heute“ und bei Änderungen in Apple Health. Heute und gestern höchstens alle 2 Min., ältere Tage alle 6 h, Nightly Recharge alle 30 Min. Zwischengespeichert wird nur im Speicher. Es gibt keine Webhooks, der Worker dient nur der Anmeldung.
 - **Trennen:** in der App oder per Skript (`--disconnect`), jeweils mit Widerruf bei Polar. Polar wird als Quelle genannt (Lizenz §3.1.5).
+
+## 23. Entscheidungen (Hilfe, Konto)
+
+- **Hilfe & häufige Fragen** (Einstellungen, `HelpView.swift`): aufklappbare Fragen in fünf Themen: Erste Schritte, Apple Health, Polar verbinden, Andere Tracker, Daten & Datenschutz. Sachlich, ohne medizinische Versprechen. Neue Funktionen bekommen hier ihren Eintrag.
+- **Kein MUKI-Konto, kein Passwort:** Alle Daten bleiben auf dem iPhone. Der einzige Login ist der bei Polar, den Polar selbst verwaltet. Ein eigenes Konto würde einen Server für Nutzerdaten, eine Datenschutz-Folgenabschätzung und laut App-Store-Regel 5.1.1(v) eine Kontolöschung in der App verlangen. Bewusst nicht gebaut.

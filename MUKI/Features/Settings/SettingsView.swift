@@ -156,6 +156,11 @@ struct SettingsView: View {
                     Text("Tagespuls und Nightly Recharge direkt von Polar (AccessLink).")
                 }
                 Section {
+                    NavigationLink { HelpView() } label: {
+                        Label("Hilfe & häufige Fragen", systemImage: "questionmark.circle")
+                    }
+                }
+                Section {
                     Text("MUKI ersetzt keine ärztliche oder ernährungsmedizinische Beratung.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)

@@ -1152,6 +1152,16 @@
         }
       }
     },
+    "Am Anfang aus dem Verbrauch deines Trackers (Mittel der letzten 7 Tage) bzw. aus Größe, Gewicht, Alter und Trainingstagen. Nach etwa zwei Wochen mit Essen und Wiegen vergleicht MUKI deine Zufuhr mit deinem Gewichtstrend und kalibriert den Bedarf selbst. Tippe auf eine Zahl, um zu sehen, woher sie kommt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At first from your tracker's energy burn (average of the last 7 days) or from height, weight, age and training days. After about two weeks of logging food and weighing yourself, MUKI compares your intake with your weight trend and calibrates your needs itself. Tap any number to see where it comes from."
+          }
+        }
+      }
+    },
     "Am Wochenende isst du im Schnitt %@ mehr pro Tag.": {
       "localizations": {
         "en": {
@@ -1258,6 +1268,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other sport, e.g. volleyball, boxing, climbing"
+          }
+        }
+      }
+    },
+    "Andere Tracker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other trackers"
           }
         }
       }
@@ -1550,6 +1570,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "From %@ × %lld on %@, Epley formula: weight × (1 + reps ÷ 30)."
+          }
+        }
+      }
+    },
+    "Aus Apple Health. Dein Fitness-Tracker und deine Waage schreiben ihre Werte über ihre eigenen Apps dorthin, MUKI liest sie aus. Polar-Nutzer können zusätzlich Polar direkt verbinden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Apple Health. Your fitness tracker and scale write their values there through their own apps, and MUKI reads them. Polar users can also connect Polar directly."
           }
         }
       }
@@ -2066,6 +2096,16 @@
         }
       }
     },
+    "Brauche ich ein Konto für MUKI?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do I need an account for MUKI?"
+          }
+        }
+      }
+    },
     "Brust": {
       "localizations": {
         "en": {
@@ -2333,6 +2373,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Data"
+          }
+        }
+      }
+    },
+    "Daten & Datenschutz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data & privacy"
           }
         }
       }
@@ -2663,6 +2713,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your energy balance from your fitness tracker, scale and food – accurate, transparent and tailored to your goal."
+          }
+        }
+      }
+    },
+    "Deine Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett). Kraft- und Ausdauertrainings nur, wenn du es einschaltest und kein Tracker-Training im selben Zeitraum existiert, damit nichts doppelt zählt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your meals (calories, protein, carbs, fat). Strength and cardio workouts only if you turn it on and there's no tracker workout in the same time window, so nothing counts twice."
           }
         }
       }
@@ -3508,6 +3568,36 @@
         }
       }
     },
+    "Einstellungen → Datensicherung: Wähle einen Ordner, z. B. in iCloud Drive. MUKI sichert dann einmal am Tag und behält die letzten 14 Sicherungen. Zusätzlich gibt es den Export als CSV oder JSON.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings → Backup: choose a folder, e.g. in iCloud Drive. MUKI then backs up once a day and keeps the last 14 backups. You can also export as CSV or JSON."
+          }
+        }
+      }
+    },
+    "Einstellungen → Polar → „Mit Polar anmelden“. Melde dich mit deinem Polar-Konto an und bestätige mit „OK“. Das ist nur einmal nötig, die Verbindung bleibt bestehen, auch wenn du MUKI schließt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings → Polar → “Sign in with Polar”. Sign in with your Polar account and confirm with “OK”. You only need to do this once; the connection stays even when you close MUKI."
+          }
+        }
+      }
+    },
+    "Einstellungen → Polar → „Polar trennen“. Das widerruft den Zugang bei Polar und löscht den Schlüssel vom iPhone. Du kannst den Zugang auch in Polar Flow unter den verbundenen Diensten entfernen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings → Polar → “Disconnect Polar”. This revokes access at Polar and deletes the key from your iPhone. You can also remove access in Polar Flow under connected services."
+          }
+        }
+      }
+    },
     "Einteilung nach den Leitlinien der Europäischen Kardiologen (ESC 2024).": {
       "localizations": {
         "en": {
@@ -3828,12 +3918,32 @@
         }
       }
     },
+    "Erste Schritte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting started"
+          }
+        }
+      }
+    },
     "Erstes Mal: Wähle ein Gewicht, mit dem du %lld saubere Wiederholungen schaffst.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "First time: choose a weight you can do %lld clean reps with."
+          }
+        }
+      }
+    },
+    "Es fehlen Werte. Was kann ich tun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Values are missing. What can I do?"
           }
         }
       }
@@ -5477,6 +5587,16 @@
         }
       }
     },
+    "Hilfe & häufige Fragen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help & FAQ"
+          }
+        }
+      }
+    },
     "Hilfsmuskeln (optional)": {
       "localizations": {
         "en": {
@@ -5814,6 +5934,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Any tracker works that writes energy and workouts to Apple Health (e.g. Polar, WHOOP, Apple Watch, Garmin). The choice only changes texts and which device is preferred when two record the same workout."
+          }
+        }
+      }
+    },
+    "Jeder, der Verbrauch und Trainings in Apple Health schreibt: Apple Watch, Garmin, Polar, WHOOP, Oura, Withings und andere. Wähle deinen unter „Mein Fitness-Tracker“, damit Texte und Hinweise passen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any that write energy burn and workouts to Apple Health: Apple Watch, Garmin, Polar, WHOOP, Oura, Withings and others. Choose yours under “My fitness tracker” so texts and hints fit."
           }
         }
       }
@@ -7020,6 +7150,16 @@
         }
       }
     },
+    "Meine Werte kommen verspätet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My values arrive late."
+          }
+        }
+      }
+    },
     "Menge": {
       "localizations": {
         "en": {
@@ -7482,6 +7622,26 @@
         }
       }
     },
+    "Nein. Du meldest dich direkt bei Polar an. MUKI erhält nur einen Zugangsschlüssel, der im Schlüsselbund deines iPhones liegt. Ein kleiner MUKI-Anmeldedienst tauscht dabei nur den Anmelde-Code gegen diesen Schlüssel. Er speichert nichts und sieht keine Gesundheitsdaten – die gehen direkt von Polar auf dein iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No. You sign in directly with Polar. MUKI only receives an access key, which is stored in your iPhone's keychain. A small MUKI sign-in service only exchanges the sign-in code for this key. It stores nothing and never sees health data – that goes straight from Polar to your iPhone."
+          }
+        }
+      }
+    },
+    "Nein. MUKI hat kein eigenes Konto und kein Passwort. Deine Daten liegen nur auf deinem iPhone. Ein Login gibt es nur bei Polar, und den verwaltet Polar selbst.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No. MUKI has no account of its own and no password. Your data stays on your iPhone. The only sign-in is with Polar, and Polar manages it."
+          }
+        }
+      }
+    },
     "Neu": {
       "localizations": {
         "en": {
@@ -7518,6 +7678,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "New habits take a good two months on average. A skipped day won't set you back."
+          }
+        }
+      }
+    },
+    "Neue Polar-Werte fehlen noch.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Polar values are still missing."
           }
         }
       }
@@ -7598,6 +7768,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not in Apple Health: %@. These values come e.g. from an Apple Watch or a Withings blood pressure monitor."
+          }
+        }
+      }
+    },
+    "Nicht jeder Tracker gibt den Tagespuls an Apple Health weiter. Apple Watch und Garmin tun es, Polar und WHOOP nur bei Trainings, Fitbit gar nicht direkt. Die Herz-Karte erklärt, was für deinen Tracker gilt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not every tracker passes all-day heart rate to Apple Health. Apple Watch and Garmin do, Polar and WHOOP only during workouts, Fitbit not directly at all. The heart card explains what applies to your tracker."
           }
         }
       }
@@ -7968,6 +8148,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only on days without a weigh-in. The hint on “Today” always appears from 11 a.m., the notification only with this switch."
+          }
+        }
+      }
+    },
+    "Nur auf deinem iPhone und, falls du es nutzt, im iCloud-Backup deines iPhones. MUKI hat keinen eigenen Server für deine Daten. Die KI-Funktionen laufen auf dem Gerät.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only on your iPhone and, if you use it, in your iPhone's iCloud backup. MUKI has no server of its own for your data. The AI features run on the device."
           }
         }
       }
@@ -8379,6 +8569,16 @@
       }
     },
     "Polar": {},
+    "Polar Flow gibt an Apple Health nur den Puls aus Trainings weiter. Über die Polar-Verbindung holt MUKI zusätzlich deinen Puls über den ganzen Tag (alle 5 Minuten) und Nightly Recharge (HRV, Ø Puls und Atmung der Nacht).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar Flow only passes workout heart rate to Apple Health. With the Polar connection, MUKI also fetches your all-day heart rate (every 5 minutes) and Nightly Recharge (HRV, night average heart rate and breathing)."
+          }
+        }
+      }
+    },
     "Polar Flow gibt an Apple Health nur den Trainingspuls weiter. Über Polar AccessLink holt MUKI zusätzlich deinen Tagespuls (alle 5 Minuten) und Nightly Recharge (HRV, Ø Puls und Atmung der Nacht). Die Daten gehen nur von Polar auf dein iPhone.": {
       "localizations": {
         "en": {
@@ -8409,6 +8609,16 @@
         }
       }
     },
+    "Polar hat neue Werte erst, wenn deine Polar-Flow-App synchronisiert hat. Öffne kurz Polar Flow, dann MUKI. Unter Einstellungen → Polar → „Daten jetzt abrufen“ siehst du, was angekommen ist.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polar only has new values once your Polar Flow app has synced. Briefly open Polar Flow, then MUKI. Under Settings → Polar → “Fetch data now” you can see what arrived."
+          }
+        }
+      }
+    },
     "Polar ist nicht verbunden.": {
       "localizations": {
         "en": {
@@ -8435,6 +8645,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disconnect Polar?"
+          }
+        }
+      }
+    },
+    "Polar verbinden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Polar"
           }
         }
       }
@@ -8575,6 +8795,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Forecast"
+          }
+        }
+      }
+    },
+    "Prüfe den Lesezugriff: iPhone-Einstellungen → Apps → Health → Datenzugriff & Geräte → MUKI → „Alle aktivieren“. iOS sagt MUKI nicht, welche Werte du ausgeschaltet hast. Danach MUKI einmal ganz schließen und neu öffnen. Unter Einstellungen → „Daten heute prüfen“ siehst du, welche Quelle was geliefert hat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check read access: iPhone Settings → Apps → Health → Data Access & Devices → MUKI → “Turn On All”. iOS doesn't tell MUKI which values you turned off. Then fully close and reopen MUKI. Under Settings → “Check today's data” you can see which source delivered what."
           }
         }
       }
@@ -9479,6 +9709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Do you see data in the Health app but not here? Then MUKI isn't allowed to read it. iOS doesn't tell an app – simply no data arrives. Check: Settings → Apps → Health → Data Access & Devices → MUKI → turn on all categories (especially Heart Rate, Steps, Active Energy, Resting Energy, Sleep)."
+          }
+        }
+      }
+    },
+    "Sieht MUKI mein Polar-Passwort?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Does MUKI see my Polar password?"
           }
         }
       }
@@ -10402,6 +10642,16 @@
         }
       }
     },
+    "Trenne zuerst Polar (Einstellungen → Polar), dann lösche die App. Damit sind alle Daten von MUKI auf dem iPhone entfernt. Was MUKI in Apple Health geschrieben hat, löschst du in der Health-App unter „Datenquellen & -zugriff“ → MUKI.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First disconnect Polar (Settings → Polar), then delete the app. This removes all of MUKI's data from your iPhone. You can delete what MUKI wrote to Apple Health in the Health app under “Data Sources & Access” → MUKI."
+          }
+        }
+      }
+    },
     "Trennen": {
       "localizations": {
         "en": {
@@ -10743,6 +10993,16 @@
         }
       }
     },
+    "Viele Tracker und Waagen übertragen erst, wenn ihre eigene App geöffnet wird. Öffne kurz die App deines Trackers bzw. die Withings-App, dann lädt MUKI von selbst neu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many trackers and scales only sync when their own app is opened. Briefly open your tracker's app or the Withings app, and MUKI reloads by itself."
+          }
+        }
+      }
+    },
     "Vom Tracker gemessen (%@): %@ aktiv.": {
       "localizations": {
         "en": {
@@ -10944,6 +11204,26 @@
         }
       }
     },
+    "Warum Polar extra verbinden?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why connect Polar separately?"
+          }
+        }
+      }
+    },
+    "Warum sehe ich keinen Pulsverlauf über den Tag?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why don't I see an all-day heart rate curve?"
+          }
+        }
+      }
+    },
     "Was gab es?": {
       "localizations": {
         "en": {
@@ -10990,6 +11270,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What still fits today?"
+          }
+        }
+      }
+    },
+    "Was schreibt MUKI in Apple Health?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What does MUKI write to Apple Health?"
           }
         }
       }
@@ -11081,6 +11371,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continue"
+          }
+        }
+      }
+    },
+    "Welche Tracker funktionieren?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which trackers work?"
           }
         }
       }
@@ -11245,6 +11545,16 @@
         }
       }
     },
+    "Wie lösche ich alles?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I delete everything?"
+          }
+        }
+      }
+    },
     "Wie schnell der Puls in der ersten Minute nach Belastung fällt. Ein schneller Abfall zeigt ein gut reguliertes Herz.": {
       "localizations": {
         "en": {
@@ -11265,6 +11575,16 @@
         }
       }
     },
+    "Wie sichere ich meine Daten?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I back up my data?"
+          }
+        }
+      }
+    },
     "Wie soll MUKI dich nennen?": {
       "localizations": {
         "en": {
@@ -11281,6 +11601,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "How much the intervals between heartbeats vary. More variability usually means a well-recovered, adaptable nervous system."
+          }
+        }
+      }
+    },
+    "Wie trenne ich Polar wieder?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I disconnect Polar?"
+          }
+        }
+      }
+    },
+    "Wie verbinde ich Polar?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I connect Polar?"
           }
         }
       }
@@ -11311,6 +11651,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "How many more reps you could have done"
+          }
+        }
+      }
+    },
+    "Wie wird mein Kalorienziel berechnet?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How is my calorie target calculated?"
           }
         }
       }
@@ -11455,6 +11805,16 @@
         }
       }
     },
+    "Wo liegen meine Daten?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where is my data stored?"
+          }
+        }
+      }
+    },
     "Woche": {
       "localizations": {
         "en": {
@@ -11541,6 +11901,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly volume"
+          }
+        }
+      }
+    },
+    "Woher kommen Verbrauch, Gewicht und Schlaf?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where do energy burn, weight and sleep come from?"
           }
         }
       }
