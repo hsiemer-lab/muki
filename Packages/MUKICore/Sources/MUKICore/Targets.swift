@@ -136,3 +136,21 @@ extension Double {
         Swift.min(Swift.max(self, range.lowerBound), range.upperBound)
     }
 }
+
+// MARK: - Trainingstag-Logik
+
+/// Trainingstage +150 kcal (aus Kohlenhydraten), Ruhetage entsprechend weniger –
+/// der Wochenschnitt bleibt gleich (Spezifikation §4).
+public enum TrainingDayAdjustment {
+    public static let trainingDayExtraKcal = 150.0
+
+    /// Anpassung für einen Tag. `trainingWeekdays`: 1 = Montag … 7 = Sonntag.
+    /// Ohne gewählte Tage (oder alle 7) gibt es keine Anpassung.
+    public static func adjustment(for day: DayKey, trainingWeekdays: Set<Int>, calendar: Calendar) -> Double {
+        let days = trainingWeekdays.filter { (1...7).contains($0) }
+        guard !days.isEmpty, days.count < 7 else { return 0 }
+        let weekday = SupplementSchedule.isoWeekday(of: day, calendar: calendar)
+        if days.contains(weekday) { return trainingDayExtraKcal }
+        return -trainingDayExtraKcal * Double(days.count) / Double(7 - days.count)
+    }
+}

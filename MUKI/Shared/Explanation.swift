@@ -62,8 +62,8 @@ struct ExplanationSheet: View {
             .navigationTitle(explanation.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Fertig") { dismiss() }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schließen", systemImage: "xmark") { dismiss() }.labelStyle(.iconOnly)
                 }
             }
         }
@@ -82,6 +82,6 @@ struct ExplanationSheet: View {
         ],
         formula: "Ziel = TDEE + Zielanpassung",
         notes: ["Schätzung, bis genug eigene Daten vorliegen."],
-        source: "Polar Loop 2 über Apple Health"
+        source: "Tracker über Apple Health"
     ))
 }

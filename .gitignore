@@ -19,3 +19,9 @@ Package.resolved
 *.env
 .env*
 Secrets.*
+
+# Polar-Zugangsdaten (nur lokal auf dem Mac, werden beim ersten Start in den Keychain übernommen)
+MUKI/PolarSecrets.plist
+
+# Polar-Client (Client-ID/Secret) – nur auf dem Mac, nie in die App
+.polar-client.plist

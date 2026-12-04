@@ -49,6 +49,17 @@ public enum TDEESource: Sendable, Equatable {
     case wearable(daysUsed: Int)
     /// Formel: Grundumsatz × Aktivitätsfaktor.
     case formula(bmrKcal: Double, activityFactor: Double)
+    /// Wearable-Mittel × Korrekturfaktor aus deinen echten Daten (Zufuhr + Gewichtsverlauf).
+    case calibrated(wearableKcal: Double, factor: Double, calibratedDays: Int)
+    /// Ohne Wearable: direkt aus Zufuhr und Gewichtsverlauf beobachtet (geglättet).
+    case observed(calibratedDays: Int)
+
+    public var isCalibrated: Bool {
+        switch self {
+        case .calibrated, .observed: true
+        case .wearable, .formula: false
+        }
+    }
 }
 
 public struct TDEEEstimate: Sendable, Equatable {

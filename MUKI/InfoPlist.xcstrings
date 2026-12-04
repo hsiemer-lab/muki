@@ -1,0 +1,108 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "MUKI"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "MUKI nutzt die Kamera für Barcodes, Fotos von Mahlzeiten und Nährwerttabellen. Die Auswertung läuft auf deinem iPhone, Fotos werden nicht gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI uses the camera for barcodes, photos of meals and nutrition tables. Analysis happens on your iPhone; photos aren't saved."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "MUKI liest deinen Kalorienverbrauch, Grundumsatz, deine Schritte und Trainings samt Puls, Ruhepuls, Herzfrequenzvariabilität und deinen Schlaf (Polar) sowie Gewicht, Körperfett und Magermasse (Withings), um deine Energiebilanz und deinen Gewichtstrend zu berechnen und Trainings zu verknüpfen. Die Daten bleiben auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI reads your energy burned, BMR, steps and workouts including heart rate, resting heart rate, heart rate variability and your sleep (Polar), as well as weight, body fat and lean mass (Withings) to calculate your energy balance and weight trend and to link workouts. Your data stays on your iPhone."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "MUKI speichert deine erfassten Mahlzeiten (Kalorien, Eiweiß, Kohlenhydrate, Fett) und Krafttrainings in Apple Health, damit andere Apps sie nutzen können."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MUKI saves your logged meals (calories, protein, carbohydrates, fat) and strength workouts to Apple Health so other apps can use them."
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Für die Studio-Erinnerung prüft MUKI im Hintergrund nur, ob du dein Studio betrittst. Es werden keine Wege gespeichert, der Ort bleibt auf deinem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For the gym reminder, MUKI only checks in the background whether you enter your gym. No routes are stored; the location stays on your iPhone."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "new",
+            "value": "MUKI zeichnet auf Wunsch die Strecke deiner Läufe, Radtouren und Spaziergänge auf, speichert den Ort deines Studios für die Studio-Erinnerung und nutzt deinen ungefähren Ort (auf ca. 10 km gerundet) für das Wetter im Guten-Morgen-Gruß. Orte bleiben auf deinem iPhone, nur der gerundete Ort geht an den Wetterdienst Open-Meteo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you wish, MUKI records the route of your runs, rides and walks, saves your gym's location for the gym reminder and uses your approximate location (rounded to about 10 km) for the weather in the good-morning greeting. Locations stay on your iPhone; only the rounded location is sent to the weather service Open-Meteo."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

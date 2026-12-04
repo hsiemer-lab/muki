@@ -11,6 +11,8 @@ enum Theme {
     /// Über dem Ziel: Orange statt Rot (weniger wertend, unterscheidbar von Grün bei Deuteranopie).
     static let over = Color.orange
     static let protein = Color.accentColor
+    /// Aktivitätsring (aktive Kalorien) – bewusst nicht Rot/Orange, um nicht wertend zu wirken.
+    static let activity = Color.cyan
     static let carbs = Color.blue
     static let fat = Color.yellow
     static let secondaryText = Color.secondary
@@ -20,9 +22,9 @@ enum Theme {
     static let spacing: CGFloat = 16
 }
 
-/// Einheitliche deutsche Zahlenformate.
+/// Einheitliche Zahlenformate in der Sprache und Region des iPhones.
 enum Fmt {
-    static let locale = Locale(identifier: "de_DE")
+    static var locale: Locale { .autoupdatingCurrent }
 
     static func kcal(_ value: Double) -> String {
         "\(value.formatted(.number.precision(.fractionLength(0)).locale(locale))) kcal"
@@ -56,6 +58,30 @@ enum Fmt {
 
     static func date(_ date: Date) -> String {
         date.formatted(.dateTime.day().month(.abbreviated).locale(locale))
+    }
+
+    /// „52 Min.“ bzw. „1 Std. 5 Min.“
+    static func duration(_ interval: TimeInterval) -> String {
+        let minutes = max(0, Int((interval / 60).rounded()))
+        if minutes < 60 { return "\(minutes) Min." }
+        let rest = minutes % 60
+        return rest == 0 ? "\(minutes / 60) Std." : "\(minutes / 60) Std. \(rest) Min."
+    }
+
+    /// „1:30“ für Timer.
+    static func clock(_ interval: TimeInterval) -> String {
+        let seconds = max(0, Int(interval.rounded(.up)))
+        return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
+
+    /// Gewicht ohne überflüssige Nachkommastellen: „40 kg“, „42,5 kg“.
+    static func weight(_ kg: Double) -> String {
+        let decimals = kg.rounded() == kg ? 0 : (kg * 2).rounded() == kg * 2 ? 1 : 2
+        return "\(number(kg, decimals: decimals)) kg"
+    }
+
+    static func weekday(_ date: Date) -> String {
+        date.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(locale))
     }
 
     static func time(_ date: Date) -> String {

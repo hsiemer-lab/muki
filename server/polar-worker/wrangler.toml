@@ -1,0 +1,7 @@
+name = "muki-polar"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+
+# Secrets (nicht hier eintragen!):
+#   npx wrangler secret put POLAR_CLIENT_ID
+#   npx wrangler secret put POLAR_CLIENT_SECRET
