@@ -227,22 +227,37 @@ actor PolarAccessLinkService {
     }
 
     /// GET mit Zugangsschlüssel. `nil` bei 204/404 (keine Daten für diesen Tag).
+    /// 403 heißt nur „für diese Daten keine Berechtigung“ und trennt nie. Bei 401 prüft MUKI erst
+    /// über das Nutzerprofil, ob der Zugang wirklich widerrufen ist – ein einzelner Fehler meldet nicht ab.
     private func get(_ path: String) async throws -> Data? {
+        let (status, data) = try await request(path)
+        switch status {
+        case 200: return data
+        case 204, 404: return nil
+        case 401:
+            if await accessRevoked() {
+                await markDisconnected()
+                throw PolarError.notConnected
+            }
+            throw PolarError.http(status, path)
+        default: throw PolarError.http(status, path)
+        }
+    }
+
+    private func request(_ path: String) async throws -> (Int, Data) {
         guard let token = Keychain.string(PolarSettings.KeychainAccount.accessToken) else { throw PolarError.notConnected }
         var request = URLRequest(url: PolarAccessLink.apiBase.appending(path: path))
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.timeoutInterval = 20
         let (data, response) = try await URLSession.shared.data(for: request)
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        switch status {
-        case 200: return data
-        case 204, 404: return nil
-        case 401, 403:
-            // Zugang bei Polar widerrufen (z. B. in Polar Flow oder per Skript) → hier ebenfalls trennen.
-            await markDisconnected()
-            throw PolarError.notConnected
-        default: throw PolarError.http(status, path)
-        }
+        return ((response as? HTTPURLResponse)?.statusCode ?? 0, data)
+    }
+
+    /// Widerrufen nur, wenn auch das Nutzerprofil mit 401 abgelehnt wird (Netzfehler zählen nicht).
+    private func accessRevoked() async -> Bool {
+        guard let userID = Keychain.string(PolarSettings.KeychainAccount.userID) else { return false }
+        guard let (status, _) = try? await request("users/\(userID)") else { return false }
+        return status == 401
     }
 }
